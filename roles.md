@@ -31,4 +31,4 @@ The §3.2 term runs two months, but this Constitution expires at 23:59 UK time o
 | 2026-10-02 | File created, as §3 requires. |
 | 2026-10-04 | Interim terms extended to 2 November 2026 by #2, adopted under §6. |
 | 2026-11-01 | Interim period ended; full holders elected under §3.2, each unopposed. The Deputy Agent, Deputy Convener and Deputy Treasurer offices are filled for the first time. |
-| *date of adoption* | The two Co-Safety Lead offices created by the safeguarding and wellbeing Policy (#21). Both vacant: §8 of that policy fills them through the ordinary rule process, not through this file. |
+| 2026-12-10 | The two Co-Safety Lead offices created by the safeguarding and wellbeing Policy (#21). Both vacant: §8 of that policy fills them through the ordinary rule process, not through this file. |
