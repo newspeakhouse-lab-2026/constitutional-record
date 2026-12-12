@@ -231,7 +231,7 @@ template it adopts follow the same route.
 
 ## Ends
 
-**Ends:** 23:59 UK time, Monday 30 November 2026 (`2026-11-30T23:59:00+00:00`) —
+**Ends:** 23:59 UK time, Wednesday 31 March 2027 (`2027-03-31T23:59:00+01:00`) — with the Constitution's §5 review
 with this Constitution, whose votes it exists to record.
 
 `Observed by:` A vote's existence and outcome are visible in the file and its
