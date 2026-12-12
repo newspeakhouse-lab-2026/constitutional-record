@@ -19,8 +19,31 @@
 
 name: Label proposals
 
+# **Why `pull_request` and not `pull_request_target`.** This ran on
+# `pull_request_target` until 10 December 2026, when every run began failing
+# before it started: *"GitHub restricts `pull_request_target` on public
+# repositories by default. To allow the event trigger, configure an Actions
+# policy."* The file had not changed since 1 November; the platform default
+# had. Between the 10th and the fix, no proposal received any label at all —
+# including `opened:`, which is the evidence a deliberation period began.
+#
+# The restriction is right, and re-enabling the trigger by policy would be the
+# wrong fix: `pull_request_target` hands a write token to a run whose purpose
+# is to read an unreviewed proposal. The reason it was used here — that a fork
+# gets a read-only token under `pull_request` — does not apply: every proposal
+# in this Record comes from a branch in this repository, and none of the 60
+# pull requests opened to date came from a fork. If that ever changes, a fork's
+# proposal will go unlabelled and the dashboard will say so, which is the
+# failure this workflow is already written to accept.
+#
+# One behaviour differs and is worth knowing. `pull_request` runs the workflow
+# as it stands in the proposal being tested, not as it stands on `main`. So a
+# change to this file is exercised by the pull request that makes it, and a
+# branch cut before a change to this file runs the older copy until it is
+# brought up to date.
+
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, reopened, ready_for_review, converted_to_draft]
 
 permissions:
