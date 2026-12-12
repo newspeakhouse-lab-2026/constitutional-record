@@ -21,6 +21,8 @@ Elected on 1 November 2026. Every office was uncontested, and its sole candidate
 
 The constitutional offices are the Agent, the Treasurer and the Record Keepers (§4, *Constitutional Offices*). The Convener was abolished when the Constitution was re-ratified; convening now falls to whoever is closest to a meeting's subject, and no office holds it.
 
+**The Record Keepers' primary and deputy designation confers nothing.** §4 requires the two to be "designated primary and deputy", and in the same sentence makes "either authorised to perform the verification and merging duties", repeating at *Record Keepers* that "either Record Keeper may merge a change". Both hold full merge authority at all times. This is unlike the Agent and the Treasurer, whose deputies act only when the primary cannot — so the word "deputy" means something different in these two rows than it does in the four above them.
+
 Each term still ends at 23:59 on 1 January 2027. The next selection is initiated by the Agent, or by the Deputy Agent if the Agent cannot act, and nominations stay open for at least 48 hours (§4, *Selection and Terms*).
 
 ## Changes
