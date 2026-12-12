@@ -1,36 +1,36 @@
 {
   "_comment": "Constitutional facts the page cannot derive. Each carries the sentence it came from, so a CI check warns when an amendment changes the wording. Thresholds are stored as fractions, never as counts: a count goes stale the moment membership changes, while a fraction does not. A count is computed from the roll at the moment a vote opens and frozen into that vote's own file.",
-  "_keys_comment": "The keys `tier-c` and `layer-4` are the labels the tooling still writes and reads — docs/record.js maps a proposal's label to one of them, and .github/scripts/tally.py maps the **Procedure:** line to one. The re-ratified Constitution has no layers, so `layer-4` now means the constitutional amendment process and `layer-3` is gone. The keys are left alone here on purpose: renaming them means changing record.js, tally.py, label-proposals.yml and the pull request template in the same breath, and that is a separate change. Read the `name` field for what each one actually is.",
+  "_keys_comment": "The keys `tier-c` and `layer-4` are the labels the tooling still writes and reads \u2014 docs/record.js maps a proposal's label to one of them, and .github/scripts/tally.py maps the **Procedure:** line to one. The re-ratified Constitution has no layers, so `layer-4` now means the constitutional amendment process and `layer-3` is gone. The keys are left alone here on purpose: renaming them means changing record.js, tally.py, label-proposals.yml and the pull request template in the same breath, and that is a separate change. Read the `name` field for what each one actually is.",
   "repo": "newspeakhouse-lab-2026/constitutional-record",
   "rounding": {
     "_comment": "Two rules, and they differ on an even roll. A named fraction rounds up: half of 14 is 7. A majority is more than half: majority of 14 is 8, not 7, so a 7-7 split fails. Using ceil for a majority is the bug that passes a tie. Every adoption threshold in the re-ratified Constitution is a majority of those voting; the fraction rule now reaches only the quorums.",
-    "source": "§1",
+    "source": "\u00a71",
     "quote": "For any threshold stated as a fraction of all members, fractions round up to the next whole member."
   },
   "procedures": {
     "tier-a": {
       "name": "Tier A",
       "days": 2,
-      "source": "§2",
-      "quote": "Tier A — 48 hours."
+      "source": "\u00a72",
+      "quote": "Tier A \u2014 48 hours."
     },
     "tier-b": {
       "name": "Tier B",
       "daysFromLabel": true,
-      "source": "§2",
+      "source": "\u00a72",
       "quote": "Deliberation runs for a stated period of less than seven days."
     },
     "tier-c": {
-      "name": "Tier C — vote",
+      "name": "Tier C \u2014 vote",
       "days": 2,
-      "source": "§2",
+      "source": "\u00a72",
       "quote": "The proposal goes to a 48-hour vote held on the same terms as a constitutional amendment"
     },
     "layer-4": {
       "name": "Constitutional amendment",
       "days": 7,
       "needsApprovals": 1,
-      "source": "§2",
+      "source": "\u00a72",
       "quote": "Once a second member has endorsed the proposal, a vote opens and runs for 7 days."
     }
   },
@@ -47,7 +47,7 @@
         "over": "all",
         "counts": "responders"
       },
-      "source": "§2",
+      "source": "\u00a72",
       "quote": "Adoption requires a simple majority of those who vote, with a quorum of half of all members."
     },
     "layer-4": {
@@ -62,7 +62,7 @@
         "over": "all",
         "counts": "responders"
       },
-      "source": "§2",
+      "source": "\u00a72",
       "quote": "Adoption requires a simple majority of those who vote, with a quorum of half of all members."
     },
     "emergency": {
@@ -78,11 +78,11 @@
         "counts": "responders"
       },
       "verdict": "none",
-      "source": "§2",
+      "source": "\u00a72",
       "quote": "Requires a majority of those who vote within 12 hours, quorum of half."
     },
     "recall": {
-      "name": "No confidence (§4)",
+      "name": "No confidence (\u00a74)",
       "words": "a simple majority of those who vote, with a quorum of half of all members",
       "rule": "majority",
       "over": "voting",
@@ -93,7 +93,7 @@
         "over": "all",
         "counts": "responders"
       },
-      "source": "§4",
+      "source": "\u00a74",
       "quote": "The officer is removed by a simple majority of those who vote, with a quorum of half of all members, counted as for Tier C decisions in Section 2."
     }
   },
@@ -101,9 +101,10 @@
     {
       "label": "Constitution review period closes",
       "at": "2027-03-31T23:59:00+01:00",
-      "source": "§5",
+      "source": "\u00a75",
       "quote": "23:59 (UK time) on 31 March 2027",
-      "note": "The full sentence is \"A formal review period runs from 25 March 2027 to 23:59 (UK time) on 31 March 2027\"; the quote above is cut to the closing instant alone, because the check reads the first date in it and the opening date would fail the comparison. The review opens on Thursday 25 March 2027; §5 states no opening time, so only the closing instant is fixed here. 31 March 2027 falls inside British Summer Time, which begins on 28 March 2027, so the offset is +01:00 and not Z. Members read the Constitution in full, propose amendments, and vote on re-ratifying it through the constitutional amendment process. If the Laboratory does not re-ratify, the Constitution remains in force."
+      "note": "Members read the Constitution in full, propose amendments, and vote on re-ratifying it through the constitutional amendment process. If the Laboratory does not re-ratify, the Constitution remains in force. The review opens on Thursday 25 March 2027.",
+      "_quoteNote": "The quote is cut to the closing instant alone. The full sentence is \"A formal review period runs from 25 March 2027 to 23:59 (UK time) on 31 March 2027\", and check-record.py reads the first date in a quote, so the opening date would fail the comparison. \u00a75 states no opening time, so only the closing instant is fixed. 31 March 2027 falls inside British Summer Time, which begins on 28 March, so the offset is +01:00 and not Z. This key is not rendered: docs/index.html reads label, at, source and note only."
     }
   ]
 }
