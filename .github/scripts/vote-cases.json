@@ -1,5 +1,6 @@
 {
   "_comment": "Worked vote arithmetic: one case per line of reasoning that could go wrong. Each case is inputs plus the answer the tally must produce, so the arithmetic is reviewable as data by someone who does not read code. Read by tally.py and by the dashboard's counter, so the two cannot diverge. Thresholds come from docs/data.json; nothing here restates a number the Constitution states.",
+  "_removed": "Eight cases were removed when the re-ratified Constitution replaced the layer system: three on layer-3, two on re-ratification, two on removal and one on remedy. The first three groups describe procedures the Constitution no longer has. The removal and remedy thresholds still exist, but they now live in the Safety Policy (§5.3) rather than in the Constitution, and docs/data.json carries constitutional facts only — check-record.py verifies every quote in it against constitution.md. So an adjudication vote can no longer be checked by this tool. That is a real loss of capability, not a tidy-up, and restoring it means teaching check-record.py that a threshold may be sourced from a protected policy.",
   "positions": [
     "preference",
     "toleration",
@@ -59,7 +60,7 @@
         "denominator": 14,
         "required": 8
       },
-      "why": "THE REGRESSION VECTOR. A majority of 14 is 8, because a majority is more than half. Computing ceil(14/2) gives 7 and carries a tied vote."
+      "why": "THE REGRESSION VECTOR. A majority of 14 is 8, because a majority is more than half. Computing ceil(14/2) gives 7 and carries a tied vote. The Constitution states this nowhere — it lives only in tally.py and a comment in docs/data.json — so this case is the only thing standing between the Laboratory and a carried tie."
     },
     {
       "name": "tier-c/dual-denominator",
@@ -116,58 +117,7 @@
       "why": "One objection, no preferences. Quorum met; the majority is not."
     },
     {
-      "name": "layer-3/exact-eight",
-      "procedure": "layer-3",
-      "roll": 14,
-      "counts": {
-        "preference": 8,
-        "toleration": 3,
-        "abstention": 1,
-        "objection": 2
-      },
-      "expect": {
-        "carried": true,
-        "denominator": 14,
-        "required": 8
-      },
-      "why": "Majority of all members, so the denominator is the roll and no quorum applies."
-    },
-    {
-      "name": "layer-3/seven-fails",
-      "procedure": "layer-3",
-      "roll": 14,
-      "counts": {
-        "preference": 7,
-        "toleration": 7,
-        "abstention": 0,
-        "objection": 0
-      },
-      "expect": {
-        "carried": false,
-        "denominator": 14,
-        "required": 8
-      },
-      "why": "Seven of fourteen is half, not a majority. Proves ceil was not used for a majority of all members."
-    },
-    {
-      "name": "layer-3/toleration-trap",
-      "procedure": "layer-3",
-      "roll": 14,
-      "counts": {
-        "preference": 6,
-        "toleration": 8,
-        "abstention": 0,
-        "objection": 0
-      },
-      "expect": {
-        "carried": false,
-        "denominator": 14,
-        "required": 8
-      },
-      "why": "Every member answered. Nobody objected. It fails. This is the case to show members: toleration is not a yes."
-    },
-    {
-      "name": "layer-4/nine-of-fourteen-fails",
+      "name": "layer-4/nine-of-fourteen-now-carries",
       "procedure": "layer-4",
       "roll": 14,
       "counts": {
@@ -177,28 +127,51 @@
         "objection": 0
       },
       "expect": {
-        "carried": false,
-        "denominator": 14,
-        "required": 10
+        "carried": true,
+        "responders": 12,
+        "quorumRequired": 7,
+        "denominator": 9,
+        "required": 5
       },
-      "why": "Two-thirds of 14 rounds up to 10. Nine of fourteen is not two-thirds."
+      "why": "THE CHANGE, in one case. This exact distribution FAILED under the previous Constitution, which required two-thirds of all fourteen members. The re-ratified §2 requires a simple majority of those who vote, so the denominator is the nine who chose preference or objection and the bar is five. Anyone reviewing this file against the old one should start here."
     },
     {
-      "name": "layer-4/ten-carries-over-four-objections",
+      "name": "layer-4/four-of-fourteen-amends-the-constitution",
       "procedure": "layer-4",
       "roll": 14,
       "counts": {
-        "preference": 10,
-        "toleration": 0,
+        "preference": 4,
+        "toleration": 3,
         "abstention": 0,
-        "objection": 4
+        "objection": 3
       },
       "expect": {
         "carried": true,
-        "denominator": 14,
-        "required": 10
+        "responders": 10,
+        "quorumRequired": 7,
+        "denominator": 7,
+        "required": 4
       },
-      "why": "No objection veto at Layer 4 and no quorum. Ten affirmative is the whole test."
+      "why": "The Constitution is now amendable on four preferences out of fourteen, against three objections. The quorum of half, not the majority, is the only thing holding the floor up. This is not a defect in the arithmetic — it is what §2 says — and members should be shown it rather than discovering it after a vote."
+    },
+    {
+      "name": "layer-4/tie-among-voters-fails",
+      "procedure": "layer-4",
+      "roll": 14,
+      "counts": {
+        "preference": 5,
+        "toleration": 2,
+        "abstention": 0,
+        "objection": 5
+      },
+      "expect": {
+        "carried": false,
+        "responders": 12,
+        "quorumRequired": 7,
+        "denominator": 10,
+        "required": 6
+      },
+      "why": "The tie vector at amendment level. Ten voted, five each way, and a majority of ten is six. Using ceil(10/2) gives five and amends the Constitution on a tied vote."
     },
     {
       "name": "layer-4/abstention-equals-non-response",
@@ -212,102 +185,12 @@
       },
       "expect": {
         "carried": true,
-        "denominator": 14,
-        "required": 10
-      },
-      "why": "Same verdict as four non-responses, and the counts reported must still differ. Keep both words; let the tally bucket them."
-    },
-    {
-      "name": "re-ratification/ten-of-fourteen",
-      "procedure": "re-ratification",
-      "roll": 14,
-      "counts": {
-        "preference": 10,
-        "toleration": 0,
-        "abstention": 0,
-        "objection": 4
-      },
-      "expect": {
-        "carried": true,
-        "denominator": 14,
-        "required": 10
-      },
-      "why": "The vote the Laboratory's continued existence depends on."
-    },
-    {
-      "name": "re-ratification/nine-ends-the-laboratory",
-      "procedure": "re-ratification",
-      "roll": 14,
-      "counts": {
-        "preference": 9,
-        "toleration": 3,
-        "abstention": 2,
-        "objection": 0
-      },
-      "expect": {
-        "carried": false,
-        "denominator": 14,
-        "required": 10
-      },
-      "why": "Fourteen members answered, nobody objected, and the Constitution lapses. Five non-preferences are enough."
-    },
-    {
-      "name": "removal/nine-carries",
-      "procedure": "removal",
-      "roll": 14,
-      "excluded": 1,
-      "counts": {
-        "preference": 9,
-        "toleration": 0,
-        "abstention": 0,
-        "objection": 4
-      },
-      "expect": {
-        "carried": true,
-        "electorate": 13,
-        "denominator": 13,
-        "required": 9
-      },
-      "why": "Two-thirds of all members other than the respondent: ceil(13 x 2/3) = 9. The respondent does not vote and is not a non-response."
-    },
-    {
-      "name": "removal/eight-fails",
-      "procedure": "removal",
-      "roll": 14,
-      "excluded": 1,
-      "counts": {
-        "preference": 8,
-        "toleration": 0,
-        "abstention": 0,
-        "objection": 5
-      },
-      "expect": {
-        "carried": false,
-        "electorate": 13,
-        "required": 9
-      },
-      "why": "One short, on an electorate of thirteen rather than fourteen."
-    },
-    {
-      "name": "remedy/respondent-excluded",
-      "procedure": "remedy",
-      "roll": 14,
-      "excluded": 1,
-      "counts": {
-        "preference": 6,
-        "toleration": 1,
-        "abstention": 0,
-        "objection": 3
-      },
-      "expect": {
-        "carried": true,
-        "electorate": 13,
-        "responders": 10,
+        "responders": 14,
         "quorumRequired": 7,
-        "denominator": 9,
+        "denominator": 10,
         "required": 6
       },
-      "why": "Two denominators and a reduced electorate together: quorum over half of all other members, the two-thirds over the other members who vote."
+      "why": "Abstention now counts toward quorum but not toward the majority, so it is no longer the same as a non-response: it helps the quorum and is silent on the outcome. Keep both words; let the tally bucket them."
     },
     {
       "name": "emergency/no-verdict",
@@ -322,10 +205,10 @@
       "expect": {
         "verdict": "none"
       },
-      "why": "Section 2 defines 'those who vote' for Tier C only, so the Emergency clause's bare phrase is undetermined. Reading it as preference+objection carries; reading it as all responders fails. Print both and decline."
+      "why": "Section 2 defines 'those who vote' for Tier C only, so the Emergency clause's bare phrase is undetermined. Reading it as preference+objection carries; reading it as all responders fails. Print both and decline. The re-ratified text left this clause word for word as it was, so the gap survives."
     },
     {
-      "name": "recall/no-verdict",
+      "name": "recall/officer-removed",
       "procedure": "recall",
       "roll": 14,
       "counts": {
@@ -335,9 +218,13 @@
         "objection": 2
       },
       "expect": {
-        "verdict": "none"
+        "carried": true,
+        "responders": 7,
+        "quorumRequired": 7,
+        "denominator": 7,
+        "required": 4
       },
-      "why": "Section 3.9 states neither denominator nor quorum. Supplying one would set a threshold, which Section 2 reserves to Layer 4. The gap must stay visible every time anyone runs this."
+      "why": "THE GAP THAT CLOSED. Under the previous §3.9 this case expected verdict 'none', because 'a simple majority removes them' named neither denominator nor quorum and supplying one would have been setting a threshold. The re-ratified §4 No Confidence states both — 'a simple majority of those who vote, with a quorum of half of all members, counted as for Tier C decisions in Section 2' — and extends the vote to every constitutional office, not just the Agent. There is a number to check now."
     }
   ],
   "noVoteComment": "Tier A and Tier B hold no vote: §2 passes the proposal absent a stated objection, and a single stated one moves it up a tier. Their files carry objections and no table. These cases exist because a missing table used to read as a broken file, so the one place an objection is decisive was the one place nothing could record it.",
