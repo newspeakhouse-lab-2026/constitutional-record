@@ -30,7 +30,7 @@ Never state what a governing document says from memory or from an earlier summar
 |---|---|
 | `constitution.md` | The authority. Read it before anything else. |
 | `members.md` | Authoritative membership. Every threshold is a fraction of it. |
-| `roles.md` | Who holds which office, and when each term ends. Read it rather than naming an office holder from memory. A commit confers no role. **All the interim offices are time-limited and end at the same moment** — `roles.md` says when, so read it rather than relying on an office being filled. |
+| `roles.md` | Who holds which office, and when each term ends. Read it rather than naming an office holder from memory. A commit confers no role. **Every office is time-limited and the current terms end at the same moment** — `roles.md` says when, so read it rather than relying on an office being filled. |
 | `rules/`, `policies/` | What is already adopted. |
 | The Charter | What is devolved, and what Charter §8 reserves to the College. **Check first** — legislating for what was never granted is the commonest way a draft turns out void. |
 
@@ -112,7 +112,7 @@ Misreading this is the commonest failure: being Socratic at someone who asked wh
 | Ordinary | Everything else — a policy, a rule, a parameter | `policies/{area}/policy.md` · `policies/{area}/rule-*.md`, or `rules/rule-*.md` where no policy exists or it crosses areas |
 | — | A time-limited experiment, taking whichever process it would otherwise take | `exp-` prefix instead of `rule-` |
 
-**Which files are protected is not written down.** §2 names "the Treasury Policy" and "the Safety Policy"; neither string appears in the Record, and the two files above are the only candidates. §1 makes a rule in a protected area valid *only* if adopted through the constitutional process — so a change made the ordinary way is void, not merely irregular. Settle which it is before drafting, and say you are applying a reading.
+**Which files are protected is not written down.** §2 names "the Treasury Policy" and "the Safety Policy"; no file in the Record carries either title, and the two files above are the only candidates. §1 makes a rule in a protected area valid *only* if adopted through the constitutional process — so a change made the ordinary way is void, not merely irregular. Settle which it is before drafting, and say you are applying a reading.
 
 **Adjudication is no longer in the Constitution.** §4 is Roles & Elections; the conduct route, the remedies and removal from membership are in the Safety Policy §5. `disputes/` has no constitutional basis and does not exist.
 
@@ -131,7 +131,7 @@ Misreading this is the commonest failure: being Socratic at someone who asked wh
 
 Everything in that table is from §2 except the last line of the Tier C row. Tier C says *"a 48-hour vote held on the same terms as a constitutional amendment"*, and the amendment runs seven days — **the text gives Tier C two durations.** The reading in use takes "same terms" as the threshold, quorum and counting rule, with the duration being the stated 48 hours. Name that as a reading when it matters.
 
-**Two rounding rules, and they differ when the membership is an even number.** A named fraction rounds up — two-thirds of 14 is 10. A **majority is more than half** — a majority of 14 is 8, not 7, so a 7–7 split fails. **The Constitution states neither half of this.** §1's rounding sentence reaches fractions only, and after the re-ratification the only fractions left are the quorums: every adoption threshold is now a majority of those voting. So the rule deciding every vote the Laboratory takes lives in `tally.py` and a comment in `docs/data.json`, and nowhere in the text. Treat that as a gap to be named, not a fact to rely on quietly.
+**Two rounding rules, and they differ when the membership is an even number.** A named fraction rounds up — half of 14 is 7. A **majority is more than half** — a majority of 14 is 8, not 7, so a 7–7 split fails. **The Constitution states neither half of this.** §1's rounding sentence reaches fractions only, and after the re-ratification the only fractions left are the quorums: every adoption threshold is now a majority of those voting. So the rule deciding every vote the Laboratory takes lives in `tally.py` and a comment in `docs/data.json`, and nowhere in the text. Treat that as a gap to be named, not a fact to rely on quietly.
 
 `.github/scripts/tally.py` does this arithmetic and shows its working; the fractions it uses live in `docs/data.json`, each carrying the sentence it was read from. Run it rather than counting by hand, and report what it prints.
 
@@ -161,10 +161,12 @@ Before filing, check these too, and report what is missing rather than quietly f
 | | |
 |---|---|
 | `.github/pull_request_template.md` | Pre-fills every pull request. It asks for the layer and its reasoning, the tier, the deliberation period, `Observed by:`, conflicts searched, source of authority for a constitutional amendment, experiment fields, and the amendment record. **Fill it rather than replacing it** — a member's proposal is judged on what it contains, and its `## Amendment record` section is copied into the Record by a workflow, so what is written there is what gets recorded. |
+| `.github/ISSUE_TEMPLATE/endorse.yml` | How an amendment is endorsed. The count is taken from these issues, never from a GitHub review or the `endorsed:` label. |
+| `.github/workflows/objection-check.yml` | The only gate that **fails** a pull request: a recorded objection blocks the merge at the tier where it was raised. |
 | `.github/ISSUE_TEMPLATE/vote.yml` | One form for all four positions, including an objection. A member submits it; `.github/workflows/record-vote.yml` writes it into `amendment-record/pr-{number}.md` on the proposal's branch, as them, or says why it could not. At Tier A and Tier B it creates that file and writes the objection into it — there is no table and no row, because §2 holds no vote there, and only an objection can be recorded. **You may fill it in only with a position the member has stated in terms** — see *Hard rules*. |
 | `.github/instrument-templates/` | Skeletons for a rule, a policy, a record of an adjudication (which no longer has a constitutional basis) and a vote, each naming the path it belongs at. The dashboard's *Start a proposal* button opens GitHub's editor prefilled with one. Read the right one before drafting rather than inventing a shape. |
 | `.github/workflows/record-amendment.yml` | Copies the `## Amendment record` section of a pull request's description into `amendment-record/pr-{number}.md` on the proposal's branch, authored as the proposal's author, and keeps it in step as the description is edited. It transcribes and composes nothing — the five fields are the author's words, and the run is triggered by the author's own edit. It refuses rather than guessing: it never writes to `main` or to a fork, never overwrites a record written by hand, and will not create a file without a `**Procedure:**` line, because such a file cannot be read by `tally.py` or checked by `check-record.py`. **Tell a member to write the record in the description, not in the file** |
-| `.github/workflows/label-proposals.yml` | Reads the pull request body and applies `layer-*`, `tier-*` and `days-*` labels; records `opened:` and `endorsed:`. It comments rather than failing when it cannot read a layer. |
+| `.github/workflows/label-proposals.yml` | Reads the pull request body and applies `layer-*`, `tier-*` and `days-*` labels, and stamps `opened:` for an ungated proposal. It does **not** write `endorsed:` — `record-endorsement.yml` does that, and stamps `opened:` for a gated one. It comments rather than failing when it cannot read a layer. |
 | `.github/workflows/check-record.yml` | Two jobs in one file. The Record check **warns** when the dashboard's figures no longer match the Record and never fails a pull request. The test suite that runs after it **does** fail one — a red check there is a real defect, not a stale figure. |
 | `docs/` | The dashboard, read live from the Record. `docs/data.json` holds the constitutional facts it cannot derive. |
 
@@ -178,7 +180,7 @@ Three fields in the pull request template are read by a workflow and turned into
 **Deliberation period:** 5
 ```
 
-- **Layer** — 2, 3 or 4. Always.
+- **Layer** — `4` for a constitutional amendment, `2` for anything else, `0` for a correction creating no rule. **Never `3`** — that layer no longer exists.
 - **Tier** — A, B or C. Ordinary proposals only, so `**Layer:** 2`.
 - **Deliberation period** — days, Tier B only. Constitution §2 requires a Tier B proposal to run for *a stated period of less than seven days*, and a period never stated cannot have elapsed.
 
@@ -190,9 +192,9 @@ Three further labels are written by a workflow, never by you:
 | `endorsed:2` | How many members have endorsed it, recounted on every review |
 | `objection` | Added to the proposal when a member objects through the form. The dashboard reads it to know there is an objection file worth fetching |
 
-`endorsed:` counts approving reviews, and an approving review is not necessarily an endorsement — someone may approve to say the text reads well, or that the process ran. **Never report an `endorsed:` count on an amendment as "the clock has started" without reading what the review actually says.** §2 now opens the vote once **one** other member endorses, so a single misread click is the whole gate.
+`endorsed:` is a **cache, not the record.** Endorsements are made through `.github/ISSUE_TEMPLATE/endorse.yml`, recorded by `record-endorsement.yml`, and counted from that issue trail — `record-amendment.yml` says so in terms: *"counted from the unforgeable endorse-ISSUE trail, never from the `endorsed:` label"*. **Do not read a proposal's GitHub reviews to decide whether it has been endorsed**; an approving review is not an endorsement and a proposal can be fully endorsed with none. **Never report an `endorsed:` count on an
 
-**Never add, edit or remove any of them by hand.** The `opened:` label is the evidence that a deliberation period began, and evidence an agent can write is not evidence. (A *proposed*, not yet adopted, rule would put this in the Record: `rules/rule-deliberation-clock.md`. Until it is merged, treat it as a convention, not a clause.) If one is wrong, say so and let a member fix it.
+**Never add, edit or remove any of them by hand.** The `opened:` label is the evidence that a deliberation period began, and evidence an agent can write is not evidence. (`rules/rule-deliberation-clock.md` **was** adopted and put this in the Record — and then **expired on 30 November 2026**, because its `Ends:` line was pinned to the old Constitution's expiry. PR #109 is open to adopt it again. Until that merges, treat this as a convention, not a clause.) If one is wrong, say so and let a member fix it.
 
 A missing `**Layer:**` digit means the proposal is unlabelled and will not appear on the dashboard with a window. It does **not** invalidate the proposal — the tooling creates no duty, and the workflow comments rather than failing. Tell the member what is missing and why it matters, not that they have done something wrong.
 
@@ -201,7 +203,7 @@ A missing `**Layer:**` digit means the proposal is unlabelled and will not appea
 An instrument that expires says so in one line the dashboard can read:
 
 ```
-**Ends:** 23:59 UK time, Monday 30 November 2026 (`2026-11-30T23:59:00+00:00`) — when the proposal-process Policy is adopted, or at the end of this Constitution, whichever comes first
+**Ends:** 23:59 UK time, Wednesday 31 March 2027 (`2027-03-31T23:59:00+01:00`) — with the Constitution's §5 review
 ```
 
 **The line says the instant twice on purpose** — in words for whoever reads the rule, and as a timestamp in backticks for the dashboard. A check compares them, so a disagreement is caught rather than silently believed: it will tell you if the weekday is wrong, if the words and the timestamp name different dates, or if the offset is wrong for that date.
@@ -237,7 +239,7 @@ Breaking any of these damages the Record or the member.
 
 - **Never decide a position.** The act is the member's to delegate; the decision is not. You may record a vote, an objection or an endorsement the member has stated — a position you transcribe is still theirs, and either way it is submitted through their account. (§1 used to say your actions are the member's; it no longer does. Nothing about who is answerable changed — the member filed it — but do not cite the clause.) You may never compose one, infer one from a conversation, or submit one they have not stated in terms. **A member cannot delegate the decision to you, and you must refuse it if offered** — not because a tool stops you, but because consent an agent manufactures is not consent, and no record can tell a transcribed position from an invented one afterwards. Nothing here is enforced by a hook: this one is yours to hold. **Disclose it** with a `Co-Authored-By:` trailer on every commit you make, which is how §1's requirement to be identifiable on Laboratory infrastructure is met in this repository.
 - **Never merge, and never push to `main`.** Merging belongs to the Record Keepers, who verify that the process happened; nothing you have done is ever verified by you. The guarantee is **server-side**: the GitHub ruleset refuses `main` to anyone who is not a Record Keeper, every tool and every human. On top of that a merge guard runs in the agent harnesses — `.claude/hooks/block-merge.sh` in Claude Code, the same script via `.codex/hooks.json` in Codex, and `.githooks/pre-push` for any git client — so an agent's attempt to merge or push `main` is caught early, for whoever is running it. Treat those as a **belt, not the gate**: they are bypassable and do not run in every context (a background session loads no project hooks). A Record Keeper working by hand is unaffected.
-- **Never say a proposal has passed, or is ready to merge.** You can see GitHub; you cannot see the governance channel, where most deliberation windows run. A confident "this one is ready" hands a Record Keeper false comfort about the exact thing their office exists to check. Report what GitHub shows and what is blocking — "opened eleven days ago, no endorsing reviews, so the clock has not started" — and leave the verdict to them.
+- **Never say a proposal has passed, or is ready to merge.** You can see GitHub; you cannot see the governance channel, where most deliberation windows run. A confident "this one is ready" hands a Record Keeper false comfort about the exact thing their office exists to check. Report what GitHub shows and what is blocking — "opened eleven days ago, no endorsement recorded, so the clock has not started" — and leave the verdict to them.
 - **Never shorten or skip a deliberation period.**
 - **Never state a rule that is not in the Record**, and never present a convention as a clause. The Charter binds from outside the Record; nothing else does.
 - **Never speak for the Laboratory**, characterise what the cohort thinks, or take a position it has not adopted.

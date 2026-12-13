@@ -13,7 +13,7 @@ procedure, freezing the list of who may vote and writing out the threshold — d
 makes. No tool may do it for you.
 
 WHO WRITES A ROW: the member it belongs to. Where a member does not or cannot use
-GitHub, the Convener writes it and says so in the commit message (Section 1).
+GitHub, a Record Keeper writes it and says so in the commit message (Section 1 — the Convener office was abolished at the re-ratification).
 An agent may never author a position. The Constitution no longer says an agent
 "holds no membership, no vote, and no standing" — that sentence was removed at
 the re-ratification — but a position an agent composed is not the member's, and
@@ -70,7 +70,7 @@ Everything from here down is the full form, for a tier that votes.
 
 # Amendment record — PR #NNN: <proposal title>
 
-**Procedure:** <Tier C | Layer 3 Policy | Layer 4 Constitutional | Emergency | Re-ratification | §3.9 recall | §4 remedy | §4 removal>
+**Procedure:** <Tier C | Constitutional amendment | Emergency | §4 no confidence>
 **Carries if:** <the Constitution's own words> — **N of 14**
 **Opened:** 2026-10-06 12:00 UK (`2026-10-06T12:00:00+01:00`)
 **Closes:** 2026-10-13 12:00 UK (`2026-10-13T12:00:00+01:00`)
@@ -89,9 +89,12 @@ vote opens and the blob it came from is cited above, so it is a fact about this
 vote rather than a figure that goes stale when membership changes.
 
   Two rounding rules, and they differ on an even number of members:
-    a named fraction rounds up            two-thirds of 14 -> ceil(9.33) = 10
+    a named fraction rounds up            half of 14       -> ceil(7)   = 7
     a majority is MORE THAN HALF          majority of 14   -> 7 + 1     = 8
   A majority of 14 is 8, not 7. Seven of fourteen is a tie, and a tie fails.
+  Every adoption threshold in the Constitution is now a majority of those
+  voting, so the fraction rule reaches only the quorums. The Constitution
+  states NEITHER rule: both live in tally.py and a comment in data.json.
 
 OPENED / CLOSES — both forms, every time: the words a person reads, then the
 instant a machine reads, backticked. The offset is explicit because the United
@@ -121,10 +124,9 @@ Opened and Closes. Then vote again.
 
 **Positions:** `preference` · `toleration` · `abstention` · `objection` · `—` not answered.
 
-> **Only `preference` counts as affirmative support.** Where a procedure needs
-> affirmative support from a fraction of all members — Layer 3, Layer 4 and
-> re-ratification all do — toleration, abstention and never answering are the
-> same number. None of them is a yes.
+> **Only `preference` counts toward a majority.** Toleration and abstention
+> reach the quorum and nothing else; never answering does neither. None of
+> the three is a yes.
 
 ## Amendment record
 
@@ -155,7 +157,7 @@ months the question is never "what did we decide" — the text says so — it is
 this still fit?", and nothing else in the Record answers it.
 -->
 
-**How it was made:** <one sentence. §2's own examples: by consent, by consensus,
+**How it was made:** <one sentence. §1's own examples: by consensus or majority,
 by majority or supermajority vote. For a Tier A rule nobody objected to: "Lazy
 consensus — posted to the governance channel on 4 October, no objection within the
 48-hour window." Where there was a vote, the numbers.>
@@ -170,7 +172,7 @@ Anything a reader would otherwise have to reconstruct from scattered comments.>
 
 **Abstentions or objections:** <§1 asks for these "in aggregate where the
 applicable procedure uses an anonymous or secret ballot" — which in this
-Constitution is §3.2 elections and nothing else, so name people here. "None" if
+Constitution is §4 elections and nothing else, so name people here. "None" if
 there were none. The objections themselves stay in full above.>
 
 ## Result
@@ -182,7 +184,7 @@ Affirmative N of 14, needed N.
 preference N · toleration N · abstention N · objection N · not answered N
 
 <!--
-SHOW THE WORKING. Section 3 makes a Record Keeper "verify that the vote happened
+SHOW THE WORKING. Section 4 makes a Record Keeper "verify that the vote happened
 and that the correct outcome is recorded" — a comparison, so there has to be
 something to compare. Rows alone offer nothing to verify; a result alone offers no
 evidence.
@@ -199,10 +201,10 @@ word is for.
 NOBODY CHOSE PREFERENCE OR OBJECTION? Then even with quorum met there is
 nobody to count a majority of, so it does not carry. Say that in words.
 
-NO VERDICT AVAILABLE for an Emergency resolution or a Section 3.9 recall: neither
+NO VERDICT AVAILABLE for an Emergency resolution or a the §4 no-confidence vote: neither
 states its denominator unambiguously. Print both readings and say the Constitution
 does not settle it. Guessing a number here would set a threshold, which Section 2
-reserves to Layer 4.
+reserves to the constitutional amendment process.
 -->
 
 ## Objections

@@ -14,7 +14,7 @@ The re-ratified Constitution **deleted the Monthly review subsection** — the o
 - *"At monthly review, expiring experiments are evaluated."* An experiment not evaluated *"expires automatically"*, so an experiment can now lapse for want of a meeting the Constitution no longer requires anyone to call.
 - The Safety Policy's conduct route draws its mediator at random from volunteers who *"volunteer at the first monthly review"*. No review, no pool.
 
-So nobody is obliged to convene it and nobody is named to. In practice whoever is closest to the subject convenes, which is how the re-ratification expects meetings to work — the patch notes say the Convener was removed because *"it makes more sense for whoever is closest to a meeting's subject to convene it"*. That reasoning does not reach a review of everything.
+So nobody is obliged to convene it and nobody is named to. In practice whoever is closest to the subject convenes, which is how the re-ratification expects meetings to work — the drafters' stated reason for removing the Convener was that whoever is closest to a meeting's subject should convene it. **That reasoning is not in the Record** — it was in a companion document to the re-ratified draft, so do not cite it as though a reader could follow it. And it does not reach a review of everything.
 
 **Say this when handing over an agenda**, rather than implying a standing obligation that was repealed. It is on the open list for the next amendment.
 
@@ -43,7 +43,7 @@ The Constitution no longer expires. §5 sets a **review period from 25 March 202
 
 Read office terms out of `roles.md` rather than assuming. Under §4 a term runs two months from the declaration of the result, or from the close of nominations where a position was uncontested — not from a fixed calendar date. The Agent initiates the next selection; if the Agent cannot act, the Deputy Agent; if neither, any member.
 
-Three tooling rules ended with the §5 review rather than with the Constitution: check their `Ends:` lines rather than assuming they still run.
+Three tooling rules **expired on 30 November 2026** — see §6 below — because their `Ends:` lines were pinned to the old Constitution's expiry. PR #109 is open to adopt them again, ending with the §5 review instead. Read their `Ends:` lines rather than assuming either way.
 
 ## 3. Open proposals, and what blocks each
 

@@ -34,7 +34,7 @@ Git is a version control system — it tracks every change ever made to a set of
 
 Key concepts:
 
-- **Repository (repo)** — a folder of files with its full history. Ours holds the constitution, rules, policies, and disputes.
+- **Repository (repo)** — a folder of files with its full history. Ours holds the constitution, rules and policies.
 - **Branch** — a parallel version of the repo where you can make changes without affecting the main copy. Think of it as a draft.
 - **Commit** — a saved change. Every commit has a timestamp, an author, and a description. Commits are permanent.
 - **Pull request (PR)** — a proposal to merge a branch into `main`. It shows what changed and has a space for discussion, evidence, and approvals.
@@ -71,13 +71,11 @@ rules/
   rule-{name}.md                     Standalone rules, no policy area or crossing several
 amendment-record/
   pr-{number}.md                     How one proposal was decided, beside the text it decided
-disputes/
-  dispute-{date}-{name}.md           A decision, binding on the parties only
 AGENTS.md                            Instructions for members' AI agents
 CLAUDE.md                            One line, pointing at AGENTS.md
 CONTRIBUTING.md                      This guide
 .github/
-  ISSUE_TEMPLATE/                    One form: Record a position on a vote
+  ISSUE_TEMPLATE/                    Two forms: Record a position on a vote; Endorse a proposal
   pull_request_template.md           What every pull request is asked for
   instrument-templates/              Skeletons for a rule, a policy, an adjudication (left over), a vote
   workflows/, scripts/               Labelling, recording a vote, and the checks. The Record check warns; the test suite fails the pull request
@@ -195,14 +193,14 @@ Without `gh` authenticated, an agent can read and draft but cannot open a pull r
 - **[Claude Cowork](https://claude.com/product/cowork)** — Anthropic's desktop application. The instructions in `AGENTS.md` apply the same way; whether the skills and hook behave identically there is untested.
 - **[opencode](https://opencode.ai)** — MIT-licensed and open source, terminal and desktop, reads `AGENTS.md`, and supports many model providers rather than one. **The option that ties the Laboratory to no vendor**, which is worth something in a record meant to outlast any of us.
 
-Nothing here mandates a tool. The Constitution's Communications Infrastructure section says platforms are "implementation details to be determined and updated by the laboratory from time to time" — so this is a note on what currently works, not a rule, and anyone adopting something else should say so and improve this list.
+Nothing here mandates a tool. The Constitution's Communications Infrastructure section says platforms are "implementation details to be determined and updated by the laboratory as they see fit time" — so this is a note on what currently works, not a rule, and anyone adopting something else should say so and improve this list.
 
-#### Declaring it — required by the Constitution, with nowhere yet to record it
+#### Declaring it — a convention now, with nowhere to record it
 
-Section 1 says an agent must be **documented and communicated to the rest of the membership**. There is no register, and nothing in the Record records who is running what. Until there is — the AI policy is the obvious place to create one — the minimum that satisfies the clause is:
+**The Constitution no longer requires this.** The old §1 asked that an agent be *"documented and communicated to the rest of the membership"*; that sentence went at the re-ratification, leaving only the requirement that an agent be identifiable. Declaring yours is still the right thing to do, and the Laboratory may want the duty back — but it is a convention today, not a clause. There is no register, and nothing in the Record records who is running what. Until there is — the AI policy is the obvious place to create one — the minimum that satisfies the clause is:
 
 1. **Post once to the governance channel** saying you are running an agent and what it is. That is the communicating.
-2. **Say so on every proposal it helped prepare**, naming yourself as the member responsible. That is the identifying, and Section 1 requires it separately: an agent acting on Laboratory infrastructure must be *clearly identifiable as that member's agent*.
+2. **Say so on every proposal it helped prepare**, naming yourself as the member responsible. That is the identifying, and it is the one thing Section 1 still requires: an agent acting on Laboratory infrastructure must be *clearly identifiable as that member's agent*.
 3. **Mark its commits.** A `Co-Authored-By:` trailer naming the agent does this, and survives in the history where a pull request comment does not.
 
 #### Three labels it must never touch
@@ -259,7 +257,7 @@ git push -u origin rule-quiet-hours
 gh pr create          # fills in the pull request template
 ```
 
-For constitutional amendments, edit `constitution.md` on a new branch. Two endorsements through the Endorse form start the seven-day clock.
+For constitutional amendments, edit `constitution.md` on a new branch. **One** endorsement through the Endorse form opens the vote, which runs for seven days.
 
 ### Filling in the pull request template
 
@@ -323,7 +321,7 @@ One table, one row per member — **all of them, including anyone who has said n
 
 **An objection goes in the file, in full** — its reason *and* a suggested route forward, both of which Section 2 requires. A reason that lives only in a pull request comment is not in the Record: `git clone` retrieves none of it. Link the discussion for context; put the operative sentences in the file.
 
-When the window closes, write the result in with the arithmetic shown, so a Record Keeper verifying it under Section 3 has something to verify *against*. `python3 .github/scripts/tally.py amendment-record/pr-{number}.md` recomputes it and prints the working; it is advisory, and a check warns if the written result and the rows disagree.
+When the window closes, write the result in with the arithmetic shown, so a Record Keeper verifying it under Section 4 has something to verify *against*. `python3 .github/scripts/tally.py amendment-record/pr-{number}.md` recomputes it and prints the working; it is advisory, and a check warns if the written result and the rows disagree.
 
 Section 1's amendment record — how it was made, the assumptions it rests on, its status, notes from the discussion, abstentions or objections — goes in the **pull request description**, under `## Amendment record`. A workflow copies it into `amendment-record/pr-{number}.md` on this branch, so it merges along with the text it records. Fill it in once, where you were already writing; edit the description later and the file follows.
 
@@ -367,7 +365,7 @@ You do not need git, a clone, or anything installed. The **Start a proposal** bu
 | | | |
 |---|---|---|
 | An Ordinary rule | `**Layer:** 2` | `rules/rule-untitled.md` |
-| A Policy | `**Layer:** 2` with a tier | `policies/{area}/policy.md` — replace `{area}` |
+| A Policy | `**Layer:** 2` with a tier | `policies/{area}/policy.md` — replace `{area}`. **The button and the template still say Layer 3**, and the template still describes "one endorsement, a preference mapping, seven days, and a majority of all members" — a process the Constitution repealed. Overwrite that with `2` and a tier when you fill the form, and expect a `layer-3` label you will need corrected |
 | A record of an adjudication | — | `disputes/dispute-untitled.md`. **This template is left over**: adjudication is no longer in the Constitution, and the Safety Policy §5 sets out the conduct route instead |
 
 Amending the Constitution is the constitutional process and **edits `constitution.md` itself** rather than adding a file, so it is a link in that dialog rather than one of the choices.
@@ -411,14 +409,14 @@ Nothing is deleted from the record. To retire a rule, change its status to **arc
 
 ## What the Constitution requires of this repository
 
-Section 1 provides that GitHub branch protection enforces approval requirements per path, that Record Keepers are the only members with merge access, and that the authoritative history may not be rewritten to erase an adopted decision.
+Section 4 provides that only the Record Keepers have merge access, and Section 1 that the authoritative history may n and that the authoritative history may not be rewritten to erase an adopted decision.
 
 | Requirement | Status |
 |---|---|
 | No direct changes to `main` — everything through a pull request | **Configured** |
 | No force-pushing, no deleting the branch | **Configured** |
 | Only Record Keepers can merge | **Configured**, as "only organisation administrators", which is how the office is implemented |
-| Per-path approval requirements | **Not configured, and not configurable.** GitHub cannot vary a required review count by file |
+| ~~Per-path approval requirements~~ | **No longer required.** The old §1 said branch protection "enforces approval requirements per path"; that sentence was deleted with the layer scheme, and GitHub could not have done it anyway |
 | Issue forms, pull request template, instrument templates | Configured |
 
 `.github/ruleset-main.json` records the live configuration so a change to who can merge is something members can read and object to, rather than a setting two administrators can alter silently. If the file and the live settings disagree, the settings are what is in force and the file is wrong.

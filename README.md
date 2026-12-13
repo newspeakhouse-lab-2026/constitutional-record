@@ -30,7 +30,7 @@ A time-limited experiment takes the `exp-` prefix, states a hypothesis, success 
 | `constitution.md` | The Constitution. The authority. |
 | `members.md` | Authoritative membership — fourteen members. Every threshold is a fraction of this. |
 | `roles.md` | Current role holders and when their terms end, maintained by the Record Keepers. |
-| `policies/` | One folder per governed area: `finance`, `guest-room`, `safeguarding-and-wellbeing`. The first two of those are the protected policies. |
+| `policies/` | One folder per governed area: `finance`, `guest-room`, `safeguarding-and-wellbeing`. **`finance` and `safeguarding-and-wellbeing` are the protected policies** — not `guest-room`. |
 | `rules/` | Standalone Ordinary Rules — eleven of them. |
 | `amendment-record/` | One file per proposal, named for its pull request. How it was decided: the record §1 requires of every amendment — how it was made, the assumptions it rests on, its status, notes from the discussion, and any abstentions or objections. Where the procedure held a vote, that file also carries the roll. |
 | `CONTRIBUTING.md` | **How to propose, deliberate and record a decision.** Start here. |

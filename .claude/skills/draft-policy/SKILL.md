@@ -5,7 +5,7 @@ description: Draft a policy or other substantial instrument from first principle
 
 # Draft a policy
 
-`AGENTS.md` covers layers, thresholds, filing and the hard rules. This is about the craft.
+`AGENTS.md` covers the two processes, thresholds, filing and the hard rules. This is about the craft.
 
 The Laboratory is a research programme. An instrument that governs but teaches nothing has done half its job.
 

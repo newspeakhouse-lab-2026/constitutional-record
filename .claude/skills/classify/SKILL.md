@@ -29,7 +29,7 @@ Toleration and Abstention count toward quorum and not toward the majority. Only 
 
 ## Which files are protected
 
-§2 names "the Treasury Policy" and "the Safety Policy". Neither name appears in the Record. They are:
+§2 names "the Treasury Policy" and "the Safety Policy". **No file in the Record carries either title.** They are:
 
 | The Constitution says | The file is |
 |---|---|
