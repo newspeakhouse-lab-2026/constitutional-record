@@ -14,8 +14,10 @@ makes. No tool may do it for you.
 
 WHO WRITES A ROW: the member it belongs to. Where a member does not or cannot use
 GitHub, the Convener writes it and says so in the commit message (Section 1).
-An agent may never author a position — Section 1: it "holds no membership, no
-vote, and no standing."
+An agent may never author a position. The Constitution no longer says an agent
+"holds no membership, no vote, and no standing" — that sentence was removed at
+the re-ratification — but a position an agent composed is not the member's, and
+no record can tell a transcribed position from an invented one afterwards.
 
 EVERY MEMBER ENTITLED TO VOTE GETS A ROW, including those who have said nothing.
 Every threshold is a fraction of that list, so the list must be visible for the

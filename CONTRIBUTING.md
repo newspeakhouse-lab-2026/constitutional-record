@@ -146,9 +146,13 @@ For Tiers B and C, where the Constitution names no trigger, the safe practice is
 
 ### Working with an AI agent
 
-Constitution §1 permits any member to run an AI agent, provided it is **documented and communicated to the rest of the membership**, and requires that an agent acting on Laboratory infrastructure be **clearly identifiable as that member's agent**. It holds no membership, no vote and no standing, and its actions are your responsibility.
+**The Constitution now says one thing about this, and it is short.** §1 *Computational tools*, in full:
 
-**This is not the Agent.** The Agent is a constitutional office under Constitution §4 — a member, filled for a two-month term, through whom the Laboratory acts as a body. Constitution §1 does allow the Laboratory to augment that office with a computational system, but only by Ordinary resolution and only on open-source models with no external logging and no individual holding admin access alone. Nothing like that exists. An agent you run is your tool, under your name, and speaks for nobody but you.
+> AI Agents operating on behalf of members on Laboratory infrastructure (e.g. communications channels, GitHub) must be clearly identifiable as AI Agents of the respective member of the Laboratory.
+
+That is the whole clause. An agent you run holds no membership, no vote and no standing, and its actions are your responsibility — but understand that **the Constitution no longer says so.** The sentence that did was removed at the re-ratification, along with the requirement to document and communicate your agent to the membership. What remains is identifiability, and the plain fact that an agent is not a member.
+
+**This is not the Agent.** The Agent is a constitutional office under Constitution §4 — a member, filled for a two-month term, through whom the Laboratory acts as a body. An agent you run is your tool, under your name, and speaks for nobody but you.
 
 So the division is fixed:
 
@@ -156,17 +160,15 @@ So the division is fixed:
 
 **Only you can** post to the governance channel, endorse, vote, raise an objection or state a consent position, and — as a Record Keeper — verify and merge. An agent may draft any of those for you to send. It must not send them. Consent that an agent can manufacture is not consent.
 
-#### Which model you may use — the clause people misread
+#### Which model you may use
 
-Section 1 contains two permissions, one after the other, and they bind differently:
+**No restriction at all, now.** Claude, GPT, a local Llama — the Constitution is indifferent. What it asks of you is identifiability, and nothing else.
 
-> Any member may choose to run an AI agent, provided it is documented and communicated to the rest of the membership.
+This used to be the most misread passage in the document. The old §1 carried two permissions: one letting any member run an agent if it was documented and communicated, and a second letting the Laboratory augment the **Agent office** with a computational system — that one, and only that one, requiring *"open-source models with no external logging"*. People read the second as binding their own agent. It never did.
 
-> By Ordinary resolution, the Laboratory may also augment the Agent role with a computational system… **The system runs on open-source models with no external logging.**
+**Both are now deleted.** The re-ratification cut §1 *Computational tools* down to the single identifiability sentence. So the open-source constraint is gone, and with it the only route by which the Laboratory could have adopted an agent of its own: there is no provision to augment the office any more, by Ordinary resolution or otherwise.
 
-**The open-source requirement applies only to the second.** It governs a system that augments the Agent *office* — something the Laboratory would have to adopt by Ordinary resolution, and which does not exist. **An agent you run yourself has no model restriction.** Claude, GPT, a local Llama: the Constitution is indifferent. What it asks of you is disclosure and identifiability, not a particular vendor.
-
-If the Laboratory ever does want an agent of its own, that clause becomes binding and rules most hosted models out. That is a conversation worth having on its own terms, not one to drift into.
+If the Laboratory ever wants an agent of its own, that now needs a constitutional amendment rather than an Ordinary resolution — and the open-source and no-external-logging safeguards would have to be written back in deliberately, because nothing carries them today. Worth knowing before anyone proposes one.
 
 #### Setting one up
 
@@ -209,7 +211,7 @@ The `opened:` and `endorsed:` labels are written by a workflow. **An agent must 
 
 #### When it gets something wrong
 
-It is your proposal. Section 1 is unambiguous that an agent's actions are the member's responsibility, and "the agent drafted it" is not a defence for a clause nobody checked. Read what it wrote before you file it — particularly which process it claims and why, which is the part the cohort will test first.
+It is your proposal. The Constitution no longer says in terms that an agent's actions are the member's — that sentence went at the re-ratification — but nothing changed about who is answerable: you filed it, under your name. "The agent drafted it" is not a defence for a clause nobody checked. Read what it wrote before you file it — particularly which process it claims and why, which is the part the cohort will test first.
 
 ## Doing it
 
