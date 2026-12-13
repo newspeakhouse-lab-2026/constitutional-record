@@ -8,7 +8,7 @@
 
 ## Framing — for the top of the Polis
 
-> **Emys — mapping where we stand.** Emys is a proposed community AI for the Lab. For a two-month experiment it would read our shared channels into a searchable memory, give each of us a private AI workspace, send a personalised digest of what concerns us, and connect read-only to the house's tools (booking, library, calendar, the Record). It is run by one member on a server he rents, not by the Laboratory, which pays the cost and sets the terms. The full proposal — policy, rationale, privacy declaration — is in `policies/community-ai/`.
+> **Emys — mapping where we stand.** Emys is a proposed community AI for the Lab. For a four-month experiment it would read our shared channels into a searchable memory, give each of us a private AI workspace, send a personalised digest of what concerns us, and connect read-only to the house's tools (booking, library, calendar, the Record). It is run by one member on a server he rents, not by the Laboratory, which pays the cost and sets the terms. The full proposal — policy, rationale, privacy policy — is in `policies/community-ai/`.
 >
 > This Polis is not the vote. It is here to surface what we actually agree and disagree on, so the proposal can be shaped before it is put to the cohort. Vote **agree / disagree / pass** on each statement, and **add your own**. The aim is to find the real clusters of opinion, not to win an argument.
 

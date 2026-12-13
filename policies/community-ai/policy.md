@@ -1,13 +1,13 @@
 # Policy: Community AI (Emys)
 
 **Layer:** 3 · **Status:** experimental
-**Ends:** 23:59 UK time, Friday 29 January 2027 (`2027-01-29T23:59:00+00:00`) — a two-month experiment, **conditional on the Constitution continuing**: this Constitution expires on 30 November 2026 unless re-ratified or replaced (§5), and the Laboratory's authorisation under this policy ends with it if it is not. Renewable by a further proposal.
+**Ends:** 23:59 UK time, Friday 26 March 2027 (`2027-03-26T23:59:00+00:00`) — a four-month experiment, **conditional on the Constitution continuing**: this Constitution expires on 30 November 2026 unless re-ratified or replaced (§5), and the Laboratory's authorisation under this policy ends with it if it is not. Renewable by a further proposal.
 
 ## 1. Purpose and scope
 
 1.1 This policy authorises the Laboratory and its members to use **Emys**, a community AI run by @emergentvibe. It is not an authorisation for Emys to exist: Constitution §1 permits a member to run an AI agent on their own responsibility.
 
-1.2 Emys does four things. It gives each member a private AI workspace. It maintains a searchable memory of the Laboratory's own shared channels. It sends a member a personalised digest of what is happening and what has been posted that concerns them, which that member may turn off. And it connects read-only to **the Laboratory's instruments** — the library application, the room booking system at `booking.newspeak.house`, the Laboratory's Google Calendar, its coordination spreadsheets, topic.forum, and this Constitutional Record. Section 7 governs that access.
+1.2 Emys does four things. It gives each member a private AI workspace. It maintains a searchable memory of the Laboratory's own shared channels. It sends a personalised digest of what is happening and what has been posted that concerns them to any member who has asked for one — the digest is off until a member turns it on. And it connects read-only to **the Laboratory's instruments** — the library application, the room booking system at `booking.newspeak.house`, the Laboratory's Google Calendar, its coordination spreadsheets, topic.forum, and this Constitutional Record. Section 7 governs that access.
 
 1.3 Emys serves Laboratory members and the Faculty who have joined the Laboratory's Discord server, and is reached through that server and at the Laboratory's own URL, `2026.newspeak.house/emys`, authenticated against the same membership — the same Emys either way, with the same workspace, memory and limits. It is made available to no other community or organisation, and takes no input from anyone else.
 
@@ -25,7 +25,7 @@
 
 3.1 Emys is run and administered by **@emergentvibe** ("the operator"), alone, on infrastructure the operator rents and controls. The Laboratory does not hold, and does not by this policy assume, administrative access to Emys or to the machine on which it runs. The web interface in clause 1.3 is served through the Laboratory's own server, so requests to it and answers from it pass through Laboratory infrastructure on the way.
 
-3.2 The operator may appoint members as **Emys administrators**. An Emys administrator holds Emys's own administrative commands — its configuration, the channel inclusions under clause 6.1, and the exclusions decided under clause 6.3 — and holds no access to the machine or to the engine. An Emys administrator may discharge any duty of the operator that does not require the operator's own access.
+3.2 The operator may appoint members as **Emys administrators**. An Emys administrator holds Emys's own administrative commands — its configuration, the channel inclusions under clause 6.2, and the exclusions decided under clause 6.4 — and holds no access to the machine or to the engine. An Emys administrator may discharge any duty of the operator that does not require the operator's own access.
 
 3.3 Emys is identified in every interaction as an AI agent run by @emergentvibe, as Constitution §1 requires of an AI agent operating on Laboratory infrastructure. Emys takes no position the Laboratory has not adopted.
 
@@ -47,21 +47,25 @@
 
 5.2 In this experiment, nothing from them enters the shared community memory (section 6). It may do so only by a further proposal, and only where each contribution — including a member's own work shared with their own instance — is shown to, and approved by, that member before it is shared. Connecting members to one another on that basis is outside this experiment.
 
-## 6. The shared community memory
+## 6. What Emys stores
 
-6.1 Emys reads the server's shared Discord channels by default, and stores in a searchable community memory only factual community knowledge — events, schedules, logistics, resources, and decisions — with the source attributed. A channel created after Emys is deployed is not read until an Emys administrator includes it.
+6.1 **The message mirror.** Emys keeps a copy of the messages in the shared channels it reads, so that it can search them — Discord's interface does not allow searching from outside. The mirror holds what those channels hold, **including material that clause 6.3 keeps out of the community memory**. It is not the community memory, and clauses 6.2 and 6.3 do not limit it. A message deleted or edited in Discord is deleted or changed in the mirror; the mirror is not populated until that holds (clause 9.4).
 
-6.2 It does not store opinions, arguments, complaints about people, third-party claims about anyone, or anyone's health, relationships, or personal circumstances.
+6.2 **The community memory.** From what it reads, Emys stores in a searchable community memory only factual community knowledge — events, schedules, logistics, resources, and decisions — with the source attributed. Emys reads the server's shared Discord channels by default; a channel created after Emys is deployed is not read until an Emys administrator includes it.
 
-6.3 A channel is excluded from processing by Ordinary resolution, which any member may propose; on exclusion, whatever was already taken from that channel is removed from the shared memory. A personal-feed channel is read only if its owner opts in. A member who wants their own material out needs no resolution — clause 10.4 is theirs alone.
+6.3 The community memory does not hold opinions, arguments, complaints about people, third-party claims about anyone, or anyone's health, relationships, or personal circumstances.
 
-6.4 Messages already in the shared channels when Emys is deployed are processed under the same limits as live ones (clauses 6.1, 6.2 and 6.3).
+6.4 A channel is excluded from processing by Ordinary resolution, which any member may propose; on exclusion, whatever was already taken from that channel is removed from the mirror and from the community memory. A personal-feed channel is read only if its owner opts in. A member who wants their own material out needs no resolution — clause 10.4 is theirs alone.
 
-6.5 Emys may store in the community memory what it reads from the instruments in clause 1.2, under the same limits as clauses 6.1 and 6.2.
+6.5 Messages already in the shared channels when Emys is deployed are processed under the same limits as live ones (clauses 6.1 to 6.4).
 
-6.6 The shared community memory may be seeded from the Laboratory's and the programme's own documents: this Constitutional Record, the Newspeak House charter and programme document, and the Laboratory's newsletters.
+6.6 Emys may store in the community memory what it reads from the instruments in clause 1.2, under the same limits as clauses 6.2 and 6.3.
 
-6.7 It may also be seeded with the topic.forum profiles of members, and of Faculty who have joined the Laboratory's Discord server, which those people wrote and published themselves. Such an entry names its source, and is removed from the shared memory at that person's request to the operator.
+6.7 The community memory may be seeded from the Laboratory's and the programme's own documents: this Constitutional Record, the Newspeak House charter and programme document, and the Laboratory's newsletters.
+
+6.8 It may also be seeded with the topic.forum profiles of members, and of Faculty who have joined the Laboratory's Discord server, which those people wrote and published themselves. Such an entry names its source, and is removed from the community memory at that person's request to the operator.
+
+6.9 **Emys discloses to a person only what that person could already reach.** It returns to no one any material — from the mirror, the community memory, or an instrument — that is drawn from a channel or source that person cannot themselves access. A member's private workspace, their messages with Emys and their personal memory are theirs alone and are returned to no one else.
 
 ## 7. Connected instruments
 
@@ -89,11 +93,11 @@
 
 9.2 **Success — the renewal test.** The experiment has succeeded if, by its end: (a) members other than the operator and the Emys administrators have used Emys repeatedly and of their own accord; and (b) at least one such member has used Emys in making or informing something the Laboratory did — a decision, a post, a booking, a piece of work — and said so. The questionnaire published with this policy and Emys's query counts evidence (a); the Laboratory's own channels evidence (b).
 
-9.3 **End and fallback.** The experiment ends at 23:59 on 29 January 2027, unless renewed by a further proposal. This Constitution expires on 30 November 2026 unless re-ratified or replaced (§5); if it is not, the Laboratory's authorisation under this policy ends with it, and any continuation is a matter for the successor. Emys changes nothing it reads and deletes nothing; it only adds. So ending it takes away nothing the Laboratory was using: the community memory is already in the Laboratory's own store (clause 10.6), and on expiry the operator acts under clause 10.7.
+9.3 **End and fallback.** The experiment ends at 23:59 on 26 March 2027, unless renewed by a further proposal. This Constitution expires on 30 November 2026 unless re-ratified or replaced (§5); if it is not, the Laboratory's authorisation under this policy ends with it, and any continuation is a matter for the successor. Emys changes nothing it reads and deletes nothing; it only adds. So its ending takes away nothing the Laboratory had before it: the channels, the instruments and their contents remain exactly as they were, and what Emys built from them ends with it. On expiry the operator acts under clause 10.7.
 
-9.4 **Rollout.** Emys is rolled out in phases. Before a phase begins, the operator states in the announcements channel what it covers.
+9.4 **Rollout.** Emys is rolled out in phases. Before a phase begins, the operator states in the announcements channel what it covers. **A phase does not begin until what this policy requires of Emys at that phase is actually built** — in particular the access limits in clause 6.9, the propagation of Discord deletions in clause 6.1, and the removal in clause 10.4. A duty this policy states and the software does not yet meet is a reason to delay a phase, not to describe it as met.
 
-9.5 **Upgrades.** Changing and extending Emys during the experiment is the operator's to do, and clause 1.2 describes what Emys does rather than limiting it. A substantial change — one that alters what Emys does with members' content — is stated in the announcements channel before it ships, and ships unless a member objects within 48 hours; an objection sends it to the Laboratory as an Ordinary resolution. The operator judges what is substantial. Two things are not available by this route at all: write access to a Laboratory instrument, which clause 7.2 puts outside the experiment, and private material entering the shared community memory, which clause 5.2 reserves to a further proposal.
+9.5 **Upgrades.** Changing and extending Emys during the experiment is the operator's to do, and clause 1.2 describes what Emys does rather than limiting it. A substantial change — one that alters what Emys does with members' content — is stated in the announcements channel before it ships, and ships unless a member objects within 48 hours; an objection sends it to the Laboratory as an Ordinary resolution. The operator judges what is substantial. **A new capability that interacts with a member's content is off for that member until they turn it on.** Two things are not available by this route at all: write access to a Laboratory instrument, which clause 7.2 puts outside the experiment, and private material entering the shared community memory, which clause 5.2 reserves to a further proposal.
 
 ## 10. The terms on which the operator runs Emys
 
@@ -106,19 +110,20 @@
 - **(e)** run Emys as its published prompts and configuration describe, and apply a change the Laboratory adopts under clause 3.4;
 - **(f)** hold members' content on infrastructure in the United Kingdom, and send it to no service outside that infrastructure other than the model host named in clause 8.1;
 - **(g)** not grant any other person access to members' content; and
-- **(h)** tell the Laboratory without delay of any unauthorised access to, or loss of, members' content.
+- **(h)** tell the Laboratory without delay of any unauthorised access to, or loss of, members' content; and
+- **(i)** treat logs, transcripts, archives and any other operational artefact holding members' content as members' content for the purposes of this section, including on deletion and on expiry.
 
 10.2 These undertakings restrict what may be done with members' content. They do not restrict the operator's use of the engine itself (clause 4.4), or of anything that is not members' content, and they do not displace what clauses 8.3 and 8.4 permit.
 
 10.3 The undertakings in clause 10.1 are promises to the Laboratory, and the Laboratory is the one who may enforce them. They do not lapse when this policy ends: anything the operator still holds that was processed under it stays bound by them.
 
-10.4 Any member may at any time require that their own content, in whole or in part, be removed from Emys, and the operator shall remove it. No resolution of the Laboratory is needed, and no reason need be given.
+10.4 **A member needs no one's permission to remove their own material from the two largest stores.** Deleting a message in Discord removes it from the message mirror (clause 6.1); deleting a conversation in the web interface removes it from that member's own workspace and personal memory.
 
-10.5 The Laboratory may end this arrangement at any time by Ordinary resolution, whereupon the operator shall stop processing members' content and act under clause 10.7. This adds to its powers under clause 7.3 and its access to the Discord server and Laboratory URL.
+10.5 For anything else — in particular the community memory, which holds facts drawn from what members wrote rather than the writing itself — a member may at any time require that their own content, in whole or in part, be removed, and the operator shall do so **within 72 hours**. A member may also ask for a copy of their own material in a form they can read elsewhere. No resolution of the Laboratory is needed, and no reason need be given.
 
-10.6 The shared community memory is exported, at least monthly, to the Laboratory's shared Google Drive, in a form the Laboratory can read without the engine, with each entry's source named. That store, and not Emys, is the Laboratory's copy.
+10.6 The Laboratory may end this arrangement at any time by Ordinary resolution, whereupon the operator shall stop processing members' content and act under clause 10.7. This adds to its powers under clause 7.3 and its access to the Discord server and Laboratory URL.
 
-10.7 On expiry or termination the operator shall make a final export under clause 10.6, delete members' content, and confirm to the Laboratory in the governance channel that they have done so. The shared community memory is retained by the Laboratory in its own store unless the Laboratory directs its deletion.
+10.7 On expiry or termination the operator shall delete members' content and confirm to the Laboratory in the governance channel that they have done so.
 
 ## 11. Cost
 
@@ -130,6 +135,6 @@
 
 11.4 The Laboratory authorises no more than **£50 a month** for the compute and **$50 a month** for the server, and no other payment to the operator. The expected cost is £50 plus about $25.
 
-**Observed by:** Checkable in the ordinary course: the published prompts and configuration, against which clause 3.4's directions and clause 8.1's model endpoint can be compared; Emys's self-identification, which any member sees in every interaction; a request under clause 8.2 or 10.4, observed by the member who made it; the community memory's presence in the Laboratory's own store under clause 10.6, whose absence any member can see; the confirmation clause 10.7 requires, posted in the governance channel; and the spending, on Open Collective and in the Treasurer's statement. Stopping Emys needs no cooperation from the operator: its access to Discord can be cut by that server's administrators, who do not include him, and the web interface can be cut by repointing the Laboratory's own URL.
+**Observed by:** Checkable in the ordinary course: the published prompts and configuration, against which clause 3.4's directions and clause 8.1's model endpoint can be compared; Emys's self-identification, which any member sees in every interaction; a request under clause 8.2 or 10.5, observed by the member who made it; **the two gating duties, which any member can test in a minute** — delete a message in Discord and ask Emys about it afterwards, and clause 6.1 is either kept or visibly broken; ask Emys about something from a channel you cannot open, and clause 6.9 is either kept or visibly broken; the confirmation clause 10.7 requires, posted in the governance channel; and the spending, on Open Collective and in the Treasurer's statement. Stopping Emys needs no cooperation from the operator: its access to Discord can be cut by that server's administrators, who do not include him, and the web interface can be cut by repointing the Laboratory's own URL.
 
-Not checkable, and the Laboratory should adopt this knowing it: the GPU Coop's no-logging undertaking is a third party's word; whether an upgrade is substantial enough to put to the Laboratory under clause 9.5 is the operator's judgement and no one else's; and the operator administers Emys alone — one member holds access to the machine and everything on it, and no other member can verify that clause 10.1 is kept. One qualification on that last point, in the other direction: because the web interface is served through the Laboratory's own server (clause 3.1), requests to it pass through infrastructure the operator does not solely control, and those who administer that server could see them. No drafting changes any of this. What the Laboratory holds instead is a remedy: clauses 10.4, 10.5 and 7.3. **The protection here is the remedy, not detection.**
+Not checkable, and the Laboratory should adopt this knowing it: the GPU Coop's no-logging undertaking is a third party's word; whether an upgrade is substantial enough to put to the Laboratory under clause 9.5 is the operator's judgement and no one else's; and the operator administers Emys alone — one member holds access to the machine and everything on it, and no other member can verify that clause 10.1 is kept. One qualification on that last point, in the other direction: because the web interface is served through the Laboratory's own server (clause 3.1), requests to it pass through infrastructure the operator does not solely control, and those who administer that server could see them. No drafting changes any of this. What the Laboratory holds instead is a remedy: clauses 10.4, 10.5, 10.6 and 7.3. **The protection here is the remedy, not detection.**
