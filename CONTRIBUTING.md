@@ -43,32 +43,32 @@ Key concepts:
 
 **You do not need to install anything.** Everything in this guide can be done through GitHub's website. Members comfortable with the command line can use `git` and the GitHub CLI instead, and AI agents authorised under the Constitution's computational tools clause work the same way — see *Working with an AI agent* below, and `AGENTS.md`.
 
-**If GitHub is a barrier, it must not cost you anything.** Section 1 provides that no member may lose a right under the Constitution because they cannot use GitHub or the Laboratory's communication channel, and the Convener must provide a reasonably equivalent route and ensure anything submitted through it is communicated and recorded as the Constitution otherwise requires. Ask the Convener. This guide exists to reduce how often that is needed, not to replace it.
+**If GitHub is a barrier, it must not cost you anything.** Section 1 provides that no member may lose a right under the Constitution because they cannot use GitHub or the Laboratory's communication channel, and **the Record Keepers** must provide a reasonably equivalent route and ensure anything submitted through it is communicated and recorded as the Constitution otherwise requires. Ask a Record Keeper. This guide exists to reduce how often that is needed, not to replace it.
 
 ## Roles
 
 **Members** — everyone in the Laboratory. You propose rules, discuss pull requests, and vote through the process defined in the Constitution.
 
-**Record Keepers (two people)** — the only members with merge access. They verify that the correct process was followed — that the vote happened, the outcome is recorded, and the PR text matches the decision — before merging. They are custodians, not gatekeepers: they check the process, not whether they personally agree. Having two means one being unavailable never blocks the record. **Constitution §3 says either may merge**, their own proposals included. If the other Record Keeper happens to be around, a second pair of eyes costs nothing — but it is not required, and it should never hold up a merge that is otherwise ready. Any member can create branches and pull requests; a Record Keeper is there to help members who'd rather not, and to perform the final merge.
+**Record Keepers (two people)** — the only members with merge access. They verify that the correct process was followed — that the vote happened, the outcome is recorded, and the PR text matches the decision — before merging. They are custodians, not gatekeepers: they check the process, not whether they personally agree. Having two means one being unavailable never blocks the record. **Constitution §4 says "either Record Keeper may merge a change"**, their own proposals included. If the other Record Keeper happens to be around, a second pair of eyes costs nothing — but it is not required, and it should never hold up a merge that is otherwise ready. Any member can create branches and pull requests; a Record Keeper is there to help members who'd rather not, and to perform the final merge.
 
 Current role holders are recorded in [`roles.md`](https://github.com/newspeakhouse-lab-2026/constitutional-record/blob/main/roles.md), maintained by the Record Keepers. A role is held only if it was conferred through the procedures the Constitution sets out: a repository edit does not confer it, and neither does this guide, so if the file and the proceedings disagree the proceedings win and the file needs fixing.
 
-**All four interim offices are time-limited, and they end at the same moment.** `roles.md` records when each term ends, and the [dashboard](https://newspeakhouse-lab-2026.github.io/constitutional-record/) counts down to it. Check who actually holds an office before relying on it — a term that has lapsed leaves the office vacant whatever the file says.
+**Every office is time-limited, and the current terms end at the same moment.** `roles.md` records when each term ends, and the [dashboard](https://newspeakhouse-lab-2026.github.io/constitutional-record/) counts down to it. Check who actually holds an office before relying on it — a term that has lapsed leaves the office vacant whatever the file says.
 
 ## Repository structure
 
 ```
-constitution.md                      Layer 4 — Constitutional
+constitution.md                      The Constitution — constitutional process
 members.md                           Authoritative membership list
 roles.md                             Current role holders
 policies/
   {area}/
-    policy.md                        Layer 3 — Policy: the governance frame for an area
-    rule-{name}.md                   Layer 2 — Rules within that area
+    policy.md                        The governance frame for an area
+    rule-{name}.md                   Rules within that area
     exp-rule-{name}.md               A time-limited experiment
     rationale.md                     Reasoning, explicitly not operative
 rules/
-  rule-{name}.md                     Layer 2 — Standalone rules, no policy area or crossing several
+  rule-{name}.md                     Standalone rules, no policy area or crossing several
 amendment-record/
   pr-{number}.md                     How one proposal was decided, beside the text it decided
 disputes/
@@ -79,16 +79,16 @@ CONTRIBUTING.md                      This guide
 .github/
   ISSUE_TEMPLATE/                    One form: Record a position on a vote
   pull_request_template.md           What every pull request is asked for
-  instrument-templates/              Skeletons for a rule, a policy, an adjudication, a vote
+  instrument-templates/              Skeletons for a rule, a policy, an adjudication (left over), a vote
   workflows/, scripts/               Labelling, recording a vote, and the checks. The Record check warns; the test suite fails the pull request
   ruleset-main.json                  A copy of the branch protection on main
 ```
 
-A policy area is a **folder**. The Layer 3 policy is `policy.md`; each Layer 2 rule in that area is its own `rule-*.md` file beside it. Keeping them separate is the point: the policy changes only by Policy resolution, while its rules and parameters change at Tier A in 48 hours.
+A policy area is a **folder**. The policy is `policy.md`; each rule in that area is its own `rule-*.md` file beside it. Both now take the ordinary process, so keeping them separate is no longer procedural — it is so that a policy is not amended for reasons that have nothing to do with its design. **The two protected policies are the exception**: `policies/finance/policy.md` and `policies/safeguarding-and-wellbeing/policy.md` change only through the constitutional process.
 
 A rule that belongs to no policy area, or crosses several, lives in `rules/`.
 
-Any instrument may be filed as a time-limited experiment using the `exp-` prefix, at whatever layer it belongs to. It must state a hypothesis, success criteria and an end date, and it expires automatically unless adopted or extended.
+Any instrument may be filed as a time-limited experiment using the `exp-` prefix, taking whichever process it would otherwise take. It must state a hypothesis, success criteria and an end date, and it expires automatically unless adopted or extended.
 
 Put reasoning in a companion `rationale.md`, not in the instrument. Reasoning left inside an instrument becomes binding, and a future reader will cite your argument as law.
 
@@ -98,29 +98,29 @@ Put reasoning in a companion `rationale.md`, not in the instrument. Reasoning le
 |---|---|
 | **Instrument** | The operative text itself — a rule, a policy, a constitutional amendment, a dispute decision. The thing that becomes binding, as distinct from the *proposal* asking for it, the *discussion* around it, or the `rationale.md` beside it. The Charter uses the word in §4. |
 | **Layer** | How much weight a decision carries, and therefore what procedure adopts it. Determined by actual effect, not by the proposer's label. |
-| **Tier** | Within Layer 2 only: how long deliberation runs. A (48 hours), B (under seven days), C (seven or more, with a vote). |
+| **Tier** | Ordinary proposals only: how long deliberation runs. A (48 hours), B (a stated period under seven days), C (a 48-hour vote). |
 | **Lazy consensus** | Passing because nobody objected within the window, rather than by a vote. Tiers A and B only. |
 | **The Record** | This repository. A rule exists only if its exact adopted text is here. |
 
 ## The process, end to end
 
-Every amendment follows the same arc. The deliberation periods and thresholds differ by layer; the steps do not.
+Every amendment follows the same arc. The deliberation periods and thresholds differ by process; the steps do not.
 
 | | Step | Who | Where |
 |---|---|---|---|
 | 1 | Set up, once — or not at all, if you use the website | You | Your machine |
-| 2 | Decide what you are proposing, and at which layer | You. An agent may advise; you decide | — |
+| 2 | Decide what you are proposing, and which process it takes | You. An agent may advise; you decide | — |
 | 3 | *Optional:* open an issue to discuss it first, if you have no text yet | You or your agent | GitHub |
 | 4 | Draft the instrument, and a `rationale.md` beside it | Your agent drafts; you own it | Your machine or GitHub |
 | 5 | Check it against what the Constitution requires | Your agent | — |
 | 6 | Branch, commit, open the pull request | You or your agent | GitHub |
 | 7 | Take it out of draft — it is posted to Discord automatically, and **this starts the deliberation clock** | You | GitHub, relayed |
 | 8 | Deliberate | You. An agent may draft your words; it may never post a position | Channel, pull request, meetings |
-| 9 | Endorsements, where the layer needs them — through the **Endorse** form (the dashboard button) | Other members, never the proposer. Never an agent | Endorse form → issue |
+| 9 | An endorsement, if it is a constitutional amendment — through the **Endorse** form (the dashboard button) | Other members, never the proposer. Never an agent | Endorse form → issue |
 | 10 | Vote, and record it | Members. **Never an agent** | Stating it is the vote, wherever you state it; `amendment-record/pr-{number}.md` is the evidence |
 | 11 | Write the result into `amendment-record/pr-{number}.md`, arithmetic shown | You, or a Record Keeper | The proposal's branch |
 | 11a | Complete `## Amendment record` in the pull request description — a workflow commits it | You, or a Record Keeper | The description; the file follows |
-| 12 | Verify the process and merge | A Record Keeper — §3: either may merge | GitHub |
+| 12 | Verify the process and merge | A Record Keeper — §4: either may merge | GitHub |
 | 13 | Announce the result | The merging Record Keeper | Governance channel |
 
 A webhook posts repository events to Discord, so taking a proposal out of draft announces it without you doing anything further — that is the visibility Section 2 asks for. The relay posts a bare GitHub notification though, so saying what tier you are claiming and when the window closes still saves everyone reconstructing it later.
@@ -129,26 +129,26 @@ Three things happen on their own as you go. When you fill in the Layer, Tier and
 
 And when you fill in `## Amendment record` in the description, a workflow commits it to `amendment-record/pr-{number}.md` on your branch within seconds, and keeps it in step as you edit. It copies your words and composes nothing; the commit is authored by you. It will not overwrite a record somebody wrote into that file by hand, and it says so rather than doing it.
 
-The [dashboard](https://newspeakhouse-lab-2026.github.io/constitutional-record/) reads them, so a proposal with no layer recorded is shown as **No layer recorded** rather than appearing to have no window running. If your proposal looks wrong there, the labels are the place to look.
+The [dashboard](https://newspeakhouse-lab-2026.github.io/constitutional-record/) reads them, so a proposal with no `**Layer:**` digit is shown as **No layer recorded** rather than appearing to have no window running. If your proposal looks wrong there, the labels are the place to look.
 
 ### What starts the clock
 
-It differs by layer. The Constitution is explicit for two of them; for Layer 3 the tooling applies a reading, noted below.
+It differs by process. The Constitution is explicit for two of the four rows below.
 
 | | What starts deliberation |
 |---|---|
 | **Tier A** | The 48 hours **is** the period the proposal is visible in the governance channel (Constitution §2) — which the Discord relay does for you when you take it out of draft. |
-| **Tier B and C** | The stated period. **The Constitution does not say what triggers it.** |
-| **Layer 3 Policy** | Seven days, started by **one endorsement** through the Endorse form. §2 says only "at least one other member must endorse" without naming the trigger; the tooling reads that endorsement as the starting gun — the same mechanism as Layer 4, and a reading the Lab can change. This clock runs on GitHub. |
-| **Layer 4** | **"Two endorsing reviews start the 7-day deliberation clock"** — the Laboratory reads an "endorsing review" as an endorsement through the form (§2 names no platform). This clock runs on GitHub. |
+| **Tier B** | The stated period. **The Constitution does not say what triggers it.** |
+| **Tier C** | A 48-hour vote. §2 does not say what opens it either. |
+| **Constitutional amendment** | *"Once a second member has endorsed the proposal, a vote opens and runs for 7 days."* One endorsement, through the Endorse form — the Laboratory reads "endorsed" as an endorsement through the form, since §2 names no platform. This clock runs on GitHub. |
 
-For Tier B and C, where the Constitution names no trigger, the safe practice is the same as Tier A: post it to the channel with the link and the tier, and say when the window closes. **But Layer 3 and Layer 4 clocks run on GitHub, not in the channel — a Layer 4 amendment without its two endorsements, or a Layer 3 policy without its one, has not started at all**, however long it has been open or discussed.
+For Tiers B and C, where the Constitution names no trigger, the safe practice is the same as Tier A: post it to the channel with the link and the tier, and say when the window closes. **But an amendment's clock runs on GitHub, not in the channel — an amendment with no endorsement has not started at all**, however long it has been open or discussed.
 
 ### Working with an AI agent
 
 Constitution §1 permits any member to run an AI agent, provided it is **documented and communicated to the rest of the membership**, and requires that an agent acting on Laboratory infrastructure be **clearly identifiable as that member's agent**. It holds no membership, no vote and no standing, and its actions are your responsibility.
 
-**This is not the Agent.** The Agent is a constitutional office under Constitution §3 — a member, elected by anonymous ranked-choice vote for a two-month term, through whom the Laboratory acts as a body. Constitution §1 does allow the Laboratory to augment that office with a computational system, but only by Ordinary resolution and only on open-source models with no external logging and no individual holding admin access alone. Nothing like that exists. An agent you run is your tool, under your name, and speaks for nobody but you.
+**This is not the Agent.** The Agent is a constitutional office under Constitution §4 — a member, filled for a two-month term, through whom the Laboratory acts as a body. Constitution §1 does allow the Laboratory to augment that office with a computational system, but only by Ordinary resolution and only on open-source models with no external logging and no individual holding admin access alone. Nothing like that exists. An agent you run is your tool, under your name, and speaks for nobody but you.
 
 So the division is fixed:
 
@@ -209,7 +209,7 @@ The `opened:` and `endorsed:` labels are written by a workflow. **An agent must 
 
 #### When it gets something wrong
 
-It is your proposal. Section 1 is unambiguous that an agent's actions are the member's responsibility, and "the agent drafted it" is not a defence for a clause nobody checked. Read what it wrote before you file it — particularly the layer and its reasoning, which is the part the cohort will test first.
+It is your proposal. Section 1 is unambiguous that an agent's actions are the member's responsibility, and "the agent drafted it" is not a defence for a clause nobody checked. Read what it wrote before you file it — particularly which process it claims and why, which is the part the cohort will test first.
 
 ## Doing it
 
@@ -227,7 +227,7 @@ Use an issue when you want to **think out loud**: something is wrong and you do 
 
 When you do have text — even rough text — go straight to a pull request. The dashboard's **Start a proposal** button opens GitHub's editor at the right path with the template already in it, and committing there offers to create the branch and open the pull request for you. No git, no terminal.
 
-A proposal is classified by its **actual effect**, not by the label you choose. Where two layers are reasonably arguable, the more demanding process applies.
+A proposal is classified by its **actual effect**, not by the label you choose. One question decides it: does it change the Constitution or a protected policy?
 
 ### Creating a branch and drafting the text
 
@@ -261,7 +261,7 @@ For constitutional amendments, edit `constitution.md` on a new branch. Two endor
 
 ### Filling in the pull request template
 
-The pull request is pre-filled with everything the Constitution requires: the layer **and the reasoning for it**, the tier, the `Observed by:` line if the proposal creates any duty, the conflicts you searched, the source of authority for a Policy or an amendment, and the experiment fields if it is one. If you discussed it in an issue first, link it with `Resolves #N` so the discussion and the text stay connected.
+The pull request is pre-filled with everything the Constitution requires: the layer **and the reasoning for it**, the tier, the `Observed by:` line if the proposal creates any duty, the conflicts you searched, the source of authority for an amendment, and the experiment fields if it is one. If you discussed it in an issue first, link it with `Resolves #N` so the discussion and the text stay connected.
 
 You don't need everything immediately. The vote evidence is written as the vote happens. The amendment record is the one part you cannot finish at the start — *how it was made* is not known until the window has closed — so fill in what you can and come back to it; the file keeps pace with the description.
 
@@ -269,20 +269,17 @@ You don't need everything immediately. The vote evidence is written as the vote 
 
 The pull request is visible to all members and to the public. Discussion happens in the pull request, in the governance channel, and in meetings as needed.
 
-For Tier A the window **is** the proposal's visibility in the governance channel (Constitution §2), which the relay takes care of when you take it out of draft. For Layer 4 the clock starts when two endorsements land through the Endorse form. See *What starts the clock* above — it is not the same rule for every layer. During it the proposal can be revised — the proposer or any member can push further commits to the branch. **A material change restarts any minimum deliberation period.** A correction that does not change the meaning does not.
+For Tier A the window **is** the proposal's visibility in the governance channel (Constitution §2), which the relay takes care of when you take it out of draft. For a constitutional amendment the clock starts when one endorsement lands through the Endorse form. See *What starts the clock* above — it is not the same rule for every process. During it the proposal can be revised — the proposer or any member can push further commits to the branch. **A material change restarts any minimum deliberation period.** A correction that does not change the meaning does not.
 
 An objection is never a bare "no": it is stated with its reason and a suggested route forward. A single stated objection moves an Ordinary proposal **up** a tier. It can never move down.
 
 ### Endorsing
 
-Two layers need an endorsement before anything else happens, and for both the endorsement **is** the starting gun — the clock does not run until it lands.
+**Only a constitutional amendment needs an endorsement**, and for it the endorsement **is** the starting gun — the clock does not run until it lands. §2: *"Once a second member has endorsed the proposal, a vote opens and runs for 7 days."*
 
-| | |
-|---|---|
-| **Layer 3 Policy** | "At least one other member must endorse" |
-| **Layer 4 Constitutional** | "**Two endorsing reviews start the 7-day deliberation clock**" |
+That is **one** endorsement, by one member other than you. The previous Constitution asked for two endorsing reviews; the re-ratified text asks for one, so the whole gate is a single click and it is worth reading what the endorser actually said rather than counting.
 
-So a constitutional amendment's clock does not run from when it was opened. It runs from the moment the second member endorses it — and a Layer 3 policy's clock, likewise, from its one endorsement. A proposal nobody endorses has no window running, however long it has been sitting there.
+An amendment's clock does not run from when it was opened. It runs from the moment another member endorses it. A proposal nobody endorses has no window running, however long it has been sitting there. An ordinary proposal — any tier — needs no endorsement at all.
 
 **Endorsing is not supporting.** It says *this deserves to be deliberated*, not *I agree with it*. You can endorse an amendment onto the agenda and then vote against it, and that is a perfectly coherent thing to do.
 
@@ -292,7 +289,7 @@ In practice you endorse through the dashboard's **Endorse this proposal** button
 
 ### Voting
 
-Tier A and Tier B hold no vote: they pass unless someone objects — see *Objecting at Tier A or Tier B* below. Tier C, Layer 3, Layer 4, re-ratification, Emergency, the Section 3.9 recall and the Section 4 procedures do vote.
+Tier A and Tier B hold no vote: they pass unless someone objects — see *Objecting at Tier A or Tier B* below. Tier C, a constitutional amendment, an Emergency resolution and a no-confidence vote under §4 do vote.
 
 A position may be stated anywhere — in the governance channel, in person, by message. **Stating it is the vote; the file is the evidence of it.** Nobody loses a vote for not using GitHub.
 
@@ -320,7 +317,7 @@ One table, one row per member — **all of them, including anyone who has said n
 
 > **When you commit, choose "Commit directly to the `{branch}` branch".** The other option — *"Create a new branch for this commit and start a pull request"* — is the right one for a proposal and the wrong one for a vote. It puts your position on a branch of its own, where nothing reads it, and then shows you a green success page. You will believe you have voted and nothing in the Record will have changed. This is the one way to lose a vote without being told, which is why the workflow names the same radio in every message that offers a hand edit.
 
-> **Only `preference` counts as affirmative support.** At Layer 3, Layer 4 and re-ratification, toleration, abstention and never answering are the same number. None of them is a yes.
+> **Only `preference` counts toward a majority.** Toleration and abstention reach quorum and nothing else; never answering does neither. None of the three is a yes.
 
 **An objection goes in the file, in full** — its reason *and* a suggested route forward, both of which Section 2 requires. A reason that lives only in a pull request comment is not in the Record: `git clone` retrieves none of it. Link the discussion for context; put the operative sentences in the file.
 
@@ -346,16 +343,16 @@ The Record Keeper announces the result in the governance channel with a link to 
 
 - **Every change arrives as a pull request.** Nobody commits to `main` directly.
 - **The branch cannot be deleted or force-pushed**, so the history cannot be quietly rewritten.
-- **Only organisation administrators can merge** — currently the two Record Keepers, which is what Constitution §3 means by *"the only members with merge access"*.
+- **Only organisation administrators can merge** — currently the two Record Keepers, which is what Constitution §4 means by *"Only the Record Keepers shall have merge access"*.
 - **Merge is the only merge method.** Squash would collapse every per-position commit on a vote into one, authored by whoever pressed the button. That authorship is half of how a vote is attributed, and `git log` on the vote file is what a Record Keeper verifies against.
 
 > **Merging will tell you the rules block it, and offer to bypass.** That is expected, and it is not a violation. The ruleset restricts who may update `main`, and organisation administrators are the exception that makes merging possible for the Record Keepers and nobody else — so GitHub presents the permission as an override. Take the bypass. What it does not excuse is skipping the verification the bypass exists for: that the deliberation period actually ran, and that the recorded outcome matches it.
 
-**No endorsement is required for Layer 2, deliberately.** An Ordinary (Layer 2) proposal needs no endorsement, so requiring one would have forced a procedural act on a rule that passes by nobody objecting — and the dashboard would then have counted it as an endorsement.
+**No endorsement is required for an ordinary proposal, deliberately.** It needs none, so requiring one would have forced a procedural act on a rule that passes by nobody objecting — and the dashboard would then have counted it as an endorsement.
 
 Three things it does **not** do, all of which are why a Record Keeper verifies rather than rubber-stamps:
 
-**The branch ruleset cannot enforce the endorsements a layer requires.** A Layer 4 amendment needs two endorsements and a Layer 3 Policy one; endorsements are recorded as issues through the Endorse form, which no *merge-button* setting can see or count. What enforces them upstream is the `record-amendment` workflow — it will not open the vote (build the roll, start the clock) until the required endorsements are in, counted from the issue trail. The merge itself is still the Record Keeper's verification, which is what their office is for.
+**The branch ruleset cannot enforce the endorsement an amendment requires.** A constitutional amendment needs one; endorsements are recorded as issues through the Endorse form, which no *merge-button* setting can see or count. What enforces them upstream is the `record-amendment` workflow — it will not open the vote (build the roll, start the clock) until the required endorsements are in, counted from the issue trail. The merge itself is still the Record Keeper's verification, which is what their office is for.
 
 **It cannot see the governance channel**, where most deliberation actually runs. Absence of objection on a pull request is not proof of lazy consensus.
 
@@ -367,15 +364,15 @@ You do not need git, a clone, or anything installed. The **Start a proposal** bu
 
 | | | |
 |---|---|---|
-| An Ordinary rule | Layer 2 | `rules/rule-untitled.md` |
-| A Policy | Layer 3 | `policies/{area}/policy.md` — replace `{area}` |
-| A record of an adjudication | §4 | `disputes/dispute-untitled.md` |
+| An Ordinary rule | `**Layer:** 2` | `rules/rule-untitled.md` |
+| A Policy | `**Layer:** 2` with a tier | `policies/{area}/policy.md` — replace `{area}` |
+| A record of an adjudication | — | `disputes/dispute-untitled.md`. **This template is left over**: adjudication is no longer in the Constitution, and the Safety Policy §5 sets out the conduct route instead |
 
-Amending the Constitution is Layer 4 and **edits `constitution.md` itself** rather than adding a file, so it is a link in that dialog rather than one of the choices.
+Amending the Constitution is the constitutional process and **edits `constitution.md` itself** rather than adding a file, so it is a link in that dialog rather than one of the choices.
 
-**What you are filing decides the path, and the path decides the procedure.** Choose by what the instrument actually does, not by which route is quickest — where two layers are arguable, the more demanding one applies. Rename the file in the editor if you picked wrong; nothing is committed until you press the button.
+**What you are filing decides the path, and the path decides the procedure.** Choose by what the instrument actually does. The question is whether it changes the Constitution or a protected policy; everything else is ordinary. Rename the file in the editor if you picked wrong; nothing is committed until you press the button.
 
-**Then what happens.** You press *Commit changes*, and GitHub offers to **create a new branch and start a pull request**. Take it. GitHub makes the branch, commits your file to it, and takes you straight to the pull request form with this repository's template already loaded — which is the thing that asks for the layer and its reasoning, `Observed by:`, and the rest. Fill it in, open the pull request, and a workflow labels it. Nothing has been adopted at this point: the deliberation period starts when you post it in the governance channel.
+**Then what happens.** You press *Commit changes*, and GitHub offers to **create a new branch and start a pull request**. Take it. GitHub makes the branch, commits your file to it, and takes you straight to the pull request form with this repository's template already loaded — which is the thing that asks for the `**Layer:**` digit and the reasoning, `Observed by:`, and the rest. Fill it in, open the pull request, and a workflow labels it. Nothing has been adopted at this point: the deliberation period starts when you post it in the governance channel.
 
 **You will not be committing to `main`**, because `main` is protected and the option is not offered — unless you are a Record Keeper, in which case see the warning under *Creating a branch and drafting the text* above.
 
@@ -388,7 +385,7 @@ Opening the editor commits nothing, so it is safe to click through and look.
 3. Make your changes on a new branch, as above
 4. The pull request will show exactly what changed — additions in green, removals in red
 
-The same deliberation and approval process applies, at the layer of the instrument you are changing.
+The same deliberation and approval process applies, through whichever process governs the instrument you are changing.
 
 ## If your instrument expires
 
@@ -424,6 +421,6 @@ Section 1 provides that GitHub branch protection enforces approval requirements 
 
 `.github/ruleset-main.json` records the live configuration so a change to who can merge is something members can read and object to, rather than a setting two administrators can alter silently. If the file and the live settings disagree, the settings are what is in force and the file is wrong.
 
-**What is still carried by people, not by the branch ruleset.** The ruleset does not check that a Layer 4 amendment has its two endorsements, or a Layer 3 Policy its one, before the merge button works — though the `record-amendment` workflow will not open the vote without them, so the clock never starts unenforced. The merge is the Record Keeper's verification. And pushing a rule straight to `main` would not make it a rule in any case: validity comes from the procedure, and Section 1 is explicit that a repository edit or commit does not itself create authority.
+**What is still carried by people, not by the branch ruleset.** The ruleset does not check that a constitutional amendment has its endorsement before the merge button works — though the `record-amendment` workflow will not open the vote without them, so the clock never starts unenforced. The merge is the Record Keeper's verification. And pushing a rule straight to `main` would not make it a rule in any case: validity comes from the procedure, and Section 1 is explicit that a repository edit or commit does not itself create authority.
 
-> **Merge rights and the office can come apart.** Merge rights are tied to organisation administrators, because that is how the Record Keeper office is implemented. The interim terms end at the date `roles.md` records. If they lapse without an election, the office is vacant while the access stays with whoever happens to hold it — and Section 3's fallback, that the Convener covers unfilled roles, does not help, because the Convener's term ends at the same moment. Whoever fills these offices should make sure merge rights follow the office rather than the other way round.
+> **Merge rights and the office can come apart.** Merge rights are tied to organisation administrators, because that is how the Record Keeper office is implemented. The terms end at the date `roles.md` records. If they lapse without an election, the office is vacant while the access stays with whoever happens to hold it — and the Convener fallback that used to cover unfilled roles was abolished with the office. Whoever fills these offices should make sure merge rights follow the office rather than the other way round.
