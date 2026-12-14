@@ -104,6 +104,13 @@
       "source": "§5",
       "quote": "23:59 (UK time) on 31 March 2027",
       "note": "The full sentence is \"A formal review period runs from 25 March 2027 to 23:59 (UK time) on 31 March 2027\"; the quote above is cut to the closing instant alone, because the check reads the first date in it and the opening date would fail the comparison. The review opens on Thursday 25 March 2027; §5 states no opening time, so only the closing instant is fixed here. 31 March 2027 falls inside British Summer Time, which begins on 28 March 2027, so the offset is +01:00 and not Z. Members read the Constitution in full, propose amendments, and vote on re-ratifying it through the constitutional amendment process. If the Laboratory does not re-ratify, the Constitution remains in force."
+       },
+    {
+      "label": "Experimental Executive Authority scheduled expiry",
+      "at": "2027-02-28T23:59:00+00:00",
+      "source": "§6",
+      "quote": "23:59 UK time, Sunday 28 February 2027",
+      "note": "The experiment expires on this date unless renewed through the constitutional amendment process, or earlier if the Agent is removed by a no-confidence vote."
     }
   ]
 }
