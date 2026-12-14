@@ -237,7 +237,9 @@ jobs:
               body: [
                 marker,
                 missingTier
-                  ? "This proposal changes a rule or a policy, so it takes the ordinary process — but it does not say which **Tier**, and the Record dashboard cannot compute a deliberation window without one."
+                  ? (route === 'ordinary'
+                      ? "This proposal changes a rule or a policy, so it takes the ordinary process — but it does not say which **Tier**, and the Record dashboard cannot compute a deliberation window without one."
+                      : "This proposal changes no rule and no policy, so Section 2 does not say whether it needs a deliberation period — it covers a rule, a policy or an amendment, and the sentence that said *\"Not every decision needs the Record\"* was deleted on 10 December. Nothing here resolves that. But without a **Tier** there is no window on the dashboard, `objection-check.yml` has nothing to check, and no record file is created — so if an objection might be raised, state one.")
                   : "This is a **Tier B** proposal, and Section 2 asks for *a stated period of less than seven days*. A period that was never stated cannot have elapsed, so the dashboard shows no window.",
                 "",
                 "Add a line with a bare value:",

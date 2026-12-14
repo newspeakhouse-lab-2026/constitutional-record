@@ -266,6 +266,16 @@ check('an unreadable diff changes no label and fails the run',
   { added: r.added, dropped: r.dropped, failed: r.failed.length },
   { added: [], dropped: [], failed: 1 });
 
+/* The prompt must not assert something false about the proposal it fires on.
+   Extending missingTier to the no-instrument route made it tell PR #113 — which
+   changes no rule and no policy — that it "changes a rule or a policy". */
+r = await run({ pr: { ...base, body: '## Proposal\n\nNo tier stated.\n' },
+  files: [{ filename: 'docs/record.js' }] });
+check('the missing-tier prompt matches a no-instrument route', r.posted, 1);
+r = await run({ pr: { ...base, body: '## Proposal\n\nNo tier stated.\n' },
+  files: [{ filename: 'rules/rule-example.md' }] });
+check('and still fires on an ordinary one', r.posted, 1);
+
 const passed = results.filter(Boolean).length;
 console.log(`\n${passed}/${results.length} passed`);
 process.exit(results.every(Boolean) ? 0 : 1);
