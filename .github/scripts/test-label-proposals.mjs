@@ -217,6 +217,21 @@ check('touching both, the more demanding route applies',
   r.added.filter(x => x === 'constitutional' || /^tier-/.test(x)), ['constitutional']);
 
 
+/* Both found in the SANDBOX, not here. #24 was opened against a rule, got its
+   opened: stamp, and a later commit made it touch constitution.md — it came back
+   labelled `constitutional` with the ordinary stamp still on it, which would have
+   dated a seven-day constitutional window from a moment that no longer meant
+   anything. §2 starts that clock at the endorsement. */
+r = await run({ labels: ['opened:2026-10-03T20:15:30Z', 'tier-a'], action: 'synchronize',
+  pr: { ...base, body: FILLED }, files: [{ filename: 'constitution.md' }] });
+check('becoming constitutional drops an opened: earned as an ordinary proposal',
+  r.dropped.filter(x => x.startsWith('opened:')), ['opened:2026-10-03T20:15:30Z']);
+
+r = await run({ labels: ['opened:2026-10-03T20:15:30Z', 'endorsed:1', 'constitutional'],
+  action: 'edited', pr: { ...base, body: FILLED }, files: [{ filename: 'constitution.md' }] });
+check('but an opened: that followed an endorsement is left alone',
+  r.dropped.filter(x => x.startsWith('opened:')), []);
+
 const passed = results.filter(Boolean).length;
 console.log(`\n${passed}/${results.length} passed`);
 process.exit(results.every(Boolean) ? 0 : 1);

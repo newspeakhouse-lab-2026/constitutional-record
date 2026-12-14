@@ -151,6 +151,18 @@ jobs:
             // opened: then — so this never stamps one for a gated tier.
             if (action === 'converted_to_draft' || pr.draft) {
               for (const name of current.filter(x => x.startsWith('opened:'))) await drop(name);
+            } else if (needs > 0 && !current.some(x => /^endorsed:/.test(x))) {
+              /* The route changed under it. A proposal opened against a rule gets an
+                 opened: stamp here; if a later commit makes it touch constitution.md
+                 it becomes endorsement-gated, and §2 starts that clock at the
+                 endorsement — not at the moment it was opened as something else. The
+                 absence of an endorsed: label is what says no endorsement has landed,
+                 so any opened: on it is left over from the ordinary route and would
+                 hand the proposal a window it has not earned. Once endorsed,
+                 record-endorsement.yml owns the label and this leaves it alone.
+                 Found in the sandbox: #24 kept its ordinary opened: stamp after a
+                 commit made it touch constitution.md. */
+              for (const name of current.filter(x => x.startsWith('opened:'))) await drop(name);
             } else if (needs === 0 && !current.some(x => x.startsWith('opened:'))) {
               // Prefer GitHub's own record of the moment it left draft, so the
               // label can be checked against the timeline rather than trusted.
