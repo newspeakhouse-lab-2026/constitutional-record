@@ -409,7 +409,7 @@ Nothing is deleted from the record. To retire a rule, change its status to **arc
 
 ## What the Constitution requires of this repository
 
-Section 4 provides that only the Record Keepers have merge access, and Section 1 that the authoritative history may n and that the authoritative history may not be rewritten to erase an adopted decision.
+Section 4 provides that only the Record Keepers have merge access, and Section 1 that the authoritative history may not be rewritten to erase an adopted decision.
 
 | Requirement | Status |
 |---|---|
