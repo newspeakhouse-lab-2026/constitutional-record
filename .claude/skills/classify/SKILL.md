@@ -40,19 +40,21 @@ This matters more than it looks. §1: *"A rule in a protected policy area is val
 
 **An open question, which the Record has not answered:** whether "a rule in a protected policy area" reaches only those two files, or any rule about money or safety wherever it is filed. The narrow reading is the one in use. Say which reading you are applying rather than letting it pass as settled.
 
-## What the tooling still calls things
+## What the proposal has to say
 
-The pull request template, `label-proposals.yml`, `docs/record.js` and `tally.py` still speak in layers, because that vocabulary has not been reworked yet. The template needs a digit. Use this mapping:
+**Not the process.** It is read from the files the proposal changes, because §2 keys it to them — *"Any member may open a pull request against `constitution.md`. The same process applies to amendments to a protected policy."* A workflow reads the diff and labels the proposal `constitutional`, `tier-*` or `no-instrument`. There is no `**Layer:**` field to fill, and there was no point keeping one: nothing ever compared a typed number against the diff, so a proposal could declare Tier A over a change to the Constitution and get a 48-hour lazy-consensus window.
 
-| What it is | `**Layer:**` | `**Tier:**` |
-|---|---|---|
-| Changes `constitution.md` or a protected policy | `4` | — |
-| Any other rule or policy | `2` | `A`, `B` or `C` |
-| A correction that creates no rule | `0` | — |
+So the only two fields are the ones §2 genuinely leaves to the proposer:
 
-**Layer 3 no longer exists.** A policy is now an ordinary proposal: `2`, with a tier. Two open proposals, #44 and #60, still carry `layer-3` labels from before the re-ratification and will need re-filing or closing.
+| What it is | What you write |
+|---|---|
+| Changes `constitution.md` or a protected policy | Nothing. §2 sets the window itself: one endorsement, then 7 days |
+| Any other rule or policy | `**Tier:** A`, `B` or `C` — and for B, `**Deliberation period:** <days>` |
+| A change touching no rule and no policy | Nothing. It is labelled `no-instrument` |
 
-**Layer 0 does not exist either**, and is the weakest part of this mapping. The old Constitution had Layers 0 and 1 and the sentence *"Not every decision needs the Record."* The re-ratified text deletes all three, so nothing now says a correction needs no window, and nothing says it does. `0` is written because the template requires a digit, not because the Constitution defines it. **Say so in the proposal** rather than letting the number imply an authority it does not have, and if a member reads it the other way, re-file at Tier A.
+**Layers are gone**, all five of them. A policy is now an ordinary proposal with a tier. Proposals opened before the re-ratification still carry `layer-*` labels; they are read and swept, never written, so one edit to such a proposal re-derives it.
+
+**The weak spot is the last row.** The old Constitution had Layers 0 and 1 and the sentence *"Not every decision needs the Record."* The re-ratified text deletes all three, so nothing now says a correction needs no window — and nothing says it does. `no-instrument` records that fact rather than resolving it, and the dashboard says as much. **Say so in the proposal** rather than letting the label imply an authority it does not have. Roughly 70% of all proposals to date touched no instrument, so this is not an edge case; it is the commonest shape of proposal and the Record has not settled it.
 
 ## Choosing a tier
 
