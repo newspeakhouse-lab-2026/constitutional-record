@@ -1,11 +1,11 @@
 <!--
-This opened as an Ordinary rule (Layer 2), so it belongs in rules/. Rename it
+This opened as an Ordinary rule, so it belongs in rules/. Rename it
 rules/rule-{something-short}.md — or exp-{something}.md instead of rule- if it
 is a time-limited experiment.
 
 If it turns out to be a Policy — it creates or redesigns the governance of an
 area, or creates an office — close this tab without committing and start again
-from the dashboard. A Policy is Layer 3: different path, one endorsement, seven
+from the dashboard. A Policy takes the same ordinary process: different path, same
 days, and affirmative support from a majority of all members.
 
 Reasoning does not belong in this file. Put it in a companion rationale.md, or a
@@ -16,7 +16,6 @@ Then delete this comment.
 
 # Rule: <short title>
 
-**Layer:** 2
 **Tier:** A
 **Status:** live
 

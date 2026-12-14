@@ -44,7 +44,7 @@ Record each, with the figures. -->
 ## Scope
 
 **This applies to the parties in this dispute and creates no general rule** (§4). If
-it revealed a flawed rule, that is a separate proposal, filed at that rule's own layer.
+it revealed a flawed rule, that is a separate proposal, taking that rule's own process.
 
 ## Compliance
 

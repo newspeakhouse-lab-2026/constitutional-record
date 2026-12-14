@@ -24,32 +24,42 @@ const newFileURL=(path,t)=>{
 // What is in force changes rarely and filled a third of the page with rows
 // nobody was reading. Off for now; the Record itself is one click away.
 const SHOW_IN_FORCE=false;
+/* What each route means, for the tag's tooltip. The Constitution re-ratified on
+   10 December replaced five layers with one question — does this change
+   constitution.md or a protected policy? The layer entries are kept because
+   proposals opened before that still carry those labels until something
+   re-labels them, and a tooltip that cannot explain a tag is worse than a
+   stale one. */
+const ROUTE={
+  "constitutional":"Constitutional amendment: changes constitution.md, the Treasury Policy or the Safety Policy. One endorsement opens a seven-day vote.",
+  "ordinary":"Ordinary: every other rule or policy, large or small. Tier A, B or C.",
+  "no-instrument":"Changes no instrument. §2 covers a rule, policy or amendment, and the Constitution no longer says whether anything else needs a period."};
 const LAYER={
-  "0":"Layer 0 — Operational: a reversible action within existing rules. Nothing is committed and no period runs.",
-  "1":"Layer 1 — Coordination: scheduling and logistics. Nothing is committed and no period runs.",
-  "2":"Layer 2 — Ordinary: operates within a frame that already exists, or sets a parameter.",
-  "3":"Layer 3 — Policy: creates or redesigns the governance of an area, or creates an office.",
-  "4":"Layer 4 — Constitutional: alters rights, thresholds, procedures, or the allocation of authority."};
+  "0":"Layer 0 — a repealed classification. The re-ratified Constitution deleted Layers 0 and 1 along with the sentence that no commit was needed.",
+  "1":"Layer 1 — a repealed classification, deleted with Layer 0.",
+  "2":"Layer 2 — Ordinary, under the Constitution replaced on 10 December 2026. Now simply ordinary.",
+  "3":"Layer 3 — Policy, a process the re-ratified Constitution repealed. A policy is now an ordinary proposal.",
+  "4":"Layer 4 — Constitutional, under the Constitution replaced on 10 December 2026. Now derived from the files a proposal changes."};
 // Why a row has no countdown, said in the tag rather than in a word nobody can decode.
 const STATES={
   draft:     {t:"Draft",            d:"The proposer has not submitted this for deliberation."},
   unstarted: {t:"Not started",      d:"The deliberation period has not begun, so no clock is running."},
   none:      {t:"No period needed", d:"The Constitution requires no deliberation period at this layer."},
   unopened:  {t:"Not opened",       d:"Nothing records when this was opened for deliberation, so no countdown can be shown. The label that records it is written by a workflow when a proposal leaves draft."},
-  "no-tier": {t:"No tier recorded", d:"A Layer 2 proposal states a tier, and the tier is what decides how long deliberation runs."},
-  "no-layer":{t:"No layer recorded",d:"The layer decides which procedure applies, so without it nothing here can work out whether a period is running."},
+  "no-tier": {t:"No tier recorded", d:"An ordinary proposal states a tier, and the tier is what decides how long deliberation runs."},
+  "no-instrument":{t:"Changes no instrument",d:"This touches no rule and no policy. §2 covers a rule, policy or amendment, and the re-ratified Constitution does not say whether anything else needs a deliberation period — so none is claimed here either way."},
   "no-period":{t:"No period stated",d:"A Tier B proposal states how many days it runs for, and §2 requires one."},
 };
 const stateOf=w=>STATES[w.state]||null;
 const KINDS=[
   {file:".github/instrument-templates/rule.md", path:"rules/rule-untitled.md",
-   name:"An Ordinary rule", tag:"Layer 2",
-   desc:"Operates within a frame that already exists, or sets a parameter. Passes in 48 hours if nobody objects."},
+   name:"An Ordinary rule", tag:"ordinary",
+   desc:"A rule in rules/. Takes the ordinary process — Tier A passes in 48 hours if nobody objects."},
   {file:".github/instrument-templates/policy.md", path:"policies/{area}/policy.md", area:true,
-   name:"A Policy", tag:"Layer 3",
-   desc:"Creates or redesigns the governance of an area, or creates an office. One endorsement, seven days, and a majority of all members."},
+   name:"A Policy", tag:"ordinary",
+   desc:"Creates or redesigns the governance of an area. Since the re-ratification a policy is an ordinary proposal like any other, so give it a tier — unless it is one of the two protected policies, which take the constitutional process."},
   {file:".github/instrument-templates/dispute.md", path:"disputes/dispute-untitled.md",
-   name:"A record of an adjudication", tag:"§4",
+   name:"A record of an adjudication", tag:"left over",
    desc:"Only after a Step 3 vote has already decided the matter. Filing this starts nothing — an adjudication begins by raising a concern in the governance channel or with the Agent."},
 ];
 const $=s=>document.querySelector(s);
@@ -212,7 +222,13 @@ function voteOf(text){
      it inside a negation — "a majority of all members, with no quorum requirement"
      rendered a Layer 3 row as Tier C and hid the affirmative count, which is the
      only number that decides it. */
-  const quorumOnly=/quorum\s+(?:of\s+)?\*\*\d+\s+of\s+\d+\*\*/i.test(carries);
+  /* "quorum" need only appear BEFORE the figure, not adjacent to it. The vote
+     template's own example writes the Constitution's words in between — "a simple
+     majority of those who vote, with a quorum of half of all members — **7 of
+     14**" — so a hand-written file following the template read its quorum as the
+     affirmative bar, and the page told members 7 preferences were needed where §2
+     may want 4. */
+  const quorumOnly=/(?<!\bno\s)quorum[\s\S]{0,120}?\*\*\d+\s+of\s+\d+\*\*/i.test(carries);
   const need=carries.match(/(\d+)\s+of\s+\d+/);
   const iso=(text.match(/^\*\*Closes:\*\*[^\n]*?`([^`]+)`/m)||[])[1];
   const counts={preference:0,toleration:0,abstention:0,objection:0};
@@ -294,7 +310,9 @@ function ukStamp(d){
    there is one, the scaffold is spliced into it and everything else is carried
    through untouched. */
 function voteFileFor(pr,win,thr,names,sha,existing){
-  const key=win.layer==="4"?"layer-4":win.layer==="3"?"layer-3":win.tier==="c"?"tier-c":null;
+  const key=(win.state==="no-instrument")?null
+    :(win.layer==="4"||win.constitutional)?"constitutional"
+    :win.tier==="c"?"tier-c":null;
   const spec=key&&thr[key];
   if(!spec||!win.opened||!win.closes||!names.length) return null;
   // Tier C counts its majority over preference and objection only, so the number
@@ -374,21 +392,38 @@ function windowOf(pr,proc){
   const names=(pr.labels||[]).map(l=>l.name);
   // Split on the FIRST colon only — an ISO timestamp is full of colons and dashes.
   const pick=re=>{const x=names.find(v=>re.test(v));return x?x.slice(x.indexOf(":")+1):null};
+  const constitutional=names.includes("constitutional");
+  const noInstrument=names.includes("no-instrument");
+  /* layer-* is still read, and only read: label-proposals stopped writing it when
+     the route moved to the diff, but a proposal opened before that keeps its old
+     label until something re-runs the workflow on it, and it should render rather
+     than disappear from the page in the meantime. */
   const layer=(names.find(n=>/^layer-\d$/.test(n))||"").split("-")[1];
   const tier=(names.find(n=>/^tier-[abc]$/.test(n))||"").split("-")[1];
   const days=(names.find(n=>/^days-\d+$/.test(n))||"").split("-")[1];
   const openedAt=pick(/^opened:/);
   const endorsed=pick(/^endorsed:/);
-  const other=names.filter(n=>!/^(layer-\d|tier-[abc]|days-\d+|opened:|endorsed:)/.test(n));
-  const o={layer,tier,days,other,opened:null,closes:null,minimum:false,why:[],state:"open"};
+  const other=names.filter(n=>!/^(constitutional$|no-instrument$|layer-\d|tier-[abc]|days-\d+|opened:|endorsed:)/.test(n));
+  const o={layer,tier,days,other,constitutional,opened:null,closes:null,minimum:false,why:[],state:"open"};
 
   if(pr.draft){o.state="draft";o.why.push(`a draft — the proposer has not <a href="https://github.com/newspeakhouse-lab-2026/constitutional-record/blob/main/CONTRIBUTING.md#the-process-end-to-end">submitted it for deliberation</a>`);return o}
-  if(!layer){o.state="no-layer";o.why.push(`a period may well be running — nothing here can say so until the <a href="https://github.com/newspeakhouse-lab-2026/constitutional-record/blob/main/CONTRIBUTING.md#words-used-here">layer</a> is on the proposal`);return o}
+  if(noInstrument||(!constitutional&&!layer&&!tier)){o.state="no-instrument";o.why.push(`a period may well be running — nothing here can say so until the <a href="https://github.com/newspeakhouse-lab-2026/constitutional-record/blob/main/CONTRIBUTING.md#words-used-here">layer</a> is on the proposal`);return o}
   if(layer==="0"||layer==="1"){o.state="none";o.why.push(`<a href="https://github.com/newspeakhouse-lab-2026/constitutional-record/blob/main/CONTRIBUTING.md#words-used-here">Layer ${layer}</a> — records or coordinates within existing rules, so no deliberation period is required`);return o}
 
-  const key = layer==="4"?"layer-4" : layer==="3"?"layer-3" : tier?("tier-"+tier):null;
+  const key = (constitutional||layer==="4") ? "constitutional"
+    : tier ? ("tier-"+tier) : null;
   const p = key && proc[key];
-  if(!p){ o.state="no-tier"; if(layer!=="4"&&layer!=="3") o.why.push("no tier recorded"); return o }
+  /* Say WHY there is no window in every branch. A Layer 3 proposal used to land
+     here with the reason suppressed, so the page showed "No tier recorded" — a
+     tag whose own description talked about Layer 2 — beside no explanation at all. */
+  if(!p){
+    o.state="no-tier";
+    o.why.push(layer==="3"
+      ? "labelled <code>layer-3</code>, a process the Constitution repealed on 10 December 2026. It needs re-filing under the ordinary process, or closing."
+      : key ? `no procedure recorded for <code>${key}</code>`
+      : "no tier recorded, and §2 asks an ordinary proposal for one");
+    return o;
+  }
 
   if(p.needsApprovals){
     const have=endorsed===null?0:Number(endorsed);

@@ -1,11 +1,11 @@
 <!--
-This opened as a Policy (Layer 3), at policies/{area}/policy.md. The area came
+This opened as a Policy, at policies/{area}/policy.md. The area came
 from what you typed in the dashboard; rename the file if it was wrong.
 
 A POLICY IS LAYER 3: one endorsement from another member, a preference mapping,
 seven days of deliberation, and affirmative support from a majority of all members. File it as an
 Ordinary rule only if it genuinely operates inside a frame that already exists —
-the layer follows what this does, not what is convenient, and where two layers
+the process follows what this does, not what is convenient, and where two are
 are arguable the more demanding one applies.
 
 Reasoning does not belong in this file. Put it in policies/{area}/rationale.md
@@ -16,7 +16,6 @@ Then delete this comment.
 
 # Policy: <area>
 
-**Layer:** 3
 **Status:** live
 
 <!--
@@ -57,7 +56,7 @@ to happen. -->
 
 <!-- The durable frame goes here. Anything you expect to tune — amounts, counts,
 windows — belongs in a separate rule-*.md in this folder, so that tuning it is a
-Layer 2 decision and does not require reopening this whole Policy. -->
+an ordinary decision and does not require reopening this whole Policy. -->
 
 ## 5. Review
 
