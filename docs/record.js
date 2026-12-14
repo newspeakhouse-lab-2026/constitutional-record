@@ -313,10 +313,10 @@ function voteFileFor(pr,win,thr,names,sha,existing){
     "| Member | Position | Date |", "|---|---|---|",
     ...names.map(n=>`| ${n} | — | |`), "",
     "**Positions:** `preference` · `toleration` · `abstention` · `objection` · `—` not answered.", "",
-    "> **Only `preference` counts as affirmative support.** Where a procedure needs",
-    "> affirmative support from a fraction of all members — Layer 3, Layer 4 and",
-    "> re-ratification all do — toleration, abstention and never answering are the",
-    "> same number. None of them is a yes.",
+    "> **Only `preference` counts toward the majority.** Toleration and abstention",
+    "> reach the quorum and nothing else; never answering does neither. So a",
+    "> toleration helps this vote become countable while leaving the outcome to",
+    "> those who preferred or objected. None of them is a yes.",
   ];
   const result=["## Result", "",
     "*Written when the window closes, with the arithmetic shown. "

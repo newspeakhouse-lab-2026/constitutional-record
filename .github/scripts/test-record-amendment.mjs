@@ -324,6 +324,15 @@ check('Layer 4 with one endorsement still waits', r.writes.length, 0);
 r = await run({ body: BODY(SECTION, '**Layer:** 4\n'), labels: [{ name: 'opened:2099-01-01T00:00:00Z' }],
   endorsements: [END(0, '2026-05-10T00:00:00Z'), END(1, '2026-05-20T00:00:00Z')] });
 check('Layer 4 with two endorsements builds the roll', /^\|---/m.test(r.writes[0]?.text || ''), true);
+/* The roll is read by members deciding how to vote, so what it says about the
+   positions has to be true of the Constitution in force. Under §2 toleration and
+   abstention COUNT TOWARD QUORUM and only drop out of the majority denominator —
+   they are not the same as never answering, and no procedure now asks for a
+   fraction of all members. The generator said the opposite, into the Record. */
+check('the roll does not claim a procedure needs a fraction of all members',
+  has(r.writes[0].text, 'fraction of all members'), false);
+check('the roll does not tell members abstention is the same as silence',
+  has(r.writes[0].text, 'never answering are the'), false);
 check('two-thirds of 14 is still 10 of 14', /\*\*Carries if:\*\*[^\n]*\*\*10 of 14\*\*/.test(r.writes[0].text), true);
 check('the clock is dated from the SECOND endorsement, not the opened: label',
   [has(r.writes[0].text, '2026-05-20'), has(r.writes[0].text, '2099')], [true, false]);
