@@ -65,21 +65,6 @@
       "source": "\u00a72",
       "quote": "Adoption requires a simple majority of those who vote, with a quorum of half of all members."
     },
-    "re-ratification": {
-      "name": "Re-ratification (\u00a75)",
-      "words": "a simple majority of those who vote, with a quorum of half of all members",
-      "rule": "majority",
-      "over": "voting",
-      "quorum": {
-        "rule": "fraction",
-        "num": 1,
-        "den": 2,
-        "over": "all",
-        "counts": "responders"
-      },
-      "source": "\u00a75",
-      "quote": "Re-ratification and any amendments made during the review follow the constitutional amendment process in Section 2."
-    },
     "emergency": {
       "name": "Emergency",
       "words": "a majority of those who vote within 12 hours, quorum of half",
@@ -127,5 +112,6 @@
     "constitution.md",
     "policies/finance/policy.md",
     "policies/safeguarding-and-wellbeing/policy.md"
-  ]
+  ],
+  "_reratification_comment": "\u00a75's re-ratification vote has NO entry of its own, on purpose. It said \"Re-ratification and any amendments made during the review follow the constitutional amendment process in Section 2\", so its threshold IS the constitutional one. An entry here would be a second copy of the same numbers that no code path selects \u2014 the drift this file guards against everywhere else. tally.py maps every spelling of the word to the `constitutional` key instead."
 }

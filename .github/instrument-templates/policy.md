@@ -2,11 +2,13 @@
 This opened as a Policy, at policies/{area}/policy.md. The area came
 from what you typed in the dashboard; rename the file if it was wrong.
 
-A POLICY IS LAYER 3: one endorsement from another member, a preference mapping,
-seven days of deliberation, and affirmative support from a majority of all members. File it as an
-Ordinary rule only if it genuinely operates inside a frame that already exists —
-the process follows what this does, not what is convenient, and where two are
-are arguable the more demanding one applies.
+A POLICY TAKES THE ORDINARY PROCESS, like a rule: state a Tier below. The
+exception is the two protected policies — the Treasury Policy
+(policies/finance/policy.md) and the Safety Policy
+(policies/safeguarding-and-wellbeing/policy.md). A change to either takes the
+constitutional process, and a change made to one the ordinary way is VOID under
+Section 1, not merely irregular. Where two readings are arguable the more
+demanding one applies.
 
 Reasoning does not belong in this file. Put it in policies/{area}/rationale.md
 beside it, or a future reader will cite your argument as law.
@@ -15,6 +17,12 @@ Then delete this comment.
 -->
 
 # Policy: <area>
+
+**Tier:** A
+
+<!-- A, B or C. A policy takes the ordinary process, so it needs a tier — unless
+     it is one of the two protected policies, which take none. For Tier B also add
+     **Deliberation period:** <days under 7>. -->
 
 **Status:** live
 

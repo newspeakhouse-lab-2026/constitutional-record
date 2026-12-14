@@ -209,7 +209,7 @@ async function collect(){
   const wins=new Map(prs.map(p=>[p.number,windowOf(p,cfg.procedures||{})]));
   await Promise.all(prs.filter(p=>{
     const w=wins.get(p.number);
-    if(w.layer==="3"||w.layer==="4"||w.tier==="c") return true;
+    if(w.constitutional||w.layer==="3"||w.layer==="4"||w.tier==="c") return true;
     /* Tier A and Tier B hold no vote, so there is usually no file and fetching
        one for every such proposal would spend calls to learn nothing — a cold
        load already costs 25-30 against a ceiling of 60 an hour shared by the
@@ -268,7 +268,7 @@ async function collect(){
      dropping them would shift every column left. */
   let roll=[], rollSha=null;
   const wantsVote=p=>{const w=wins.get(p.number);
-    return (w.layer==="3"||w.layer==="4"||w.tier==="c")&&!!w.closes;};
+    return (w.constitutional||w.layer==="3"||w.layer==="4"||w.tier==="c")&&!!w.closes;};
   if(at["members.md"] && prs.some(p=>wantsVote(p)&&!votes[p.number])){
     try{
       rollSha=at["members.md"];
@@ -531,14 +531,14 @@ function render(d){
       /* ---- 1. where the vote stands. The gap to the threshold, not the clock:
          a countdown affords nothing, and this answers the only question a member
          is actually weighing — does my position change this. Never a verdict:
-         what carries is §3's word and a Record Keeper's to write. */
+         what carries is §4's word and a Record Keeper's to write. */
       const other=c.toleration+c.abstention, silent=vote.roll-vote.responded;
       const plan=[["y",c.preference],["o",c.objection],["t",other],["s",silent]];
 
       /* The figure a member is actually weighing, set in serif numerals
          because it is a quantity a person decides about — not an instant a
          machine enforces, which is what everything in mono on this page is.
-         Never a verdict: §3 gives the outcome to a Record Keeper. */
+         Never a verdict: §4 gives the outcome to a Record Keeper. */
       /* An objection is evidence a member acted and the Record holds it, and
          on a purely affirmative threshold it is the one count the headline
          sentence would otherwise drop entirely. It stays at rest; the rest of
@@ -572,7 +572,7 @@ function render(d){
         L.push(`<p class="vask"><b>${vote.affirmative}</b> <i>of</i> <b>${vote.required}</b>
           preferences recorded, out of all ${vote.roll} members${short>0
             ?` — <strong>${short} more needed</strong> for the ${vote.required} this procedure asks for`
-            :` — the ${vote.required} this procedure asks for is reached, and whether it carries is a Record Keeper's to verify (§3)`}${objn}.</p>`);
+            :` — the ${vote.required} this procedure asks for is reached, and whether it carries is a Record Keeper's to verify (§4)`}${objn}.</p>`);
         L.push(`<div class="lanes" aria-hidden="true">`
           +lane(pr.number,"of all "+vote.roll+" members — only a filled mark counts",
                 plan,vote.roll,vote.required)
@@ -708,7 +708,7 @@ function render(d){
            is what actually happens next, rather than nothing. */
         L.push(`<p class="vnote">The window closed ${fmt(enforced)}, so a position submitted now is refused.
           Next: a Record Keeper writes the result into the file with the arithmetic shown, and verifies it
-          before merging (§3).</p>`);
+          before merging (§4).</p>`);
         A.push(`<div class="acts"><a class="actalt" href="https://github.com/${REPO}/blob/${encodeURIComponent(pr.head.ref)}/amendment-record/pr-${pr.number}.md">Read amendment-record/pr-${pr.number}.md</a></div>`);
       }else{
         /* The form first, the file second. Opening an issue needs only read
@@ -857,7 +857,7 @@ function render(d){
     <p><strong>L0</strong> Operational · <strong>L1</strong> Coordination ·
     <strong>L2</strong> Ordinary · <strong>L3</strong> Policy · <strong>L4</strong> Constitutional —
     and within the ordinary process, <strong>A</strong> 48 hours · <strong>B</strong> a stated period under 7 days ·
-    <strong>C</strong> 7 days or more, with a vote.</p></details>`);
+    <strong>C</strong> a 48-hour vote.</p></details>`);
   for(const b of d.branches||[]){
     const age=b.at?Math.floor((Date.now()-+new Date(b.at))/DAY):null;
     noclock.push(row("Not proposed",
@@ -920,7 +920,7 @@ function render(d){
     return row("",`<span class="tag">Role</span>${esc(c[0]||"")}`,esc(c[1]||""),"",esc(c[2]||""),"idle");
   }));
   if(!rrows.length) o.push(`<p class="note">No <code>roles.md</code> in the Record, so no office holder
-    appears below. §3 requires one, maintained by the Record Keepers.</p>`);
+    appears below. §4 requires one, maintained by the Record Keepers.</p>`);
   o.push(inforce.length?inforce.join(""):`<p class="note">Nothing adopted yet.</p>`);
   }
 

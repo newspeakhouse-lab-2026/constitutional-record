@@ -22,6 +22,11 @@ on:
       # of the tests written for it -- which is most of the suite.
       - '.github/workflows/record-vote.yml'
       - '.github/workflows/record-amendment.yml'
+      # record-endorsement.yml was absent for the same reason record-vote.yml
+      # once was, and it is the workflow that decides whether a constitutional
+      # amendment's deliberation clock starts at all. Its 17-case suite had
+      # never run in CI.
+      - '.github/workflows/record-endorsement.yml'
       - '.github/workflows/objection-check.yml'
       - '.github/workflows/check-record.yml'
       # The template carries the five field labels check-record.py matches
@@ -57,11 +62,12 @@ jobs:
           echo "CHANGED_FILES=$(git diff --name-only "$base" "$head" | tr '\n' ' ')" >> "$GITHUB_ENV"
       - run: python3 .github/scripts/check-record.py
 
-      # The labelling workflow runs on pull_request_target, which GitHub always
-      # executes from the default branch — so it cannot be exercised by the pull
-      # request that changes it. This runs its logic against a stubbed API
-      # instead. Unlike the check above, a failure here is a real failure: it
-      # means the workflow would mislabel a proposal.
+      # The labelling workflow now runs on pull_request, so a change to it IS
+      # exercised by the pull request that makes it — but only against whatever
+      # that one proposal happens to look like. This runs its logic against a
+      # stubbed API over every route, a diff that cannot be read, and a proposal
+      # whose route changes mid-flight. Unlike the check above, a failure here is
+      # a real failure: it means the workflow would mislabel a proposal.
       - name: Test the labelling workflow's logic
         run: node .github/scripts/test-label-proposals.mjs
 
@@ -98,6 +104,13 @@ jobs:
       # rather than resending stale bytes and erasing another member's row.
       - name: Test the vote-recording workflow's logic
         run: node .github/scripts/test-record-vote.mjs
+
+      # The endorsement gate: who may endorse, proved against members.md by
+      # account id; an edited issue not counted; and -- the case that matters --
+      # needsApprovals below one refusing to open the vote rather than opening
+      # it ungated.
+      - name: Test the endorsement workflow's logic
+        run: node .github/scripts/test-record-endorsement.mjs
 
       # record-amendment.yml is the SECOND writer to a proposal's record file,
       # and the hazard there is not the race — the Contents API sha serialises

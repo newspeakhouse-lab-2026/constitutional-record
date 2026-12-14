@@ -1,9 +1,12 @@
 // Runs the label-proposals workflow's own script against a stubbed GitHub API.
 //
-// The workflow uses pull_request_target, which GitHub always executes from the
-// DEFAULT branch — so it cannot be exercised on the pull request that proposes
-// it. Without this, its first real run would be after adoption. The script is
-// read out of the workflow file rather than copied, so the two cannot drift.
+// The workflow moved from pull_request_target to pull_request on 10 December
+// 2026, so a change to it IS now exercised by the pull request that makes it —
+// but only against whatever that one proposal happens to look like. These cases
+// cover every route, a diff the API refuses to return, and a proposal whose
+// route changes after it has already been stamped, none of which a single real
+// proposal can show. The script is read out of the workflow file rather than
+// copied, so the two cannot drift.
 //
 //   node .github/scripts/test-label-proposals.mjs
 
@@ -25,10 +28,10 @@ const DEFAULT_DATA = JSON.stringify({ procedures: {
   'constitutional': { days: 7, needsApprovals: 1 },
 } });
 
-async function run({ labels = [], pr, eventName = 'pull_request_target', action = 'opened',
+async function run({ labels = [], pr, eventName = 'pull_request', action = 'opened',
                      timeline = [], reviews = [], comments = [], dataJson = DEFAULT_DATA,
-                     files = [{ filename: 'rules/rule-example.md' }] }) {
-  const added = [], dropped = [], posted = [], warnings = [];
+                     files = [{ filename: 'rules/rule-example.md' }], filesThrow = false }) {
+  const added = [], dropped = [], posted = [], warnings = [], failed = [];
   const exists = n => { if (!labels.includes(n)) throw new Error('404'); return { data: { name: n } }; };
   const github = {
     rest: {
@@ -50,14 +53,16 @@ async function run({ labels = [], pr, eventName = 'pull_request_target', action 
         },
       },
     },
-    paginate: async fn => (fn === 'TIMELINE' ? timeline : fn === 'REVIEWS' ? reviews
-    : fn === 'FILES' ? files : []),
+    paginate: async fn => {
+      if (fn === 'FILES' && filesThrow) throw Object.assign(new Error('502 Bad Gateway'), { status: 502 });
+      return fn === 'TIMELINE' ? timeline : fn === 'REVIEWS' ? reviews : fn === 'FILES' ? files : [];
+    },
   };
   const context = { payload: { pull_request: pr, action, repository: { default_branch: 'main' } }, repo: { owner: 'o', repo: 'r' }, eventName };
-  const core = { warning: msg => warnings.push(msg) };
+  const core = { warning: msg => warnings.push(msg), setFailed: msg => failed.push(msg) };
   await new Function('github', 'context', 'core',
     'return (async()=>{' + SCRIPT + '})()')(github, context, core);
-  return { added, dropped, posted: posted.length, warnings };
+  return { added, dropped, posted: posted.length, warnings, failed };
 }
 
 const results = [];
@@ -208,8 +213,13 @@ check('an unprotected policy is ordinary, and keeps its tier',
 
 r = await run({ pr: { ...base, body: FILLED },
   files: [{ filename: 'docs/record.js' }, { filename: 'AGENTS.md' }] });
-check('a change touching no instrument says so rather than claiming a layer',
-  r.added.filter(x => /^(constitutional|no-instrument|layer-)/.test(x)), ['no-instrument']);
+/* Compares the WHOLE label set, not a filtered view. The filtered version of
+   this assertion passed while the tier label was being thrown away: a proposal
+   touching no instrument kept its no-instrument label and silently lost the
+   **Tier:** A it had stated, which left objection-check.yml inert and
+   record-amendment.yml unable to create a record file. */
+check('a change touching no instrument says so, and KEEPS its tier',
+  r.added.filter(x => !/^opened:/.test(x)).sort(), ['no-instrument', 'tier-a']);
 
 r = await run({ pr: { ...base, body: FILLED },
   files: [{ filename: 'rules/rule-example.md' }, { filename: 'constitution.md' }] });
@@ -231,6 +241,30 @@ r = await run({ labels: ['opened:2026-10-03T20:15:30Z', 'endorsed:1', 'constitut
   action: 'edited', pr: { ...base, body: FILLED }, files: [{ filename: 'constitution.md' }] });
 check('but an opened: that followed an endorsement is left alone',
   r.dropped.filter(x => x.startsWith('opened:')), []);
+
+/* The whole reason the tier is suppressed on a constitutional proposal: §2
+   prescribes its window, so a tier would assert a choice the proposer does not
+   have. That justification reaches constitutional proposals and nothing else. */
+r = await run({ pr: { ...base, body: FILLED }, files: [{ filename: 'constitution.md' }] });
+check('a constitutional proposal still takes no tier', r.added.filter(x => /^(tier-|days-)/.test(x)), []);
+
+/* rules/rule-drafting-tools.md: a change to one of the three named workflows "is
+   an Ordinary resolution, however small it looks". It touches no instrument, so
+   the route is no-instrument — and it still needs the tier that makes an
+   objection recordable. */
+r = await run({ pr: { ...base, body: FILLED },
+  files: [{ filename: '.github/workflows/objection-check.yml' }] });
+check('a change to a governed workflow keeps the tier an objection needs',
+  r.added.filter(x => /^tier-/.test(x)), ['tier-a']);
+
+/* Probed in the review: a simulated 502 on listFiles left the route null, which
+   stamped opened: on an unendorsed constitutional amendment and dropped its
+   `constitutional` label — presenting a live amendment as touching no
+   instrument. It now changes nothing and fails the run instead. */
+r = await run({ labels: ['constitutional'], pr: { ...base, body: FILLED }, filesThrow: true });
+check('an unreadable diff changes no label and fails the run',
+  { added: r.added, dropped: r.dropped, failed: r.failed.length },
+  { added: [], dropped: [], failed: 1 });
 
 const passed = results.filter(Boolean).length;
 console.log(`\n${passed}/${results.length} passed`);

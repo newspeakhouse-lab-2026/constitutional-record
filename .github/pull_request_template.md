@@ -4,7 +4,7 @@ the Constitution requires — a pull request opened without a prior issue is
 complete on its own.
 
 Tier and Deliberation period are read automatically and turned into
-labels the dashboard uses. Write bare values — "2", "A", "5". Fill this in
+labels the dashboard uses. Write bare values — "A", "5". Fill this in
 rather than replacing it: comments in <!-- --> never appear in the posted body.
 -->
 
@@ -43,11 +43,15 @@ constitution.md · exp- prefix for a time-limited experiment -->
 
 <!-- Plain sentences. What changes for members. -->
 
-### Why this layer
+### Which process, and why
 
-<!-- REQUIRED (Constitution §2). Not the label — the reasoning. Name the effect
-that determines the layer, say why the layer above is not required, and why the
-layer below is insufficient if anyone might argue for it. -->
+<!-- REQUIRED (Constitution §2). Which process this takes is read from the files
+you changed, not from anything you write — but say WHY it is that one, because
+the consequence of getting it wrong is severe. A rule in a protected policy area
+is valid only if adopted through the constitutional process: a change made to
+either protected policy the ordinary way is VOID under Section 1, not merely
+irregular. Name the effect, and if the boundary is arguable, say which reading
+you are applying and that the Record has not settled it. -->
 
 ### `Observed by:`
 
@@ -110,7 +114,7 @@ identity unforgeably. -->
 
 <!-- Only the things the sections above do not already ask for. -->
 
-- [ ] Filed at the path the layer requires, `exp-` prefixed if time-limited
+- [ ] Filed at the path its process requires, `exp-` prefixed if time-limited
 - [ ] Thresholds computed from the current `members.md`, fractions rounded **up**
 - [ ] Dates and arithmetic computed, not recalled — including the weekday where the text names one
 - [ ] Cross-references resolve — every section cited exists
@@ -145,9 +149,9 @@ same line as the label. -->
 ## Process — for the merging Record Keeper
 
 - [ ] Deliberation period elapsed, **verified in the governance channel as well as here** — absence of objection on this pull request is not by itself proof of lazy consensus
-- [ ] Endorsements obtained where the layer requires them
+- [ ] Endorsement obtained if this is a constitutional amendment — one other member, which is what opens the 7-day vote
 - [ ] Recorded outcome matches what actually happened
-- [ ] Merged by a Record Keeper — Constitution §3: *"either may merge"*, the author included
+- [ ] Merged by a Record Keeper — Constitution §4: *"either may merge"*, the author included
 
 <!-- If an AI agent helped prepare this, say so and name the member responsible.
 Constitution §1 requires agents on Laboratory infrastructure to be clearly

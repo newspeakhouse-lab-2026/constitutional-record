@@ -233,7 +233,7 @@ def main():
 
     # 4 — a vote's written result still matches its own rows
     #
-    # Warns, never decides. Section 3 gives the outcome to a Record Keeper; this
+    # Warns, never decides. Section 4 gives the outcome to a Record Keeper; this
     # only makes a disagreement visible, because the likeliest failure here is
     # two people counting Tier C differently in good faith, not an attack.
     import tally
@@ -302,8 +302,12 @@ def main():
                            "the proposal up a tier (\u00a72), so one of the two is wrong.")
             continue
         if got.get("verdict") == "none":
-            warn(path, f'the result says "{stated.group(1)}", but {got["note"]} for this procedure, '
-                       f"so no arithmetic can confirm it. Record who decided and on what reading.")
+            # `note` became three sentences when the repealed procedures were
+            # given a real explanation, so the old template read "... §1 keeps
+            # that history. for this procedure, so no arithmetic can confirm
+            # it." on every one of the three historical votes in the Record.
+            warn(path, f'the result says "{stated.group(1)}", but {got["note"]} '
+                       f"Record who decided and on what reading.")
         elif got.get("carried") is not None and said != got["carried"]:
             warn(path, f'the result says "{stated.group(1)}" but recounting the rows gives '
                        f'"{"Carried" if got["carried"] else "Did not carry"}" — '

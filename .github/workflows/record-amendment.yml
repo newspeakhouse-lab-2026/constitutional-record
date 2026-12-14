@@ -197,8 +197,8 @@ jobs:
             // a proposal this workflow records; the proposal itself is unaffected,
             // since the tooling records and never gates.
             if (!procedure) {
-              return skip(`#${n} changes no instrument${route === 'ordinary' ? ' tier this workflow can read' : ''}, ` +
-                `so there is no procedure here to record. The proposal itself is unaffected: this ` +
+              return skip(`#${n} states no tier this workflow can read, so there is no ` +
+                `procedure here to record. The proposal itself is unaffected: this ` +
                 `tooling records and never gates.`);
             }
 

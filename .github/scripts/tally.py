@@ -3,7 +3,7 @@
 
     python3 .github/scripts/tally.py amendment-record/pr-14.md
 
-Advisory. Section 3 gives the outcome to a Record Keeper, who verifies that the
+Advisory. Section 4 gives the outcome to a Record Keeper, who verifies that the
 vote happened and that the correct outcome is recorded. This prints arithmetic to
 verify against; it decides nothing. Where it disagrees with the Constitution, it
 is wrong.
@@ -34,6 +34,14 @@ PROCEDURES = {
     # it "follow[s] the constitutional amendment process in Section 2" — so it is
     # that threshold under another name, not one of its own.
     "re-ratification": "constitutional", "reratification": "constitutional",
+    # The §-suffixed spellings the repository itself produces. record-amendment.yml
+    # and record.js write `**Procedure:** ${spec.name}`, and data.json's `name`
+    # fields are "Re-ratification (§5)" and "No confidence (§4)"; the vote template
+    # offers "§4 no confidence". All three were refused as "not one the Constitution
+    # names" — by the tool a Record Keeper is told to verify a vote against.
+    "re-ratification (§5)": "constitutional", "re-ratification (5)": "constitutional",
+    "no confidence (§4)": "recall", "no confidence (4)": "recall",
+    "§4 no confidence": "recall", "no confidence": "recall",
     "emergency": "emergency",
     "recall": "recall", "no-confidence": "recall",
     # ---- names the Constitution no longer uses ---------------------------
@@ -292,7 +300,7 @@ def fmt(r, restarted=None, earlier=()):
     _hm = how_it_was_made(r)
     if _hm:
         lines.append("  How it was made: " + _hm)
-    lines.append("  Advisory. §3 gives the outcome to a Record Keeper.")
+    lines.append("  Advisory. §4 gives the outcome to a Record Keeper.")
     return "\n".join(lines)
 
 

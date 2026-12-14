@@ -54,7 +54,7 @@ So the only two fields are the ones §2 genuinely leaves to the proposer:
 
 **Layers are gone**, all five of them. A policy is now an ordinary proposal with a tier. Proposals opened before the re-ratification still carry `layer-*` labels; they are read and swept, never written, so one edit to such a proposal re-derives it.
 
-**The weak spot is the last row.** The old Constitution had Layers 0 and 1 and the sentence *"Not every decision needs the Record."* The re-ratified text deletes all three, so nothing now says a correction needs no window — and nothing says it does. `no-instrument` records that fact rather than resolving it, and the dashboard says as much. **Say so in the proposal** rather than letting the label imply an authority it does not have. Roughly 70% of all proposals to date touched no instrument, so this is not an edge case; it is the commonest shape of proposal and the Record has not settled it.
+**The weak spot is the last row.** The old Constitution had Layers 0 and 1 and the sentence *"Not every decision needs the Record."* The re-ratified text deletes all three, so nothing now says a correction needs no window — and nothing says it does. `no-instrument` records that fact rather than resolving it, and the dashboard says as much. **Say so in the proposal** rather than letting the label imply an authority it does not have. Measured over all 49 proposals opened to date: 22 touch no instrument, 19 an ordinary rule or policy, 8 the Constitution or a protected policy. So it is the commonest shape of proposal — 45%, not an edge case — and the Record has not settled it.
 
 ## Choosing a tier
 

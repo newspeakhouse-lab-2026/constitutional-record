@@ -235,8 +235,13 @@ check('and the message says the words are the author\'s',
    with no readable layer or tier gets no file rather than an unreadable one. */
 r = await run({ body: BODY(SECTION, 'no metadata here\n') });
 check('no readable layer or tier: no file is created', r.writes.length, 0);
-check('and it says why (names what is missing), without failing the run',
-  [has(r.notices.join(' '), 'no instrument'), r.failed.length], [true, 0]);
+/* It must name what is actually missing. This asserted the string "no instrument"
+   and so passed while the message read "#N changes no instrument tier this
+   workflow can read" — told to a proposal that DOES change an instrument and has
+   merely omitted its tier. */
+check('and it says why (names the missing tier), without failing the run',
+  [has(r.notices.join(' '), 'no tier'), has(r.notices.join(' '), 'changes no instrument'), r.failed.length],
+  [true, false, 0]);
 
 /* ---- the roll-builder: a voting tier gets its roll built server-side -------
  *

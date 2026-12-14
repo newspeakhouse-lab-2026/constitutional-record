@@ -5,8 +5,8 @@ is a time-limited experiment.
 
 If it turns out to be a Policy — it creates or redesigns the governance of an
 area, or creates an office — close this tab without committing and start again
-from the dashboard. A Policy takes the same ordinary process: different path, same
-days, and affirmative support from a majority of all members.
+from the dashboard. A Policy takes the same ordinary process at a different
+path — except the two protected policies, which take the constitutional one.
 
 Reasoning does not belong in this file. Put it in a companion rationale.md, or a
 future reader will cite your argument as law.
@@ -23,8 +23,9 @@ Then delete this comment.
 TIER — choose it, do not just leave A:
     A   48 hours, and it passes unless somebody objects
     B   a stated period under seven days, same lazy consensus
-    C   seven days or more, and an actual vote: simple majority of those
-        voting, quorum of 7
+    C   a 48-hour vote: a simple majority of those who vote, with a quorum
+        of half of all members — compute it from members.md, never write a
+        count here, because a count goes stale when membership changes
 You may enter at any tier. One stated objection moves a proposal up a tier and
 it never moves back down, so entering at A costs nothing if you are wrong. If
 you choose B, state the number of days in the pull request.

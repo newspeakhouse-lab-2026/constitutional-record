@@ -76,7 +76,6 @@ jobs:
               .catch(() => {});
 
             const current = await names();
-            const managed = /^(constitutional|no-instrument|layer-\d|tier-[abc]|days-\d+|opened:|endorsed:)/;
 
             // ---- layer, tier, period, from what the proposer wrote -------------
             /* HTML comments are stripped FIRST. They are not stripped from a
@@ -122,7 +121,20 @@ jobs:
             try {
               const fs = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: n, per_page: 100 });
               changed = fs.map(f => f.filename || f.path).filter(Boolean);
-            } catch (e) { core.warning(`could not read the changed files on #${n}: ${e.message}`); }
+            } catch (e) {
+              /* FAIL CLOSED. This used to warn and leave `changed` empty, which
+                 made the route null — and a null route both stamps opened: on an
+                 unendorsed constitutional amendment and DROPS an existing
+                 `constitutional` label, so a transient 502 could silently present
+                 a live amendment as touching no instrument. The two sibling
+                 workflows already fail closed on this same call
+                 (record-amendment.yml skips, record-endorsement.yml calls
+                 brokenTooling), and this is the one that writes the labels the
+                 others display. Changing nothing is always safe here: the labels
+                 already on the proposal stay, and the next run re-derives. */
+              core.setFailed(`could not read the changed files on #${n}, so the route cannot be derived: ${e.message}`);
+              return;
+            }
 
             const isInstrument = f => /^(rules|policies)\//.test(f);
             const route = changed.some(f => protectedPaths.includes(f)) ? 'constitutional'
@@ -183,8 +195,19 @@ jobs:
             /* A tier belongs to an ordinary proposal. On a constitutional one §2
                prescribes the window itself, so a tier would assert a choice the
                proposer does not have. */
-            if (route === 'ordinary' && tier) wanted.add(`tier-${tier.toLowerCase()}`);
-            if (route === 'ordinary' && days) wanted.add(`days-${days}`);
+            /* Suppressed on a CONSTITUTIONAL proposal only. §2 prescribes that
+               window itself, so a tier there would assert a choice the proposer
+               does not have — but that is the whole of the justification, and
+               applying it to everything that is not `ordinary` threw away the
+               tier on a proposal touching no instrument. That matters because
+               rules/rule-drafting-tools.md says a change to record-vote.yml,
+               objection-check.yml or record-amendment.yml "is an Ordinary
+               resolution, however small it looks": without a tier label,
+               objection-check.yml reports "Not Tier A or Tier B — nothing to
+               check", record-amendment.yml creates no record file, and a member
+               objecting through the form is told no vote is open. */
+            if (route !== 'constitutional' && tier) wanted.add(`tier-${tier.toLowerCase()}`);
+            if (route !== 'constitutional' && days) wanted.add(`days-${days}`);
 
             /* layer-* is swept here and never written: the scheme it belonged to
                was repealed, and a proposal opened before this change keeps its
@@ -202,8 +225,8 @@ jobs:
                ("a period that was never stated cannot have elapsed"). Nothing is
                said about a constitutional proposal: §2 prescribes its window, so
                there is no choice to prompt for. */
-            const missingTier   = route === 'ordinary' && !tier;
-            const missingPeriod = route === 'ordinary' && tier && tier.toUpperCase() === 'B' && !days;
+            const missingTier   = route !== 'constitutional' && !tier;
+            const missingPeriod = route !== 'constitutional' && tier && tier.toUpperCase() === 'B' && !days;
             if (!missingTier && !missingPeriod) return;
             const marker = '<!-- label-proposals -->';
             const comments = await github.rest.issues.listComments({ owner, repo, issue_number: n, per_page: 100 });

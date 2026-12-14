@@ -132,7 +132,7 @@ const re0 = voteOf(['**Carries if:** a majority of all members — **8 of 14**',
 check('a vote that never restarted says so', re0.restarted, '');
 
 /* What the history section displays: the result the file states, and how many
-   rounds it took. The page must never compute a verdict — §3 gives that to a
+   rounds it took. The page must never compute a verdict — §4 gives that to a
    Record Keeper — so it reads these, and nothing else. */
 const done = voteOf([
   '**Carries if:** a majority of all members — **8 of 14**',

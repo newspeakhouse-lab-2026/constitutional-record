@@ -47,6 +47,7 @@ const STATES={
   none:      {t:"No period needed", d:"The Constitution requires no deliberation period at this layer."},
   unopened:  {t:"Not opened",       d:"Nothing records when this was opened for deliberation, so no countdown can be shown. The label that records it is written by a workflow when a proposal leaves draft."},
   "no-tier": {t:"No tier recorded", d:"An ordinary proposal states a tier, and the tier is what decides how long deliberation runs."},
+  "unlabelled":{t:"Not labelled",d:"Nothing has labelled this proposal, so nothing here can say which process it takes or whether a period is running. The proposal is unaffected — the tooling creates no duty."},
   "no-instrument":{t:"Changes no instrument",d:"This touches no rule and no policy. §2 covers a rule, policy or amendment, and the re-ratified Constitution does not say whether anything else needs a deliberation period — so none is claimed here either way."},
   "no-period":{t:"No period stated",d:"A Tier B proposal states how many days it runs for, and §2 requires one."},
 };
@@ -174,7 +175,7 @@ const b64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),
    frozen with the roll (§2). So nothing here computes it: the page reads the
    number the file already states and counts rows. The arithmetic lives once, in
    .github/scripts/tally.py, and this cannot drift from it because it does none.
-   The page also never says a vote carried — that is §3's word, not a web page's. */
+   The page also never says a vote carried — that is §4's word, not a web page's. */
 /* ---8<--- vote reading and arithmetic. test-vote-parse.mjs lifts this whole
    region out of the page and drives it from .github/scripts/vote-cases.json —
    the same cases as tally.py — so the two cannot disagree. Keep the markers. */
@@ -228,7 +229,13 @@ function voteOf(text){
      14**" — so a hand-written file following the template read its quorum as the
      affirmative bar, and the page told members 7 preferences were needed where §2
      may want 4. */
-  const quorumOnly=/(?<!\bno\s)quorum[\s\S]{0,120}?\*\*\d+\s+of\s+\d+\*\*/i.test(carries);
+  /* Written WITHOUT a lookbehind on purpose. Safari below 16.4 throws a
+     SyntaxError on a lookbehind at parse time, which would blank the whole
+     dashboard rather than degrade one row — and the dashboard is the only way
+     most members see a deliberation window. The negation is excluded by
+     matching it first instead. */
+  const quorumOnly=/quorum[\s\S]{0,120}?\*\*\d+\s+of\s+\d+\*\*/i.test(carries)
+    && !/no\s+quorum/i.test(carries);
   const need=carries.match(/(\d+)\s+of\s+\d+/);
   const iso=(text.match(/^\*\*Closes:\*\*[^\n]*?`([^`]+)`/m)||[])[1];
   const counts={preference:0,toleration:0,abstention:0,objection:0};
@@ -252,7 +259,7 @@ function voteOf(text){
        the one person chasing people actually has. */
     members.push({name:cells[0], position:POS.includes(p)?p:null, date:cells[2]||""});
   }
-  /* The result the file states, never one computed here — §3 gives the outcome
+  /* The result the file states, never one computed here — §4 gives the outcome
      to a Record Keeper. Rounds are counted from Earlier rounds, which holds one
      line per round that closed before this one. */
   /* Tier C writes quorum and majority lines between the verdict and the
@@ -407,7 +414,13 @@ function windowOf(pr,proc){
   const o={layer,tier,days,other,constitutional,opened:null,closes:null,minimum:false,why:[],state:"open"};
 
   if(pr.draft){o.state="draft";o.why.push(`a draft — the proposer has not <a href="https://github.com/newspeakhouse-lab-2026/constitutional-record/blob/main/CONTRIBUTING.md#the-process-end-to-end">submitted it for deliberation</a>`);return o}
-  if(noInstrument||(!constitutional&&!layer&&!tier)){o.state="no-instrument";o.why.push(`a period may well be running — nothing here can say so until the <a href="https://github.com/newspeakhouse-lab-2026/constitutional-record/blob/main/CONTRIBUTING.md#words-used-here">layer</a> is on the proposal`);return o}
+  /* An explicit no-instrument LABEL is a finding; the absence of every label is
+     not. Conflating them made the page state positively that an unlabelled
+     proposal "touches no rule and no policy" — which it says of a fork's
+     proposal (the workflow cannot label those), of a failed run, and of every
+     proposal opened during the pull_request_target outage of 10 December. */
+  if(!noInstrument&&!constitutional&&!layer&&!tier){o.state="unlabelled"; o.why.push(`nothing has labelled this proposal, so no window can be computed from it. A <a href="https://github.com/newspeakhouse-lab-2026/constitutional-record/blob/main/.github/workflows/label-proposals.yml">workflow</a> derives the route from the files a proposal changes; if it has not run, or could not read the diff, the proposal is unaffected and a period may well be running in the governance channel.`); return o}
+  if(noInstrument){o.state="no-instrument";o.why.push(`a period may well be running — nothing here can say so until the <a href="https://github.com/newspeakhouse-lab-2026/constitutional-record/blob/main/CONTRIBUTING.md#words-used-here">layer</a> is on the proposal`);return o}
   if(layer==="0"||layer==="1"){o.state="none";o.why.push(`<a href="https://github.com/newspeakhouse-lab-2026/constitutional-record/blob/main/CONTRIBUTING.md#words-used-here">Layer ${layer}</a> — records or coordinates within existing rules, so no deliberation period is required`);return o}
 
   const key = (constitutional||layer==="4") ? "constitutional"

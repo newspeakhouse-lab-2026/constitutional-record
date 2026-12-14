@@ -192,10 +192,6 @@ jobs:
             }
 
             // --- is it endorsement-gated, and how many does it need? ----------
-            const body = (pull.body || '').replace(/<!--[\s\S]*?-->/g, '');
-            const H = '[^\\S\\n]*';
-            const field = (label, capture) =>
-              (body.match(new RegExp(`^${H}\\*\\*${label}:\\*\\*${H}\\**${H}(${capture})`, 'im')) || [])[1];
             /* Whether this is endorsement-gated comes from the FILES the proposal
                changes, not from anything typed in its description. §2: "Any member
                may open a pull request against constitution.md. The same process
