@@ -1,11 +1,11 @@
 ---
 name: draft-policy
-description: Draft a Layer 3 policy or other substantial instrument from first principles — constraints, values, derivation, structure, and a companion rationale. Use when writing a policy, a significant rule, or reconciling competing proposals.
+description: Draft a policy or other substantial instrument from first principles — constraints, values, derivation, structure, and a companion rationale. Use when writing a policy, a significant rule, or reconciling competing proposals.
 ---
 
 # Draft a policy
 
-`AGENTS.md` covers layers, thresholds, filing and the hard rules. This is about the craft.
+`AGENTS.md` covers the two processes, thresholds, filing and the hard rules. This is about the craft.
 
 The Laboratory is a research programme. An instrument that governs but teaches nothing has done half its job.
 
@@ -50,7 +50,7 @@ State hypothesis, success criteria and end date. Then write the clause that oper
 
 ## Phase 6 — Choose the organising model before writing prose
 
-Reorganising after drafting wastes a draft. Lessig's four modalities — **norms, laws, architecture, markets** — is a strong default: it sorts clauses that otherwise sprawl, makes the Layer 3 / Layer 2 split fall out naturally, and uses a frame the College supplied. Other frames from the Advice material work where they fit better.
+Reorganising after drafting wastes a draft. Lessig's four modalities — **norms, laws, architecture, markets** — is a strong default: it sorts clauses that otherwise sprawl, makes the split between a durable frame and its tunable numbers fall out naturally, and uses a frame the College supplied. Other frames from the Advice material work where they fit better.
 
 ## Phase 7 — Two documents
 
