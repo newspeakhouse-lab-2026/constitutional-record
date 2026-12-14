@@ -28,14 +28,30 @@ NO_VOTE = {"tier a", "tier b"}
 PROCEDURES = {
     "tier a": None, "tier b": None,          # no vote: pass absent an objection
     "tier c": "tier-c",
+    "constitutional amendment": "constitutional", "constitutional": "constitutional",
+    "amendment": "constitutional",
+    # §5 mandates a re-ratification vote in the final week of March 2027, and says
+    # it "follow[s] the constitutional amendment process in Section 2" — so it is
+    # that threshold under another name, not one of its own.
+    "re-ratification": "constitutional", "reratification": "constitutional",
+    "emergency": "emergency",
+    "recall": "recall", "no-confidence": "recall",
+    # ---- names the Constitution no longer uses ---------------------------
+    # Kept, and never removed. amendment-record/pr-21, pr-23 and pr-61 record
+    # votes genuinely held under the previous Constitution's Layer 3 process,
+    # and §1 forbids rewriting the history to erase an adopted decision. A file
+    # saying "Layer 3 Policy" must still parse so the vote it records can still
+    # be read; it resolves to no live threshold, so tally declines to recompute
+    # it and says why, which is the honest answer rather than "a procedure the
+    # Constitution does not name".
     "layer 3 policy": "layer-3", "layer 3": "layer-3", "policy": "layer-3",
     "layer 4 constitutional": "layer-4", "layer 4": "layer-4",
-    "emergency": "emergency",
-    "re-ratification": "re-ratification", "reratification": "re-ratification",
-    "recall": "recall", "no-confidence": "recall",
     "remedy": "remedy", "§4 remedy": "remedy",
     "removal": "removal", "§4 removal": "removal",
 }
+# Procedures that existed under the previous Constitution. Named so the tally can
+# say "adopted under the previous Constitution" rather than "unrecognised".
+HISTORICAL = {"layer-3", "layer-4", "remedy", "removal"}
 
 
 def objections_in(text):
@@ -93,11 +109,16 @@ def tally(procedure, roll, counts, thresholds, excluded=0, no_vote=False, object
 
     if spec is None:
         out["verdict"] = "none"
-        out["note"] = "no threshold recorded for this procedure"
+        out["note"] = (
+            "this procedure belongs to the Constitution replaced on 10 December 2026, "
+            "so no live threshold applies and the result cannot be recomputed. The vote "
+            "it records was held under the rules of the day; §1 keeps that history."
+            if procedure in HISTORICAL else
+            "no threshold recorded for this procedure")
         return out
 
     # The Constitution does not settle these, and guessing a number would set a
-    # threshold, which Section 2 reserves to Layer 4.
+    # threshold, which Section 2 reserves to the constitutional amendment process.
     if spec.get("verdict") == "none" or spec.get("rule") in ("unspecified", "none"):
         out["verdict"] = "none"
         out["readings"] = {
@@ -109,7 +130,13 @@ def tally(procedure, roll, counts, thresholds, excluded=0, no_vote=False, object
 
     quorum = spec.get("quorum")
     if quorum:
-        out["quorumRequired"] = required(quorum, electorate)
+        # Over whichever roll the quorum itself names. §4 No Confidence asks for
+        # "a quorum of half of all members" with no exclusion, so an excluded row
+        # must not shrink the bar — at 14 members that is invisible, and at 15 it
+        # would let a vote carry on a quorum of 7 where §4 wants 8. A quorum that
+        # names all-others (the Safety Policy's remedy) still gets the reduced one.
+        q_over = quorum.get("over", "all")
+        out["quorumRequired"] = required(quorum, electorate if q_over == "all-others" else roll)
         out["quorumMet"] = responders >= out["quorumRequired"]
 
     over = spec.get("over")
@@ -249,7 +276,8 @@ def fmt(r, restarted=None, earlier=()):
         lines.append(f"  NO VERDICT — {r['note']}")
         for how, n in (r.get("readings") or {}).items():
             lines.append(f"    reading '{how}': would need {n}")
-        lines.append("  Supplying the missing number would set a threshold, which §2 reserves to Layer 4.")
+        lines.append("  Supplying the missing number would set a threshold, and §2 reserves "
+                     "that to the constitutional amendment process.")
         return "\n".join(lines)
 
     if "quorumRequired" in r:

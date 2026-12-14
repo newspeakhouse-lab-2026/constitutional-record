@@ -1,6 +1,6 @@
 {
   "_comment": "Constitutional facts the page cannot derive. Each carries the sentence it came from, so a CI check warns when an amendment changes the wording. Thresholds are stored as fractions, never as counts: a count goes stale the moment membership changes, while a fraction does not. A count is computed from the roll at the moment a vote opens and frozen into that vote's own file.",
-  "_keys_comment": "The keys `tier-c` and `layer-4` are the labels the tooling still writes and reads \u2014 docs/record.js maps a proposal's label to one of them, and .github/scripts/tally.py maps the **Procedure:** line to one. The re-ratified Constitution has no layers, so `layer-4` now means the constitutional amendment process and `layer-3` is gone. The keys are left alone here on purpose: renaming them means changing record.js, tally.py, label-proposals.yml and the pull request template in the same breath, and that is a separate change. Read the `name` field for what each one actually is.",
+  "_keys_comment": "Keyed by what the Constitution calls each procedure. 'layer-4' and 'layer-3' are gone: the layer scheme was repealed on 10 December 2026 and a proposal's route is now derived from the files it changes. tally.py still READS the old names, and always will \u2014 amendment-record/pr-21, pr-23 and pr-61 record votes genuinely held under Layer 3, and \u00a71 forbids rewriting the history to erase an adopted decision.",
   "repo": "newspeakhouse-lab-2026/constitutional-record",
   "rounding": {
     "_comment": "Two rules, and they differ on an even roll. A named fraction rounds up: half of 14 is 7. A majority is more than half: majority of 14 is 8, not 7, so a 7-7 split fails. Using ceil for a majority is the bug that passes a tie. Every adoption threshold in the re-ratified Constitution is a majority of those voting; the fraction rule now reaches only the quorums.",
@@ -26,7 +26,7 @@
       "source": "\u00a72",
       "quote": "The proposal goes to a 48-hour vote held on the same terms as a constitutional amendment"
     },
-    "layer-4": {
+    "constitutional": {
       "name": "Constitutional amendment",
       "days": 7,
       "needsApprovals": 1,
@@ -50,7 +50,7 @@
       "source": "\u00a72",
       "quote": "Adoption requires a simple majority of those who vote, with a quorum of half of all members."
     },
-    "layer-4": {
+    "constitutional": {
       "name": "Constitutional amendment",
       "words": "a simple majority of those who vote, with a quorum of half of all members",
       "rule": "majority",
@@ -64,6 +64,21 @@
       },
       "source": "\u00a72",
       "quote": "Adoption requires a simple majority of those who vote, with a quorum of half of all members."
+    },
+    "re-ratification": {
+      "name": "Re-ratification (\u00a75)",
+      "words": "a simple majority of those who vote, with a quorum of half of all members",
+      "rule": "majority",
+      "over": "voting",
+      "quorum": {
+        "rule": "fraction",
+        "num": 1,
+        "den": 2,
+        "over": "all",
+        "counts": "responders"
+      },
+      "source": "\u00a75",
+      "quote": "Re-ratification and any amendments made during the review follow the constitutional amendment process in Section 2."
     },
     "emergency": {
       "name": "Emergency",
@@ -106,5 +121,11 @@
       "note": "Members read the Constitution in full, propose amendments, and vote on re-ratifying it through the constitutional amendment process. If the Laboratory does not re-ratify, the Constitution remains in force. The review opens on Thursday 25 March 2027.",
       "_quoteNote": "The quote is cut to the closing instant alone. The full sentence is \"A formal review period runs from 25 March 2027 to 23:59 (UK time) on 31 March 2027\", and check-record.py reads the first date in a quote, so the opening date would fail the comparison. \u00a75 states no opening time, so only the closing instant is fixed. 31 March 2027 falls inside British Summer Time, which begins on 28 March, so the offset is +01:00 and not Z. This key is not rendered: docs/index.html reads label, at, source and note only."
     }
+  ],
+  "_protected_comment": "The files \u00a72 protects. It names 'the Treasury Policy' and 'the Safety Policy' and no file in the Record carries either title, so the mapping has to live somewhere and this is the one place that reads it: label-proposals.yml, record-amendment.yml and record-endorsement.yml each derive a proposal's route from whether it touches one of these. Each also carries the same three paths as a fallback, because failing to read this file must not silently demote a constitutional amendment to an ordinary proposal.",
+  "protected": [
+    "constitution.md",
+    "policies/finance/policy.md",
+    "policies/safeguarding-and-wellbeing/policy.md"
   ]
 }

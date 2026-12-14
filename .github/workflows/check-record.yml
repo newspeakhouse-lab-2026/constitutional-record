@@ -108,3 +108,10 @@ jobs:
       # their position was not recorded. These cases prove it touches one region.
       - name: Test the amendment-record workflow's logic
         run: node .github/scripts/test-record-amendment.mjs
+
+      # The threshold arithmetic exists three times — tally.py, docs/record.js and
+      # record-amendment.yml, whose copy says it is "ported verbatim ... so the two
+      # cannot disagree". Nothing made that true until this. A drift between them
+      # would put two different outcomes for one roll into the Record.
+      - name: The three copies of the threshold arithmetic agree
+        run: node .github/scripts/test-threshold-differential.mjs
