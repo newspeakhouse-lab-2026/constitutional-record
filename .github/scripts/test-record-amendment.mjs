@@ -312,6 +312,29 @@ check('no opened: label, but a ready_for_review event -> the roll still builds',
 check('and the window is anchored to the ready_for_review moment',
   has(r.writes[0].text, '2026-05-31'), true);
 
+/* ESCALATION. A member's reading, given 14 December 2026: an escalated vote runs
+   from the relabel. Without this the clock ran from `opened:`, stamped once when
+   the proposal first left draft and never re-stamped — so a proposal escalated to
+   Tier C by objection days later got a 48-hour window that had already shut, and
+   every member submitting the vote form was told so. GitHub stamps the `labeled`
+   event itself, which is why it is the evidence used. */
+r = await run({ body: BODY(SECTION, '**Tier:** C\n'),
+  labels: [{ name: 'opened:2026-05-31T10:00:00Z' }, { name: 'tier-c' }],
+  timeline: [{ event: 'labeled', label: { name: 'tier-a' }, created_at: '2026-05-31T10:00:00Z' },
+             { event: 'labeled', label: { name: 'tier-c' }, created_at: '2026-06-09T14:20:00Z' }] });
+check('an escalated vote runs from the relabel, not from when it opened',
+  [has(r.writes[0].text, '9 June'), has(r.writes[0].text, '31 May')], [true, false]);
+
+/* It closes 48 hours after the relabel, not before the vote existed. */
+check('and the window is still open', has(r.writes[0].text, '11 June'), true);
+
+/* A proposal that never escalated is unaffected: its tier label was applied when
+   it opened, so the two moments coincide. */
+r = await run({ body: BODY(SECTION, '**Tier:** C\n'),
+  labels: [{ name: 'opened:2026-05-31T10:00:00Z' }, { name: 'tier-c' }],
+  timeline: [{ event: 'labeled', label: { name: 'tier-c' }, created_at: '2026-05-31T10:00:00Z' }] });
+check('a proposal that never escalated is unchanged', has(r.writes[0].text, '31 May'), true);
+
 r = await run({ body: BODY(SECTION, '**Tier:** C\n'), createdAt: '2026-04-01T08:00:00Z', timeline: [] });
 check('no label and no ready event -> falls back to created_at, still builds',
   [/^\|---/m.test(r.writes[0]?.text || ''), has(r.writes[0].text, '2026-04-01')], [true, true]);

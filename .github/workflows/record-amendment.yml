@@ -376,20 +376,45 @@ jobs:
                 }
                 opened = new Date(approvedAt[needs - 1]);   // the Nth endorsement started the clock
               } else {
+                /* THE TIER LABEL'S OWN `labeled` EVENT STARTS THE CLOCK.
+                   Section 2 does not say what opens an ungated vote and the Record has
+                   not settled it. This applies the reading a member gave on 14 December
+                   2026 — that an escalated vote runs from the relabel — and records it
+                   as a reading rather than asserting it as a rule.
+
+                   Why it matters: `opened:` is stamped once, when the proposal first
+                   leaves draft, and never re-stamped. Tier C is a 48-hour window. So a
+                   proposal escalated to Tier C by objection days after opening was
+                   given a window that had ALREADY SHUT: every member submitting the
+                   vote form was told "the window on this vote closed at ...", and the
+                   vote Section 2 requires at that tier became unrecordable.
+
+                   GitHub stamps a `labeled` event itself, with its own record of who
+                   applied it and when — the same reason `opened:` is a label and not a
+                   file an agent writes. The LAST matching event is taken, because
+                   escalation only moves up: A -> B -> C runs from the C. */
+                const tierLabel = (pr.labels || []).map(l => (l && l.name) || l)
+                  .map(String).find(x => /^tier-[abc]$/.test(x));
                 const openedLabel = (pr.labels || []).map(l => (l && l.name) || l).find(x => /^opened:/.test(String(x)));
                 let openedIso;
-                if (openedLabel) {
+                let tl = null;
+                try {
+                  tl = await github.paginate(github.rest.issues.listEventsForTimeline,
+                    { owner, repo, issue_number: n });
+                } catch (e) { /* fall through to the label, then created_at */ }
+                const tierEvent = (tierLabel && tl)
+                  ? tl.filter(e => e.event === 'labeled' && e.label && e.label.name === tierLabel).pop()
+                  : null;
+                if (tierEvent) {
+                  openedIso = tierEvent.created_at;
+                } else if (openedLabel) {
                   openedIso = String(openedLabel).slice(String(openedLabel).indexOf(':') + 1);
                 } else {
                   openedIso = pr.created_at;
-                  try {
-                    const tl = await github.paginate(github.rest.issues.listEventsForTimeline,
-                      { owner, repo, issue_number: n });
-                    const ready = tl.filter(e => e.event === 'ready_for_review').pop();
-                    if (ready) openedIso = ready.created_at;
-                  } catch (e) { /* fall back to created_at — the roll still builds */ }
-                  openedIso = String(openedIso).replace(/\.\d+Z$/, 'Z');
+                  const ready = (tl || []).filter(e => e.event === 'ready_for_review').pop();
+                  if (ready) openedIso = ready.created_at;
                 }
+                openedIso = String(openedIso).replace(/\.\d+Z$/, 'Z');
                 opened = new Date(openedIso);
               }
 
