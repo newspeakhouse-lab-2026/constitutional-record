@@ -196,24 +196,42 @@ jobs:
             const H = '[^\\S\\n]*';
             const field = (label, capture) =>
               (body.match(new RegExp(`^${H}\\*\\*${label}:\\*\\*${H}\\**${H}(${capture})`, 'im')) || [])[1];
-            const layer = field('Layer', '\\d');
-            const votingKey = layer === '4' ? 'layer-4' : layer === '3' ? 'layer-3' : null;
-            let needs = 0, procName = votingKey;
+            /* Whether this is endorsement-gated comes from the FILES the proposal
+               changes, not from anything typed in its description. §2: "Any member
+               may open a pull request against constitution.md. The same process
+               applies to amendments to a protected policy." Derived rather than read
+               from the `constitutional` label for the same reason endorsements are
+               counted from the issue trail below and never from the endorsed: label —
+               a label is writable by hand, and this is a constitutional gate. */
+            let protectedPaths = ['constitution.md', 'policies/finance/policy.md',
+                                  'policies/safeguarding-and-wellbeing/policy.md'];
+            let needs = 0, procName = 'Constitutional amendment';
+            let cfg = null;
+            try {
+              const d = await github.rest.repos.getContent({ owner, repo, path: 'docs/data.json', ref: DEFAULT_BRANCH });
+              cfg = JSON.parse(Buffer.from(d.data.content, 'base64').toString('utf8'));
+              if (Array.isArray(cfg.protected) && cfg.protected.length) protectedPaths = cfg.protected;
+            } catch (e) {
+              return await brokenTooling(`Could not read \`docs/data.json\` to see how #${n} is endorsed. ` +
+                `Nothing has been recorded. ` + e.message);
+            }
+            let changed = [];
+            try {
+              const fl = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: n, per_page: 100 });
+              changed = fl.map(f => f.filename || f.path).filter(Boolean);
+            } catch (e) {
+              return await brokenTooling(`Could not read the files #${n} changes, so I cannot tell whether it is ` +
+                `endorsed. Nothing has been recorded. ` + e.message);
+            }
+            const votingKey = changed.some(f => protectedPaths.includes(f)) ? 'constitutional' : null;
             if (votingKey) {
-              try {
-                const d = await github.rest.repos.getContent({ owner, repo, path: 'docs/data.json', ref: DEFAULT_BRANCH });
-                const cfg = JSON.parse(Buffer.from(d.data.content, 'base64').toString('utf8'));
-                needs = ((cfg.procedures || {})[votingKey] || {}).needsApprovals || 0;
-                procName = ((cfg.thresholds || {})[votingKey] || {}).name || votingKey;
-              } catch (e) {
-                return await brokenTooling(`Could not read \`docs/data.json\` to see how many endorsements #${n} ` +
-                  `needs. Nothing has been recorded. ` + e.message);
-              }
+              needs = ((cfg.procedures || {})[votingKey] || {}).needsApprovals || 0;
+              procName = ((cfg.thresholds || {})[votingKey] || {}).name || votingKey;
             }
             if (!votingKey || needs < 1) {
-              return await refuse(`Pull request #${n} is not an endorsement-gated proposal — only **Layer 3 ` +
-                `Policy** and **Layer 4 Constitutional** proposals are endorsed (Section 2). Tier A, B and C ` +
-                `proposals pass by their own procedure; there is nothing to endorse here.`);
+              return await refuse(`Pull request #${n} changes no part of the Constitution and neither protected ` +
+                `policy, so it takes the ordinary process and nothing here is endorsed (Section 2). An ordinary ` +
+                `proposal passes at its own tier — Tier A and Tier B absent a stated objection, Tier C by vote.`);
             }
 
             // --- the proposer cannot endorse their own ------------------------

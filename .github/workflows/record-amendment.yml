@@ -135,18 +135,46 @@ jobs:
             const FIELDS = ['How it was made', 'Assumptions', 'Status',
                             'Notes from the discussion', 'Abstentions or objections'];
 
-            // Layer and tier decide the procedure, whether this tier votes, and
-            // therefore whether a roll must be built. Computed up here because the
-            // skip gates below depend on it.
-            const layer = field('Layer', '\\d');
+            /* The route decides the procedure, whether it votes, and therefore
+               whether a roll must be built. Computed up here because the skip
+               gates below depend on it.
+
+               READ FROM THE DIFF, NOT FROM A LABEL. §2 keys the process to the
+               file changed, so the diff is the authority. label-proposals.yml
+               derives the same thing and writes a `constitutional` label — but
+               this is a constitutional gate, and a label is writable by hand.
+               The same reasoning already applies a few lines down to
+               endorsements, which are counted from the issue trail and never
+               from the endorsed: label. Deriving here is duplication on purpose:
+               a second reader of a forgeable value would be worse than a second
+               copy of four lines.
+
+               Works on both triggers: on `issues` the pull request was fetched
+               by number above, and listFiles takes the number either way. */
             const tier = field('Tier', '[ABC]\\b');
-            const procedure = tier ? `Tier ${tier.toUpperCase()}`
-              : layer === '3' ? 'Layer 3 Policy'
-              : layer === '4' ? 'Layer 4 Constitutional'
+            let protectedPaths = ['constitution.md', 'policies/finance/policy.md',
+                                  'policies/safeguarding-and-wellbeing/policy.md'];
+            let changed = [];
+            try {
+              const dp = await github.rest.repos.getContent({ owner, repo, path: 'docs/data.json', ref: DEFAULT_BRANCH });
+              const dcfg = JSON.parse(Buffer.from(dp.data.content, 'base64').toString('utf8'));
+              if (Array.isArray(dcfg.protected) && dcfg.protected.length) protectedPaths = dcfg.protected;
+            } catch (e) { core.warning(`could not read the protected list; using the built-in one: ${e.message}`); }
+            try {
+              const fl = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: n, per_page: 100 });
+              changed = fl.map(f => f.filename || f.path).filter(Boolean);
+            } catch (e) {
+              return skip(`could not read the changed files on #${n}: ${e.message}. A later event will try again.`);
+            }
+            const route = changed.some(f => protectedPaths.includes(f)) ? 'constitutional'
+              : changed.some(f => /^(rules|policies)\//.test(f)) ? 'ordinary'
+              : 'no-instrument';
+
+            const procedure = route === 'constitutional' ? 'Constitutional amendment'
+              : (route === 'ordinary' && tier) ? `Tier ${tier.toUpperCase()}`
               : null;
-            const votingKey = layer === '4' ? 'layer-4'
-              : layer === '3' ? 'layer-3'
-              : (tier && tier.toUpperCase() === 'C') ? 'tier-c' : null;
+            const votingKey = route === 'constitutional' ? 'constitutional'
+              : (route === 'ordinary' && tier && tier.toUpperCase() === 'C') ? 'tier-c' : null;
             const ready = !pr.draft;
             const votingReady = !!votingKey && ready;
 
@@ -169,8 +197,9 @@ jobs:
             // a proposal this workflow records; the proposal itself is unaffected,
             // since the tooling records and never gates.
             if (!procedure) {
-              return skip('no **Layer:** or **Tier:** this workflow can turn into a procedure, so ' +
-                'there is nothing here to record.');
+              return skip(`#${n} changes no instrument${route === 'ordinary' ? ' tier this workflow can read' : ''}, ` +
+                `so there is no procedure here to record. The proposal itself is unaffected: this ` +
+                `tooling records and never gates.`);
             }
 
             /* Read each field out of the section rather than copying the section
@@ -262,17 +291,17 @@ jobs:
               const proc = (cfg.procedures || {})[votingKey] || {};
               const days = proc.days;
               const needs = proc.needsApprovals || 0;
-              /* Fail CLOSED, not open: Layer 3 and Layer 4 are endorsement-gated by
-                 the Constitution, so if data.json carries no requirement for them the
-                 bug is a missing requirement — never a licence to open the vote with
-                 no endorsements. (An ungated tier legitimately has needs === 0.) */
-              if ((votingKey === 'layer-3' || votingKey === 'layer-4') && needs < 1) {
-                return skip(`#${n} is ${votingKey}, which the Constitution gates on endorsements, but ` +
+              /* Fail CLOSED, not open: §2 gates a constitutional amendment on an
+                 endorsement, so if data.json carries no requirement the bug is a
+                 missing requirement — never a licence to open the vote ungated.
+                 (An ordinary tier legitimately has needs === 0.) */
+              if (votingKey === 'constitutional' && needs < 1) {
+                return skip(`#${n} is a constitutional amendment, which §2 gates on an endorsement, but ` +
                   `data.json sets none for it. Refusing to open the vote ungated — fix needsApprovals in data.json.`);
               }
 
-              /* When the clock starts. For a tier that needs endorsements — Layer 4's
-                 two reviews, Section 2 — the deliberation clock starts AT the Nth
+              /* When the clock starts. For a route that needs an endorsement —
+                 §2: "once a second member has endorsed" — the clock starts AT the Nth
                  endorsement, not when the proposal became ready; so the roll is not
                  built, and its window not dated, until that many standing approvals
                  exist. Reviews are read here directly, not from a label another

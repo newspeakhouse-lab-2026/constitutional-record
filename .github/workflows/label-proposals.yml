@@ -44,7 +44,10 @@ name: Label proposals
 
 on:
   pull_request:
-    types: [opened, edited, reopened, ready_for_review, converted_to_draft]
+    # `synchronize` matters now that the route is read from the diff: without it,
+    # a proposal opened against a rule and later amended to touch constitution.md
+    # would keep its ordinary label and its ordinary window.
+    types: [opened, edited, reopened, ready_for_review, converted_to_draft, synchronize]
 
 permissions:
   pull-requests: write
@@ -73,7 +76,7 @@ jobs:
               .catch(() => {});
 
             const current = await names();
-            const managed = /^(layer-\d|tier-[abc]|days-\d+|opened:|endorsed:)/;
+            const managed = /^(constitutional|no-instrument|layer-\d|tier-[abc]|days-\d+|opened:|endorsed:)/;
 
             // ---- layer, tier, period, from what the proposer wrote -------------
             /* HTML comments are stripped FIRST. They are not stripped from a
@@ -89,15 +92,48 @@ jobs:
             const H = '[^\\S\\n]*';
             const field = (label, capture) =>
               (body.match(new RegExp(`^${H}\\*\\*${label}:\\*\\*${H}\\**${H}(${capture})`, 'im')) || [])[1];
-            const layer = field('Layer', '\\d');
             const tier  = field('Tier', '[ABC]\\b');
             const days  = field('Deliberation period', '\\d+');
+
+            /* ---- the route, from the diff and not from the description -------
+               §2 keys the process to the file being changed: "Any member may
+               open a pull request against constitution.md. The same process
+               applies to amendments to a protected policy." So the diff is the
+               authority and a typed number is a guess that can be wrong — and
+               was: nothing compared the old **Layer:** field against the files,
+               so an amendment filed as Layer 2 / Tier A got a 48-hour lazy-
+               consensus window with nobody voting, and the only thing in its way
+               was a Record Keeper noticing.
+
+               The protected list lives in docs/data.json so the Record states it
+               in one place; §2 names "the Treasury Policy" and "the Safety
+               Policy" and no file carries either title. The fallback is the same
+               three paths, because failing to read config must not silently
+               demote a constitutional amendment to an ordinary one. */
+            let protectedPaths = ['constitution.md', 'policies/finance/policy.md',
+                                  'policies/safeguarding-and-wellbeing/policy.md'];
+            let changed = [];
+            try {
+              const dref = (context.payload.repository && context.payload.repository.default_branch) || 'main';
+              const d = await github.rest.repos.getContent({ owner, repo, path: 'docs/data.json', ref: dref });
+              const cfg = JSON.parse(Buffer.from(d.data.content, 'base64').toString('utf8'));
+              if (Array.isArray(cfg.protected) && cfg.protected.length) protectedPaths = cfg.protected;
+            } catch (e) { core.warning(`could not read data.json for the protected list; using the built-in one: ${e.message}`); }
+            try {
+              const fs = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: n, per_page: 100 });
+              changed = fs.map(f => f.filename || f.path).filter(Boolean);
+            } catch (e) { core.warning(`could not read the changed files on #${n}: ${e.message}`); }
+
+            const isInstrument = f => /^(rules|policies)\//.test(f);
+            const route = changed.some(f => protectedPaths.includes(f)) ? 'constitutional'
+              : changed.some(isInstrument) ? 'ordinary'
+              : changed.length ? 'no-instrument' : null;
 
             // How many endorsing reviews this proposal needs before its clock starts,
             // read from data.json — the one source the dashboard and record-amendment
             // also read, so the count cannot drift between a label, a page and a file.
-            const key = tier ? `tier-${tier.toLowerCase()}`
-              : layer === '3' ? 'layer-3' : layer === '4' ? 'layer-4' : null;
+            const key = route === 'constitutional' ? 'constitutional'
+              : tier ? `tier-${tier.toLowerCase()}` : null;
             let needs = 0;
             if (key) {
               try {
@@ -130,17 +166,33 @@ jobs:
 
             // ---- apply the layer / tier / period labels ----------------------
             const wanted = new Set();
-            if (layer) wanted.add(`layer-${layer}`);
-            if (tier)  wanted.add(`tier-${tier.toLowerCase()}`);
-            if (days)  wanted.add(`days-${days}`);
+            if (route === 'constitutional') wanted.add('constitutional');
+            if (route === 'no-instrument')  wanted.add('no-instrument');
+            /* A tier belongs to an ordinary proposal. On a constitutional one §2
+               prescribes the window itself, so a tier would assert a choice the
+               proposer does not have. */
+            if (route === 'ordinary' && tier) wanted.add(`tier-${tier.toLowerCase()}`);
+            if (route === 'ordinary' && days) wanted.add(`days-${days}`);
 
-            for (const name of current.filter(x => /^(layer-\d|tier-[abc]|days-\d+)$/.test(x))) {
+            /* layer-* is swept here and never written: the scheme it belonged to
+               was repealed, and a proposal opened before this change keeps its
+               stale label until something re-runs this workflow on it. */
+            for (const name of current.filter(x => /^(constitutional|no-instrument|layer-\d|tier-[abc]|days-\d+)$/.test(x))) {
               if (!wanted.has(name)) await drop(name);
             }
             for (const name of wanted) if (!current.includes(name)) await add(name);
 
-            // ---- say something only when the layer is missing, and only once ---
-            if (layer) return;
+            /* ---- say something only when the proposer still has to choose ----
+               The route is no longer something to get wrong — it is read from
+               the diff. What a member can still omit is the tier, which §2
+               genuinely leaves to them ("A proposal may enter at any tier the
+               proposer chooses"), and the stated period a Tier B proposal needs
+               ("a period that was never stated cannot have elapsed"). Nothing is
+               said about a constitutional proposal: §2 prescribes its window, so
+               there is no choice to prompt for. */
+            const missingTier   = route === 'ordinary' && !tier;
+            const missingPeriod = route === 'ordinary' && tier && tier.toUpperCase() === 'B' && !days;
+            if (!missingTier && !missingPeriod) return;
             const marker = '<!-- label-proposals -->';
             const comments = await github.rest.issues.listComments({ owner, repo, issue_number: n, per_page: 100 });
             if (comments.data.some(c => (c.body || '').includes(marker))) return;
@@ -149,15 +201,18 @@ jobs:
               owner, repo, issue_number: n,
               body: [
                 marker,
-                "I could not read a **Layer** from this pull request, so it has not been labelled and the Record dashboard cannot compute its deliberation window.",
+                missingTier
+                  ? "This proposal changes a rule or a policy, so it takes the ordinary process — but it does not say which **Tier**, and the Record dashboard cannot compute a deliberation window without one."
+                  : "This is a **Tier B** proposal, and Section 2 asks for *a stated period of less than seven days*. A period that was never stated cannot have elapsed, so the dashboard shows no window.",
                 "",
-                "Add a line with a bare value, for example:",
+                "Add a line with a bare value:",
                 "",
                 "```",
-                "**Layer:** 2",
-                "**Tier:** A",
+                missingTier ? "**Tier:** A" : "**Deliberation period:** 5",
                 "```",
                 "",
-                "Nothing is blocked by this. The proposal stands or falls on its own terms, and `rules/rule-drafting-tools.md` creates no duty. Editing the description re-runs this."
+                "You do not need to say whether this is a constitutional amendment — that is read from the files you changed, because Section 2 keys the process to them.",
+                "",
+                "Nothing is blocked by this. The proposal stands or falls on its own terms, and the tooling creates no duty. Editing the description re-runs this."
               ].join('\n')
             }).catch(() => {});
