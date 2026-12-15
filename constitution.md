@@ -214,3 +214,82 @@ Any member may call a no-confidence vote in the holder of any constitutional off
 This Constitution shall be reviewed in the final week of March 2027. A formal review period runs from 25 March 2027 to 23:59 (UK time) on 31 March 2027, during which every member is invited to read the Constitution in full and propose amendments, and the Laboratory shall vote on re-ratifying it.
 
 Re-ratification and any amendments made during the review follow the constitutional amendment process in Section 2. The review does not change how this Constitution may be amended at other times. If the Laboratory does not re-ratify it, this Constitution remains in force.
+
+## 6. Experimental Executive Authority
+
+**Ends:** 23:59 UK time, Sunday 28 February 2027 (`2027-02-28T23:59:00+00:00`) — or earlier if the Agent is removed by a no-confidence vote, unless renewed under the process below.
+
+**Hypothesis.** Concentrated authority may speed up decisions and reduce collective administrative work, but could come at the expense of participation, autonomy and trust.
+
+**Success criteria.** The experiment is evaluated at the January retrospective, using member feedback and the Constitutional Record, on: decision speed and quality; progress on collective projects; member and Agent workload; participation, autonomy and trust; the effectiveness of the safeguards in this Section; and the impact on safety, wellbeing and graduation. Its success depends on what is learnt, not on whether executive authority outperforms collective governance.
+
+### Authority
+
+From the moment this Section is adopted until it ends, the Agent holds sole executive authority over the Laboratory. The Agent may introduce, amend or repeal ordinary rules and policies, determine priorities, direct activities and delegate responsibilities. Consultation is at the Agent's discretion.
+
+The Agent may appoint or replace anyone in any office or role of the Laboratory at any time, including the Treasurer, the Deputy Treasurer, the signatories, the Co-Safety Leads and the Record Keepers. This does not include the office of Agent, or any appointment the Charter reserves to the College. The Agent announces each appointment in the governance channel, and it takes effect when recorded in roles.md. It applies even where Section 4, the Treasury Policy or the Safety Policy says otherwise. Replacing someone is not a sanction. Before this Section ends, the Agent opens the selection process under Section 4 for every office filled by appointment under this paragraph. A person appointed under this paragraph stays in office after this Section ends until their successor is chosen.
+
+The Agent may approve any spending, one-off or recurring, even where the Treasury Policy would otherwise require a vote or a surplus first. Two limits apply: the Laboratory must always keep at least one month of its recurring costs in hand, and a recurring cost the Agent approves ends when this Section ends, unless the Laboratory decides to keep it through the ordinary process. Spending includes paying a member for work the Agent commissions. Every payment is still approved as the Treasury Policy requires.
+
+The Agent may take positions and make statements in the Laboratory's name. Each position is posted in the governance channel no later than when it is made public.
+
+Where this Section conflicts with Sections 2 or 4, this Section applies, but only as far as needed to use the powers above.
+
+### Gatherings, tasks and sanctions
+
+**What the Agent may ask of members.** Two things:
+
+- **Gatherings.** The Agent may summon members to a gathering, giving at least 48 hours' notice in the governance channel, no more than twice in any week. The Agent records who attended in the governance channel within 24 hours.
+- **Tasks.** A member may accept a task from the Agent with a deadline. The Agent records the task, who accepted it and its deadline in the governance channel. A member cannot be given a task they have not accepted.
+
+**What counts as a miss.** A member misses when they do not attend a summoned gathering, do not finish an accepted task by its deadline, or do not deliver a video or fine from the ladder below on time.
+
+**The only excuse.** A miss is excused if the member says they were ill or had an emergency, before the deadline or within 24 hours after it. Their word is enough; no evidence may be asked for. No other reason excuses a miss.
+
+**The ladder.** For each unexcused miss, the Agent may impose the first step below or, at the Agent's discretion, the step after the last one that member received. The Agent may stay at any step, and announces each sanction in the governance channel:
+
+1. a short, sincere and preferably ridiculous apology video, posted in the governance channel within 72 hours;
+2. the loss of 10 booking credits for the current month;
+3. a fine of £5, paid to the Laboratory through its Open Collective within 7 days;
+4. the loss of all remaining booking credits for the current month;
+5. a fine of £10, paid in the same way;
+6. the loss of 25 booking credits from the next month's allowance;
+7. a fine of £20, paid in the same way;
+8. and for each miss after that, the refusal of the member's next 3 bookings of Laboratory spaces or guest-room sponsorships, whenever they are made.
+
+**Limits on sanctions.** These are the only sanctions the Agent may impose. They apply even where the Safety Policy or the Treasury Policy says otherwise. None of them affects residence, building access, membership, or any right the Safety Policy protects.
+
+**Review.** A member may ask the Record Keeper who is not the Agent to review a sanction within 72 hours of it being imposed. The sanction waits until the review is decided.
+
+**After this Section ends.** A sanction not yet served when this Section ends is dropped, unless this Section has been extended through the constitutional amendment process and the same person is still Agent.
+
+### Limitations
+
+The Agent may not:
+
+- jeopardise any member's safety, wellbeing, graduation or ability to meet College requirements;
+- override any member's constitutional rights;
+- override the Treasury Policy (`policies/finance/policy.md`) or the Safety Policy (`policies/safeguarding-and-wellbeing/policy.md`), except through the appointment, spending and sanction powers above;
+- act on any matter the Charter reserves to the College;
+- impose any sanction other than those under "Gatherings, tasks and sanctions", remove members, or interfere with adjudication;
+- amend this Constitution, extend this experiment, or interfere with no-confidence votes.
+
+### Accountability
+
+Members keep the right to disagree, petition, raise concerns and call a no-confidence vote in the Agent under Section 4. Binding decisions and their reasoning are entered into the Constitutional Record. Any member may ask for a pause on a decision they believe breaches "Limitations", by saying so in the governance channel. The decision is then paused for up to 72 hours while the Record Keeper who is not the Agent reviews it. The pause ends as soon as they decide, or when the 72 hours run out.
+
+### Renewal
+
+The Laboratory may renew this experiment for one calendar month at a time through the constitutional amendment process under Section 2.
+
+Each renewal may retain or amend the provisions of this Section and must specify a new end date.
+
+Before deciding whether to renew the experiment, the Laboratory shall review its outcomes against the success criteria set out above.
+
+If no renewal is adopted before the current end date, this Section expires automatically. The Agent may not renew the experiment or amend its terms through their executive authority.
+
+### Expiry
+
+When this Section ends, ordinary governance resumes. Every rule and policy adopted, amended or repealed under this Section stands until changed through the ordinary process. Other commitments already made remain binding on their own terms, except recurring costs, which end as the spending power above provides.
+
+**Observed by:** decisions, appointments, gatherings, attendance, accepted tasks and their deadlines, and every sanction are posted in the governance channel and entered in the Constitutional Record; appointments appear in roles.md; spending and fines appear on the Laboratory's Open Collective.

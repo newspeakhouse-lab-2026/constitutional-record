@@ -105,6 +105,13 @@
       "quote": "23:59 (UK time) on 31 March 2027",
       "note": "Members read the Constitution in full, propose amendments, and vote on re-ratifying it through the constitutional amendment process. If the Laboratory does not re-ratify, the Constitution remains in force. The review opens on Thursday 25 March 2027.",
       "_quoteNote": "The quote is cut to the closing instant alone. The full sentence is \"A formal review period runs from 25 March 2027 to 23:59 (UK time) on 31 March 2027\", and check-record.py reads the first date in a quote, so the opening date would fail the comparison. §5 states no opening time, so only the closing instant is fixed. 31 March 2027 falls inside British Summer Time, which begins on 28 March, so the offset is +01:00 and not Z. This key is not rendered: docs/index.html reads label, at, source and note only."
+    },
+    {
+      "label": "Experimental Executive Authority scheduled expiry",
+      "at": "2027-02-28T23:59:00+00:00",
+      "source": "§6",
+      "quote": "23:59 UK time, Sunday 28 February 2027",
+      "note": "The experiment expires on this date unless renewed through the constitutional amendment process, or earlier if the Agent is removed by a no-confidence vote."
     }
   ],
   "_protected_comment": "The files §2 protects. It names 'the Treasury Policy' and 'the Safety Policy' and no file in the Record carries either title, so the mapping has to live somewhere and this is the one place that reads it: label-proposals.yml, record-amendment.yml and record-endorsement.yml each derive a proposal's route from whether it touches one of these. Each also carries the same three paths as a fallback, because failing to read this file must not silently demote a constitutional amendment to an ordinary proposal.",
