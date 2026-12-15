@@ -8,7 +8,7 @@ body:
       value: |
         **Endorsing is not supporting.** It says *this deserves to be deliberated*, not *I agree with it*. You can endorse a proposal onto the agenda and then vote against it — that is a perfectly coherent thing to do. (If people treat endorsement as agreement, then anyone who opposes a proposal could stop it being deliberated at all by declining to endorse — a veto the Constitution never granted. Opposition belongs in the vote, where it is counted.)
 
-        **It is the starting gun.** A Layer 3 Policy needs one endorsement and a Layer 4 Constitutional amendment needs two before its seven-day clock begins (Section 2). A proposal nobody endorses has no window running, however long it has been sitting there. Tier A, B and C proposals are not endorsed — this form is only for Layer 3 and Layer 4.
+        **It is the starting gun.** A constitutional amendment needs **one** endorsement from another member before its seven-day vote opens (Section 2: "once a second member has endorsed the proposal, a vote opens and runs for 7 days"). A proposal nobody endorses has no window running, however long it has been sitting there. Only a change to `constitution.md` or to one of the two protected policies is endorsed — an ordinary proposal passes at its own tier, and this form will say so.
 
         **You cannot endorse your own proposal** — Section 2 asks for *another* member — and endorsing twice does nothing the first did not.
 

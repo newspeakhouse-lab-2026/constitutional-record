@@ -233,7 +233,7 @@ def main():
 
     # 4 — a vote's written result still matches its own rows
     #
-    # Warns, never decides. Section 3 gives the outcome to a Record Keeper; this
+    # Warns, never decides. Section 4 gives the outcome to a Record Keeper; this
     # only makes a disagreement visible, because the likeliest failure here is
     # two people counting Tier C differently in good faith, not an attack.
     import tally
@@ -302,8 +302,17 @@ def main():
                            "the proposal up a tier (\u00a72), so one of the two is wrong.")
             continue
         if got.get("verdict") == "none":
-            warn(path, f'the result says "{stated.group(1)}", but {got["note"]} for this procedure, '
-                       f"so no arithmetic can confirm it. Record who decided and on what reading.")
+            # The note is composed in tally.py and three of its four forms end
+            # without punctuation, while a fourth is three full sentences. Both
+            # ran together here: "...does not state the denominator Record who
+            # decided...", and before that "...§1 keeps that history. for this
+            # procedure, so no arithmetic can confirm it." Closing the sentence
+            # at the point of use handles every form, including ones added later.
+            note = got["note"].rstrip()
+            if not note.endswith((".", "!", "?")):
+                note += "."
+            warn(path, f'the result says "{stated.group(1)}", but {note} '
+                       f"Record who decided and on what reading.")
         elif got.get("carried") is not None and said != got["carried"]:
             warn(path, f'the result says "{stated.group(1)}" but recounting the rows gives '
                        f'"{"Carried" if got["carried"] else "Did not carry"}" — '

@@ -52,7 +52,7 @@ const SECTION = [
   '**Abstentions or objections:** None.',
 ].join('\n');
 
-const BODY = (section = SECTION, meta = '**Layer:** 2\n\n**Tier:** A\n') =>
+const BODY = (section = SECTION, meta = '**Tier:** A\n') =>
   `## Proposal\n\n${meta}\n### What this does\n\nA thing.\n\n---\n\n${section}\n\n---\n\n## Process\n`;
 
 const OPEN = '<!-- amendment-record: copied from the pull request description -->';
@@ -101,21 +101,28 @@ const MEMBERS = ['# Members', '', '## Current members', '',
       'Madison Karas','Mario Morvan','Nathaniel Cooke','Niba','Noam Herberg',
       'Rhianwen Rowlands','Tess Buckley','William Wong','Yiannis Ravanis']
       .map((nm, i) => `| ${nm} | gh${i} | ${1000 + i} |`), ''].join('\n');
+/* Mirrors docs/data.json after the re-ratification: one endorsement opens a
+   7-day vote, and every adoption threshold is a majority of THOSE WHO VOTE with
+   a quorum of half of all members. The old fixture encoded two-thirds of all
+   members and asserted it — so the suite proved only that it agreed with its own
+   stale copy of a repealed rule. */
 const DATA = JSON.stringify({
+  protected: ['constitution.md', 'policies/finance/policy.md',
+              'policies/safeguarding-and-wellbeing/policy.md'],
   thresholds: {
-    'layer-3': { name: 'Layer 3 Policy', rule: 'majority', over: 'all',
-      words: 'affirmative support from a majority of all members' },
-    'layer-4': { name: 'Layer 4 Constitutional', rule: 'fraction', num: 2, den: 3, over: 'all',
-      words: 'affirmative support from two-thirds of all members' },
+    'constitutional': { name: 'Constitutional amendment', rule: 'majority', over: 'voting',
+      words: 'a simple majority of those who vote, with a quorum of half of all members',
+      quorum: { rule: 'fraction', num: 1, den: 2, over: 'all', counts: 'responders' } },
     'tier-c': { name: 'Tier C', rule: 'majority', over: 'voting',
       words: 'a simple majority of those who vote, with a quorum',
       quorum: { rule: 'fraction', num: 1, den: 2, over: 'all', counts: 'responders' } },
   },
-  procedures: { 'tier-c': { days: 7, name: 'Tier C' }, 'layer-3': { days: 7, name: 'Policy', needsApprovals: 1 },
-                'layer-4': { days: 7, name: 'Amendment', needsApprovals: 2 } },
+  procedures: { 'tier-c': { days: 2, name: 'Tier C' },
+                'constitutional': { days: 7, name: 'Constitutional amendment', needsApprovals: 1 } },
 });
 
 async function run({
+  files = [{ filename: 'rules/rule-example.md' }],
   body = BODY(),
   title = 'a proposal',
   state = 'open',
@@ -153,6 +160,7 @@ async function run({
       },
       pulls: {
         listReviews: async () => reviews,
+        listFiles: async () => files,
         get: async () => ({ data: context.payload.pull_request }),
       },
       repos: {
@@ -227,8 +235,13 @@ check('and the message says the words are the author\'s',
    with no readable layer or tier gets no file rather than an unreadable one. */
 r = await run({ body: BODY(SECTION, 'no metadata here\n') });
 check('no readable layer or tier: no file is created', r.writes.length, 0);
-check('and it says why (names the missing Layer/Tier), without failing the run',
-  [has(r.notices.join(' '), 'Layer'), r.failed.length], [true, 0]);
+/* It must name what is actually missing. This asserted the string "no instrument"
+   and so passed while the message read "#N changes no instrument tier this
+   workflow can read" — told to a proposal that DOES change an instrument and has
+   merely omitted its tier. */
+check('and it says why (names the missing tier), without failing the run',
+  [has(r.notices.join(' '), 'no tier'), has(r.notices.join(' '), 'changes no instrument'), r.failed.length],
+  [true, false, 0]);
 
 /* ---- the roll-builder: a voting tier gets its roll built server-side -------
  *
@@ -238,36 +251,38 @@ check('and it says why (names the missing Layer/Tier), without failing the run',
  * submission has a table to go in. record-vote.yml is untouched. The threshold
  * arithmetic is ported from docs/record.js voteFileFor; these cases pin it against
  * the known numbers for 14 members: majority 8, two-thirds 10, Tier C quorum 7. */
-const VOTE = (meta, extra = {}) =>
-  run({ body: BODY(SECTION, meta), labels: [{ name: 'opened:2026-05-31T10:00:00Z' }], ...extra });
+const CONST_FILES = [{ filename: 'constitution.md' }];
+const VOTE = (files, extra = {}) =>
+  run({ body: BODY(SECTION, ''), files, labels: [{ name: 'opened:2026-05-31T10:00:00Z' }], ...extra });
 // Endorsements are counted from the endorse-ISSUE trail now, not reviews. An
 // endorse issue is authored by a member (id in members.md) and names its PR in
 // the form body. END(i, at) is member gh{i}'s endorsement of PR #18 at time `at`.
 const END = (i, at) => ({ number: 900 + i, user: { login: `gh${i}`, id: 1000 + i },
   title: 'Endorse: PR #18', labels: [{ name: 'endorse' }],
   body: '### Pull request number\n\n18\n', created_at: at });
-// Layer 3 needs one endorsement (data.json needsApprovals: 1); its VOTE cases
-// supply one, and the clock dates from it, not the label.
-const L3END = [END(4, '2026-05-30T00:00:00Z')];
+// A constitutional amendment needs one endorsement (data.json needsApprovals: 1);
+// these cases supply one, and the clock dates from it, not the opened: label.
+const ONE_END = [END(4, '2026-05-30T00:00:00Z')];
 
-r = await VOTE('**Layer:** 4\n', { endorsements: [END(0, '2026-05-20T00:00:00Z'), END(1, '2026-05-25T00:00:00Z')] });
-check('a Layer 4 proposal (two endorsements in) builds a vote file, not a §1-only record', r.writes.length, 1);
-check('with the constitutional procedure', has(r.writes[0].text, '**Procedure:** Layer 4 Constitutional'), true);
-check('two-thirds of 14 is written as 10 of 14 (ceil, not floor)',
-  /\*\*Carries if:\*\*[^\n]*\*\*10 of 14\*\*/.test(r.writes[0].text), true);
+r = await VOTE(CONST_FILES, { endorsements: [END(0, '2026-05-20T00:00:00Z'), END(1, '2026-05-25T00:00:00Z')] });
+check('a change to constitution.md, endorsed, builds a vote file rather than a §1-only record', r.writes.length, 1);
+check('with the constitutional procedure', has(r.writes[0].text, '**Procedure:** Constitutional amendment'), true);
+check('and states the quorum, 7 of 14, not an affirmative bar',
+  /quorum \*\*7 of 14\*\*/.test(r.writes[0].text), true);
 check('and it carries a full 14-member roll', (r.writes[0].text.match(/^\| .+ \| — \| \|$/gm) || []).length, 14);
 
-r = await VOTE('**Layer:** 3\n', { endorsements: L3END });
-check('a majority of 14 is 8 of 14 (floor+1, so a 7–7 split fails)',
-  /\*\*Carries if:\*\*[^\n]*\*\*8 of 14\*\*/.test(r.writes[0].text), true);
+r = await VOTE([{ filename: 'policies/finance/policy.md' }], { endorsements: ONE_END });
+check('a protected policy takes the same route and the same quorum',
+  [has(r.writes[0].text, '**Procedure:** Constitutional amendment'),
+   /quorum \*\*7 of 14\*\*/.test(r.writes[0].text)], [true, true]);
 
-r = await VOTE('**Layer:** 2\n\n**Tier:** C\n');
+r = await VOTE([{ filename: 'rules/r.md' }], { body: BODY(SECTION, '**Tier:** C\n') });
 check('Tier C states a quorum of 7 of 14, counted at close, not an affirmative bar',
   /quorum \*\*7 of 14\*\*/.test(r.writes[0].text), true);
 
 /* The built roll must be readable by the same parser record-vote.yml and the
    dashboard use, or a position could never be recorded into it. */
-r = await VOTE('**Layer:** 3\n', { endorsements: L3END });
+r = await VOTE([{ filename: 'policies/finance/policy.md' }], { endorsements: ONE_END });
 const built = r.writes[0].text;
 const SB = { document: {}, window: {}, localStorage: { getItem: () => null, setItem: () => {} },
   atob: x => Buffer.from(x, 'base64').toString('binary'), TextDecoder };
@@ -284,24 +299,47 @@ check('the §1 Assumptions the proposer wrote rode into the vote file',
 /* P2 gating: a voting proposal opened as a draft is not open, so NO file is
    created — its record IS the roll, built when it is ready. A §1-only file created
    now would be exactly the roll-less file that later blocks the roll. */
-r = await run({ body: BODY(SECTION, '**Layer:** 2\n\n**Tier:** C\n'), draft: true, labels: [{ name: 'opened:2026-05-31T10:00:00Z' }] });
+r = await run({ body: BODY(SECTION, '**Tier:** C\n'), draft: true, labels: [{ name: 'opened:2026-05-31T10:00:00Z' }] });
 check('a draft voting proposal writes no file at all', r.writes.length, 0);
 
 /* The opened: timestamp for an UNGATED tier (Tier C — Layer 3 is now gated): the
    label if present, else the ready_for_review timeline event, else created_at —
    derived here so it does not hang on a bot label-add that never re-triggers this. */
-r = await run({ body: BODY(SECTION, '**Layer:** 2\n\n**Tier:** C\n'),
+r = await run({ body: BODY(SECTION, '**Tier:** C\n'),
   timeline: [{ event: 'ready_for_review', created_at: '2026-05-31T10:00:00Z' }] });
 check('no opened: label, but a ready_for_review event -> the roll still builds',
   /^\|---/m.test(r.writes[0]?.text || ''), true);
 check('and the window is anchored to the ready_for_review moment',
   has(r.writes[0].text, '2026-05-31'), true);
 
-r = await run({ body: BODY(SECTION, '**Layer:** 2\n\n**Tier:** C\n'), createdAt: '2026-04-01T08:00:00Z', timeline: [] });
+/* ESCALATION. A member's reading, given 14 December 2026: an escalated vote runs
+   from the relabel. Without this the clock ran from `opened:`, stamped once when
+   the proposal first left draft and never re-stamped — so a proposal escalated to
+   Tier C by objection days later got a 48-hour window that had already shut, and
+   every member submitting the vote form was told so. GitHub stamps the `labeled`
+   event itself, which is why it is the evidence used. */
+r = await run({ body: BODY(SECTION, '**Tier:** C\n'),
+  labels: [{ name: 'opened:2026-05-31T10:00:00Z' }, { name: 'tier-c' }],
+  timeline: [{ event: 'labeled', label: { name: 'tier-a' }, created_at: '2026-05-31T10:00:00Z' },
+             { event: 'labeled', label: { name: 'tier-c' }, created_at: '2026-06-09T14:20:00Z' }] });
+check('an escalated vote runs from the relabel, not from when it opened',
+  [has(r.writes[0].text, '9 June'), has(r.writes[0].text, '31 May')], [true, false]);
+
+/* It closes 48 hours after the relabel, not before the vote existed. */
+check('and the window is still open', has(r.writes[0].text, '11 June'), true);
+
+/* A proposal that never escalated is unaffected: its tier label was applied when
+   it opened, so the two moments coincide. */
+r = await run({ body: BODY(SECTION, '**Tier:** C\n'),
+  labels: [{ name: 'opened:2026-05-31T10:00:00Z' }, { name: 'tier-c' }],
+  timeline: [{ event: 'labeled', label: { name: 'tier-c' }, created_at: '2026-05-31T10:00:00Z' }] });
+check('a proposal that never escalated is unchanged', has(r.writes[0].text, '31 May'), true);
+
+r = await run({ body: BODY(SECTION, '**Tier:** C\n'), createdAt: '2026-04-01T08:00:00Z', timeline: [] });
 check('no label and no ready event -> falls back to created_at, still builds',
   [/^\|---/m.test(r.writes[0]?.text || ''), has(r.writes[0].text, '2026-04-01')], [true, true]);
 
-r = await run({ body: BODY(SECTION, '**Layer:** 2\n\n**Tier:** C\n'),
+r = await run({ body: BODY(SECTION, '**Tier:** C\n'),
   labels: [{ name: 'opened:2026-05-31T10:00:00Z' }],
   createdAt: '2026-04-01T08:00:00Z',
   timeline: [{ event: 'ready_for_review', created_at: '2026-03-03T03:03:00Z' }] });
@@ -309,52 +347,73 @@ check('the opened: label wins over created_at and the timeline when present',
   [has(r.writes[0].text, '2026-05-31'), has(r.writes[0].text, '2026-04-01'), has(r.writes[0].text, '2026-03-03')],
   [true, false, false]);
 
-/* ---- P1: an endorsement-gated tier waits for its endorsements --------------
- * Section 2 starts Layer 4's clock at TWO endorsements, not when the PR is ready.
- * The roll is not built, and its window not dated, until two endorsements exist —
- * counted from the unforgeable endorse-ISSUE trail, never from a label another
- * workflow writes — and the window is dated from the SECOND. */
-r = await run({ body: BODY(SECTION, '**Layer:** 4\n'), labels: [{ name: 'opened:2026-05-31T10:00:00Z' }], endorsements: [] });
-check('Layer 4 with no endorsements builds no roll yet', r.writes.length, 0);
-check('and says it is waiting on the endorsements', has(r.notices.join(' '), 'endorsements'), true);
+/* ---- P1: a constitutional amendment waits for its endorsement --------------
+ * §2 starts the clock when another member endorses — "once a second member has
+ * endorsed the proposal, a vote opens and runs for 7 days" — not when the PR is
+ * made ready. The previous Constitution asked for two endorsing reviews; it asks
+ * for one now, so the whole gate is a single act and the roll is dated from it.
+ * Counted from the unforgeable endorse-ISSUE trail, never from a label another
+ * workflow writes. */
+r = await run({ body: BODY(SECTION, ''), files: CONST_FILES,
+  labels: [{ name: 'opened:2026-05-31T10:00:00Z' }], endorsements: [] });
+check('a constitutional amendment with no endorsement builds no roll yet', r.writes.length, 0);
+check('and says it is waiting on the endorsement', has(r.notices.join(' '), 'endorsement'), true);
 
-r = await run({ body: BODY(SECTION, '**Layer:** 4\n'), endorsements: [END(0, '2026-05-10T00:00:00Z')] });
-check('Layer 4 with one endorsement still waits', r.writes.length, 0);
+r = await run({ body: BODY(SECTION, ''), files: CONST_FILES,
+  labels: [{ name: 'opened:2099-01-01T00:00:00Z' }],
+  endorsements: [END(0, '2026-05-10T00:00:00Z')] });
+check('one endorsement is now enough to build the roll', /^\|---/m.test(r.writes[0]?.text || ''), true);
+check('and the window is dated from the endorsement, not the opened: label',
+  [has(r.writes[0].text, '2026-05-10'), has(r.writes[0].text, '2099')], [true, false]);
+/* The roll is read by members deciding how to vote, so what it says about the
+   positions has to be true of the Constitution in force. Under §2 toleration and
+   abstention COUNT TOWARD QUORUM and only drop out of the majority denominator —
+   they are not the same as never answering, and no procedure now asks for a
+   fraction of all members. The generator said the opposite, into the Record. */
+check('the roll does not claim a procedure needs a fraction of all members',
+  has(r.writes[0].text, 'fraction of all members'), false);
+check('the roll does not tell members abstention is the same as silence',
+  has(r.writes[0].text, 'never answering are the'), false);
+/* The old assertion here read "two-thirds of 14 is still 10 of 14" and passed —
+   against this suite's own copy of a threshold the re-ratification repealed. What
+   a roll states now is the quorum, because the majority's denominator is not known
+   until the window closes. */
+check('the roll states the quorum of 7 of 14, not an affirmative bar',
+  [/quorum \*\*7 of 14\*\*/.test(r.writes[0].text),
+   /\*\*10 of 14\*\*/.test(r.writes[0].text)], [true, false]);
 
-r = await run({ body: BODY(SECTION, '**Layer:** 4\n'), labels: [{ name: 'opened:2099-01-01T00:00:00Z' }],
-  endorsements: [END(0, '2026-05-10T00:00:00Z'), END(1, '2026-05-20T00:00:00Z')] });
-check('Layer 4 with two endorsements builds the roll', /^\|---/m.test(r.writes[0]?.text || ''), true);
-check('two-thirds of 14 is still 10 of 14', /\*\*Carries if:\*\*[^\n]*\*\*10 of 14\*\*/.test(r.writes[0].text), true);
-check('the clock is dated from the SECOND endorsement, not the opened: label',
-  [has(r.writes[0].text, '2026-05-20'), has(r.writes[0].text, '2099')], [true, false]);
-
-r = await run({ body: BODY(SECTION, '**Layer:** 4\n'),
+r = await run({ body: BODY(SECTION, ''), files: CONST_FILES,
   endorsements: [END(0, '2026-05-10T00:00:00Z'), END(0, '2026-05-11T00:00:00Z')] });
-check('the same member endorsing twice is one endorsement -> still waits', r.writes.length, 0);
+check('the same member endorsing twice counts once', r.writes.length, 1);
+check('and the clock dates from their FIRST, not the repeat',
+  [has(r.writes[0].text, '2026-05-10'), has(r.writes[0].text, '2026-05-11')], [true, false]);
 
 /* Integrity: the proposer's own endorse issue and a non-member's never count,
    so neither can be used to reach the threshold. */
-r = await run({ body: BODY(SECTION, '**Layer:** 4\n'), user: { login: 'gh2', id: 1002 },
+r = await run({ body: BODY(SECTION, ''), files: CONST_FILES, user: { login: 'gh2', id: 1002 },
   endorsements: [
     END(2, '2026-05-10T00:00:00Z'),                                   // the proposer (gh2) — excluded
     { number: 950, user: { login: 'stranger', id: 777 }, title: 'Endorse: PR #18',
       labels: [{ name: 'endorse' }], body: '### Pull request number\n\n18\n', created_at: '2026-05-11T00:00:00Z' },
     END(3, '2026-05-12T00:00:00Z') ] });                              // one real endorsement
-check('the proposer and a non-member do not count -> one real endorsement, still waits', r.writes.length, 0);
+check('the proposer and a non-member do not count; the one real endorsement opens it',
+  [r.writes.length, has(r.writes[0]?.text || '', '2026-05-12')], [1, true]);
 
 /* Integrity: an endorse-issue whose body was edited after it was opened is not
    counted — the body (which names the PR) is member-writable, so an edit could
    retarget another member's endorsement onto this proposal. */
-r = await run({ body: BODY(SECTION, '**Layer:** 4\n'),
-  endorsements: [END(0, '2026-05-10T00:00:00Z'), END(1, '2026-05-20T00:00:00Z')], edited: [901] });
+r = await run({ body: BODY(SECTION, ''), files: CONST_FILES,
+  endorsements: [END(0, '2026-05-10T00:00:00Z'), END(1, '2026-05-20T00:00:00Z')], edited: [901, 900] });
 check('an edited endorse-issue is not counted (body-retarget forge blocked)', r.writes.length, 0);
 
-/* Layer 3 is gated too, at one endorsement (needsApprovals: 1): same mechanism, N=1. */
-r = await run({ body: BODY(SECTION, '**Layer:** 3\n'), labels: [{ name: 'opened:2099-01-01T00:00:00Z' }], endorsements: [] });
-check('Layer 3 with no endorsement waits', r.writes.length, 0);
-r = await run({ body: BODY(SECTION, '**Layer:** 3\n'), labels: [{ name: 'opened:2099-01-01T00:00:00Z' }],
+/* The other protected policy takes the identical route and gate. */
+r = await run({ body: BODY(SECTION, ''), files: [{ filename: 'policies/safeguarding-and-wellbeing/policy.md' }],
+  labels: [{ name: 'opened:2099-01-01T00:00:00Z' }], endorsements: [] });
+check('a protected policy with no endorsement waits', r.writes.length, 0);
+r = await run({ body: BODY(SECTION, ''), files: [{ filename: 'policies/safeguarding-and-wellbeing/policy.md' }],
+  labels: [{ name: 'opened:2099-01-01T00:00:00Z' }],
   endorsements: [END(0, '2026-05-15T00:00:00Z')] });
-check('Layer 3 with one endorsement builds, clock dated from it (not the label)',
+check('and with one it builds, clock dated from it (not the label)',
   [/^\|---/m.test(r.writes[0]?.text || ''), has(r.writes[0].text, '2026-05-15'), has(r.writes[0].text, '2099')],
   [true, true, false]);
 
@@ -364,13 +423,13 @@ check('Layer 3 with one endorsement builds, clock dated from it (not the label)'
  * would not re-trigger a workflow, so the human issue event is the trigger). */
 r = await run({ eventName: 'issues',
   issue: { number: 500, title: 'Endorse: PR #18', labels: [{ name: 'endorse' }], body: '### Pull request number\n\n18\n' },
-  body: BODY(SECTION, '**Layer:** 3\n'), endorsements: [END(0, '2026-05-15T00:00:00Z')] });
+  body: BODY(SECTION, ''), files: CONST_FILES, endorsements: [END(0, '2026-05-15T00:00:00Z')] });
 check('an endorse issue resolves its PR and builds the roll once the gate is met',
   /^\|---/m.test(r.writes[0]?.text || ''), true);
 
 r = await run({ eventName: 'issues',
   issue: { number: 501, title: 'Something else', labels: [], body: 'not an endorsement' },
-  body: BODY(SECTION, '**Layer:** 3\n') });
+  body: BODY(SECTION, '') });
 check('a non-endorse issue builds nothing', r.writes.length, 0);
 
 /* ---- P2: a roll-less file for a now-voting proposal is upgraded ------------
@@ -379,12 +438,12 @@ check('a non-endorse issue builds nothing', r.writes.length, 0);
  * re-scaffolded, so a recorded position cannot be lost. */
 const ONLY_S1 = ['# Amendment record — PR #18: a proposal', '', '**Procedure:** Tier A', '',
   '## Amendment record', '', OPEN, '**Status:** live', CLOSE, ''].join('\n');
-r = await run({ body: BODY(SECTION, '**Layer:** 2\n\n**Tier:** C\n'), file: ONLY_S1,
+r = await run({ body: BODY(SECTION, '**Tier:** C\n'), file: ONLY_S1,
   labels: [{ name: 'opened:2026-05-31T10:00:00Z' }] });
 check('a roll-less file for a now-voting proposal is upgraded to a full 14-member roll',
   (r.writes[0]?.text.match(/^\| .+ \| — \| \|$/gm) || []).length, 14);
 
-r = await run({ body: BODY(SECTION, '**Layer:** 2\n\n**Tier:** C\n'), file: WITH_VOTE,
+r = await run({ body: BODY(SECTION, '**Tier:** C\n'), file: WITH_VOTE,
   labels: [{ name: 'opened:2026-05-31T10:00:00Z' }] });
 check('a file that already has a roll is not re-scaffolded; the recorded vote survives',
   [has(r.writes[0]?.text || '', '| Ada Lovelace | preference |'), has(r.writes[0]?.text || '', '| Member | Position')],
@@ -432,7 +491,7 @@ check('and a forged row cannot be read as the roll',
    of them exercised the "terminated by the next heading" branch and none
    exercised end-of-description. JavaScript has no \Z, and the first real
    description written against the new template ended with this section. */
-r = await run({ body: `## Proposal\n\n**Layer:** 2\n\n**Tier:** A\n\n---\n\n${SECTION}\n` });
+r = await run({ body: `## Proposal\n\n**Tier:** A\n\n---\n\n${SECTION}\n` });
 check('a section that is the LAST thing in the description is still read', r.writes.length, 1);
 check('and all five fields come across',
   ['How it was made', 'Assumptions', 'Status', 'Notes from the discussion',
@@ -468,7 +527,7 @@ r = await run({ body: BODY('## Amendment record\n\n**Assumptions:** That the gra
 check('a real Assumption the proposer wrote overrides the None default',
   has(r.writes[0].text, '**Assumptions:** That the grant renews.'), true);
 
-r = await run({ body: BODY('## Amendment record\n\n', '**Layer:** 2\n\n**Tier:** A\n\n**File(s):** `rules/exp-trial.md`\n') });
+r = await run({ body: BODY('## Amendment record\n\n', '**Tier:** A\n\n**File(s):** `rules/exp-trial.md`\n') });
 check('an exp- instrument gets Status experimental, not live',
   has(r.writes[0].text, '**Status:** experimental'), true);
 

@@ -704,7 +704,7 @@ jobs:
                   return await refuse(`The deliberation period on #${n} closed at **${isoNV}**, and you submitted ` +
                     `at ${issue.created_at}. Nothing has been written.\n\n` +
                     `**This is not a ruling that your objection is out of time.** Section 2 is explicit that an ` +
-                    `objection is never discounted for being incomplete, and §3 gives a Record Keeper the ` +
+                    `objection is never discounted for being incomplete, and §4 gives a Record Keeper the ` +
                     `verification. If the period was extended or restarted — a material change restarts it (§2) — ` +
                     `the file's **Closes:** line needs to say so first: this workflow reads the file, not the ` +
                     `conversation.`, branch, n);
@@ -751,7 +751,7 @@ jobs:
                     '',
                     `Your objection was recorded inside the deliberation period, which closes ${isoNV}.`,
                     '',
-                    '**That is not a ruling that the proposal has moved.** Section 3 gives the outcome to a',
+                    '**That is not a ruling that the proposal has moved.** Section 4 gives the outcome to a',
                     'Record Keeper, who verifies it. This workflow writes down what you said and when.',
                     '',
                     'Changed your mind, or want to add to it? Submit the form again — your block is',
@@ -841,15 +841,16 @@ jobs:
                   '',
                   `${res.data.commit.html_url} — \`${path}\` on \`${branch}\``,
                   '',
-                  '**Only `preference` counts as affirmative support.** Where a procedure needs affirmative',
-                  'support from a fraction of all members — Layer 3, Layer 4 and re-ratification all do —',
-                  'toleration, abstention and never answering are the same number. None of them is a yes.',
+                  '**Only `preference` counts toward the majority.** Toleration and abstention reach the',
+                  'quorum and nothing else; never answering does neither. So a toleration helps this vote',
+                  'become countable while leaving the outcome to those who preferred or objected.',
+                  'None of them is a yes.',
                   '',
                   `Changed your mind? Submit the form again while the window is open; your row is updated,`,
                   `not duplicated. This window closes ${iso}.`,
                   '',
                   '**Nothing has carried.** What carries is decided by the Constitution and verified by a',
-                  'Record Keeper (Section 3). This is a transcription and nothing more.',
+                  'Record Keeper (Section 4). This is a transcription and nothing more.',
                 ].join('\n'));
                 /* One form means everything arrives labelled `vote`. An
                    objection moves an Ordinary proposal up a tier (§2), so it has

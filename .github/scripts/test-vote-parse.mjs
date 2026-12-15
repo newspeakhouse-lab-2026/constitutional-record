@@ -132,7 +132,7 @@ const re0 = voteOf(['**Carries if:** a majority of all members — **8 of 14**',
 check('a vote that never restarted says so', re0.restarted, '');
 
 /* What the history section displays: the result the file states, and how many
-   rounds it took. The page must never compute a verdict — §3 gives that to a
+   rounds it took. The page must never compute a verdict — §4 gives that to a
    Record Keeper — so it reads these, and nothing else. */
 const done = voteOf([
   '**Carries if:** a majority of all members — **8 of 14**',
@@ -261,8 +261,14 @@ check('a stated quorum figure is a quorum',
 check('so is the "quorum of" spelling', q('with a quorum of **7 of 14**'), true);
 check('a NEGATED quorum is not a quorum',
   q('a majority of all members, with no quorum requirement — **8 of 14**'), false);
-check('and Layer 4 is not a quorum',
+check('and a purely affirmative threshold is not a quorum',
   q('affirmative support from two-thirds of all members — **10 of 14**'), false);
+/* The regression this loosening exists for: the vote template's own example puts
+   the Constitution's words between "quorum" and the figure, so a hand-written
+   file following it had its quorum read as the affirmative bar — the page told
+   members 7 preferences were needed where §2 may want 4. */
+check('the words the Constitution uses may sit between "quorum" and the figure',
+  q('a simple majority of those who vote, with a quorum of half of all members — **7 of 14**'), true);
 
 /* ---- voteFileFor: opening a vote must not destroy the §1 record -----------
  *
