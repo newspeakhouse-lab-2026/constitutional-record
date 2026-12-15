@@ -100,7 +100,7 @@ the mover's.
 
 ## Ends
 
-**Ends:** 23:59 UK time, Monday 30 November 2026 (`2026-11-30T23:59:00+00:00`) — with this Constitution, which these tools exist to serve
+**Ends:** 23:59 UK time, Wednesday 31 March 2027 (`2027-03-31T23:59:00+01:00`) — with the Constitution's §5 review, which these tools exist to serve
 
 The line above is written in a form the Record dashboard can read, so this rule's expiry is visible rather than buried in prose. The offset is explicit because the United Kingdom is on British Summer Time from late March to late October, and a missing offset is how a deadline ends up an hour out.
 
