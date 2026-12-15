@@ -167,6 +167,22 @@ r = await run({ issue: { number: 740, user: { login: 'gh0', id: 1000 }, title: '
 check('an unrelated issue is ignored silently', { posted: r.posted.length, closed: r.closed, failed: r.failed.length },
   { posted: 0, closed: false, failed: 0 });
 
+/* The period the member is told must be the one in data.json, not a word in the
+   source. It read "seven-day" inline while the number lived in config, so a change
+   to §2's window would have left this telling every endorser the wrong figure —
+   the one drift the rest of this system is built to prevent. */
+r = await run({ issue: ISSUE(0), existing: [EXI(0, '2026-05-10T00:00:00Z')] });
+check('the clock the endorser is told is the one in data.json',
+  { read: re(r.posted, /7-day deliberation clock/), hardcoded: re(r.posted, /seven-day/) },
+  { read: true, hardcoded: false });
+
+r = await run({ issue: ISSUE(0), existing: [EXI(0, '2026-05-10T00:00:00Z')],
+  dataJson: JSON.stringify({ ...JSON.parse(DATA),
+    procedures: { 'tier-a': { days: 2 }, 'constitutional': { days: 10, needsApprovals: 1 } } }) });
+check('and it follows data.json when the window changes',
+  { ten: re(r.posted, /10-day deliberation clock/), stale: re(r.posted, /7-day/) },
+  { ten: true, stale: false });
+
 const passed = results.filter(Boolean).length;
 console.log(`\n${passed}/${results.length} passed`);
 process.exit(results.every(Boolean) ? 0 : 1);

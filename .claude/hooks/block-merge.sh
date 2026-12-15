@@ -2,7 +2,7 @@
 # Blocks an agent from merging, or from writing to main, in the Constitutional Record.
 # Only in the Record: it checks the origin remote before doing anything.
 #
-# Constitution §3 gives merge access to the Record Keepers alone, and merging is the
+# Constitution §4 gives merge access to the Record Keepers alone, and merging is the
 # moment a decision enters the Record. An instruction not to merge is a norm; this is
 # architecture. Lessig's point, applied to the tool that quotes him.
 #
@@ -14,7 +14,7 @@ cmd=$(cat | python3 -c 'import json,sys; print(json.load(sys.stdin).get("tool_in
 
 deny() {
   echo "BLOCKED: $1" >&2
-  echo "Merging and writing to main belong to the Record Keepers (Constitution §3), who merge only after verifying that the required process occurred. Prepare the change on a branch and open a pull request; a human completes it." >&2
+  echo "Merging and writing to main belong to the Record Keepers (Constitution §4), who merge only after verifying that the required process occurred. Prepare the change on a branch and open a pull request; a human completes it." >&2
   exit 2
 }
 

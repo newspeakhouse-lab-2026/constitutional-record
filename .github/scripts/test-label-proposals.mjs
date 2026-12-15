@@ -24,7 +24,7 @@ const indent = Math.min(...lines.filter(l => l.trim()).map(l => l.length - l.tri
 const SCRIPT = lines.map(l => (l.trim() ? l.slice(indent) : '')).join('\n');
 
 const DEFAULT_DATA = JSON.stringify({ procedures: {
-  'tier-a': { days: 2 }, 'tier-b': { daysFromLabel: true }, 'tier-c': { days: 7 },
+  'tier-a': { days: 2 }, 'tier-b': { daysFromLabel: true }, 'tier-c': { days: 2 },
   'constitutional': { days: 7, needsApprovals: 1 },
 } });
 

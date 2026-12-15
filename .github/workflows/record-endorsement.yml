@@ -201,7 +201,7 @@ jobs:
                a label is writable by hand, and this is a constitutional gate. */
             let protectedPaths = ['constitution.md', 'policies/finance/policy.md',
                                   'policies/safeguarding-and-wellbeing/policy.md'];
-            let needs = 0, procName = 'Constitutional amendment';
+            let needs = 0, procName = 'Constitutional amendment', procDays = null;
             let cfg = null;
             try {
               const d = await github.rest.repos.getContent({ owner, repo, path: 'docs/data.json', ref: DEFAULT_BRANCH });
@@ -222,6 +222,11 @@ jobs:
             const votingKey = changed.some(f => protectedPaths.includes(f)) ? 'constitutional' : null;
             if (votingKey) {
               needs = ((cfg.procedures || {})[votingKey] || {}).needsApprovals || 0;
+              /* The period is READ, never written here. It said "seven-day" inline while
+                 the number lived in data.json — so a change to §2's window would have left
+                 this telling every endorser the wrong figure, which is the one drift the
+                 rest of this system is built to prevent. */
+              procDays = ((cfg.procedures || {})[votingKey] || {}).days || null;
               procName = ((cfg.thresholds || {})[votingKey] || {}).name || votingKey;
             }
             if (!votingKey || needs < 1) {
@@ -331,7 +336,7 @@ jobs:
               `Endorsement recorded. ${tally}.`,
               '',
               started
-                ? `That meets the threshold, so its seven-day deliberation clock has started, dated from this ` +
+                ? `That meets the threshold, so its ${procDays ? `${procDays}-day ` : ''}deliberation clock has started, dated from this ` +
                   `endorsement, and the vote is being opened on the proposal. (If the roll has not appeared on ` +
                   `\`amendment-record/pr-${n}.md\` within a minute or two, any edit to the proposal rebuilds it.) ` +
                   `Endorsing is not supporting — you may still vote however you like.`

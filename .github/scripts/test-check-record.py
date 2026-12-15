@@ -246,6 +246,42 @@ case("every §1 label the PR template still carries is one the checker knows", _
      "the checker, or a value a proposer types lands under a label the checker ignores.")
 
 
+# ---- the historical-vote warning must be one sentence, whatever note it carries --
+# tally.py composes four forms of `note`; three of them end without punctuation and
+# one is three full sentences. Both ran into the clause that follows: pr-45 read
+# "...does not state the denominator Record who decided and on what reading." A
+# reader cannot tell a garbled warning from a garbled Record.
+import importlib.util as _ilu, json as _json
+_ts = _ilu.spec_from_file_location("tally", os.path.join(HERE, "tally.py"))
+_tally = _ilu.module_from_spec(_ts); _ts.loader.exec_module(_tally)
+_thr = _json.load(open(os.path.join(HERE, "..", "..", "docs", "data.json"),
+                       encoding="utf-8"))["thresholds"]
+_notes = []
+for _text in (
+    "**Procedure:** Layer 3 Policy\n**Carries if:** a majority of all members — **8 of 14**\n",
+    "**Procedure:** Emergency\n**Carries if:** a majority of those who vote, with a quorum of half of all members — **7 of 14**\n",
+):
+    _parsed, _err = _tally.parse(
+        _text + "\n| Member | Position | Date |\n|---|---|---|\n| A | preference | 2026-01-01 |\n")
+    if _err:
+        continue
+    _got = _tally.tally(_parsed["procedure"], _parsed["roll"], _parsed["counts"], _thr,
+                        _parsed["excluded"], no_vote=not _parsed["holdsVote"],
+                        objections=_parsed["objections"])
+    if _got.get("note"):
+        _notes.append(_got["note"])
+
+case("tally still produces at least one note that lacks its own full stop",
+     any(not n.rstrip().endswith((".", "!", "?")) for n in _notes), True,
+     "If this becomes false the checker's normalisation is dead code and the next case "
+     "proves nothing. It is the pr-45 shape: 'the Constitution does not state the denominator'.")
+
+_closed = [(n.rstrip() if n.rstrip().endswith((".", "!", "?")) else n.rstrip() + ".") for n in _notes]
+case("and every note reads as a finished sentence once the checker closes it",
+     [c[-1] for c in _closed], ["." for _ in _closed],
+     "check-record.py appends a full stop when the note lacks one, so the warning never runs "
+     "into 'Record who decided and on what reading.' — which it did on all three historical votes.")
+
 failed = [n for n, bad, _ in results if bad]
 print(f"\n{len(results) - len(failed)}/{len(results)} passed")
 sys.exit(1 if failed else 0)
