@@ -381,7 +381,7 @@ function render(d){
                 win.constitutional?`<span class="tag" title="${esc(ROUTE["constitutional"]||"")}">constitutional</span>`
                   :win.state==="no-instrument"?`<span class="tag" title="${esc(ROUTE["no-instrument"]||"")}">no instrument</span>`
                   :win.layer?`<span class="tag" title="${esc(LAYER[win.layer]||"")}">L${win.layer}</span>`:"",
-                win.tier?`<span class="tag" title="${esc(tp?tp.source+": “"+tp.quote+"”":"")}">${win.tier.toUpperCase()}</span>`:"",
+                win.tier?`<span class="tag" title="${esc(tp?tp.source+": “"+tp.quote+"”":ROUTE["ordinary"]||"")}">${win.tier.toUpperCase()}</span>`:"",
                 st?`<span class="tag st" title="${esc(st.d)}">${esc(st.t)}</span>`:"",
                 /* An objection is not furniture. At Tier A or Tier B a single
                    stated one blocks lazy consensus and moves the proposal up a
@@ -647,7 +647,7 @@ function render(d){
       /* Grouped by arithmetic effect, but only where the arithmetic has a clean
          binary. NOTHING REACHES THIS BRANCH TODAY — every threshold in the
      re-ratified Constitution counts over those who vote, with a quorum. It is
-     kept because the Safety Policy\'s remedy and removal are fractions of all
+     kept because the Safety Policy's remedy and removal are fractions of all
      other members, and would render here if ever carried in data.json. It
      handles a threshold that is purely
          affirmative — reaching the stated number carries it however many object —

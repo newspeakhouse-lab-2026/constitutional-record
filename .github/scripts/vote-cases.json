@@ -1,6 +1,6 @@
 {
   "_comment": "Worked vote arithmetic: one case per line of reasoning that could go wrong. Each case is inputs plus the answer the tally must produce, so the arithmetic is reviewable as data by someone who does not read code. Read by tally.py and by the dashboard's counter, so the two cannot diverge. Thresholds come from docs/data.json; nothing here restates a number the Constitution states.",
-  "_removed": "The procedure keys are the Constitution's own names now: layer-4 is 'constitutional'. Eight cases were removed when the re-ratified Constitution replaced the layer system: three on layer-3, two on re-ratification, two on removal and one on remedy. The first three groups describe procedures the Constitution no longer has. The removal and remedy thresholds still exist, but they now live in the Safety Policy (\u00a75.3) rather than in the Constitution, and docs/data.json carries constitutional facts only \u2014 check-record.py verifies every quote in it against constitution.md. So an adjudication vote can no longer be checked by this tool. That is a real loss of capability, not a tidy-up, and restoring it means teaching check-record.py that a threshold may be sourced from a protected policy.",
+  "_removed": "The procedure keys are the Constitution's own names now: layer-4 is 'constitutional'. Eight cases were removed when the re-ratified Constitution replaced the layer system: three on layer-3, two on re-ratification, two on removal and one on remedy. The first three groups describe procedures the Constitution no longer has. The removal and remedy thresholds still exist, but they now live in the Safety Policy (§5.3) rather than in the Constitution, and docs/data.json carries constitutional facts only — check-record.py verifies every quote in it against constitution.md. So an adjudication vote can no longer be checked by this tool. That is a real loss of capability, not a tidy-up, and restoring it means teaching check-record.py that a threshold may be sourced from a protected policy.",
   "positions": [
     "preference",
     "toleration",
@@ -60,7 +60,7 @@
         "denominator": 14,
         "required": 8
       },
-      "why": "THE REGRESSION VECTOR. A majority of 14 is 8, because a majority is more than half. Computing ceil(14/2) gives 7 and carries a tied vote. The Constitution states this nowhere \u2014 it lives only in tally.py and a comment in docs/data.json \u2014 so this case is the only thing standing between the Laboratory and a carried tie."
+      "why": "THE REGRESSION VECTOR. A majority of 14 is 8, because a majority is more than half. Computing ceil(14/2) gives 7 and carries a tied vote. The Constitution states this nowhere — it lives only in tally.py and a comment in docs/data.json — so this case is the only thing standing between the Laboratory and a carried tie."
     },
     {
       "name": "tier-c/dual-denominator",
@@ -133,7 +133,7 @@
         "denominator": 9,
         "required": 5
       },
-      "why": "THE CHANGE, in one case. This exact distribution FAILED under the previous Constitution, which required two-thirds of all fourteen members. The re-ratified \u00a72 requires a simple majority of those who vote, so the denominator is the nine who chose preference or objection and the bar is five. Anyone reviewing this file against the old one should start here."
+      "why": "THE CHANGE, in one case. This exact distribution FAILED under the previous Constitution, which required two-thirds of all fourteen members. The re-ratified §2 requires a simple majority of those who vote, so the denominator is the nine who chose preference or objection and the bar is five. Anyone reviewing this file against the old one should start here."
     },
     {
       "name": "constitutional/four-of-fourteen-amends-the-constitution",
@@ -152,7 +152,7 @@
         "denominator": 7,
         "required": 4
       },
-      "why": "The Constitution is now amendable on four preferences out of fourteen, against three objections. The quorum of half, not the majority, is the only thing holding the floor up. This is not a defect in the arithmetic \u2014 it is what \u00a72 says \u2014 and members should be shown it rather than discovering it after a vote."
+      "why": "The Constitution is now amendable on four preferences out of fourteen, against three objections. The quorum of half, not the majority, is the only thing holding the floor up. This is not a defect in the arithmetic — it is what §2 says — and members should be shown it rather than discovering it after a vote."
     },
     {
       "name": "constitutional/tie-among-voters-fails",
@@ -224,7 +224,7 @@
         "denominator": 7,
         "required": 4
       },
-      "why": "THE GAP THAT CLOSED. Under the previous \u00a73.9 this case expected verdict 'none', because 'a simple majority removes them' named neither denominator nor quorum and supplying one would have been setting a threshold. The re-ratified \u00a74 No Confidence states both \u2014 'a simple majority of those who vote, with a quorum of half of all members, counted as for Tier C decisions in Section 2' \u2014 and extends the vote to every constitutional office, not just the Agent. There is a number to check now."
+      "why": "THE GAP THAT CLOSED. Under the previous §3.9 this case expected verdict 'none', because 'a simple majority removes them' named neither denominator nor quorum and supplying one would have been setting a threshold. The re-ratified §4 No Confidence states both — 'a simple majority of those who vote, with a quorum of half of all members, counted as for Tier C decisions in Section 2' — and extends the vote to every constitutional office, not just the Agent. There is a number to check now."
     },
     {
       "name": "recall/excluded-row-must-not-shrink-the-quorum",
@@ -242,10 +242,10 @@
         "quorumMet": false,
         "carried": false
       },
-      "why": "THE ODD-ROLL VECTOR. \u00a74 No Confidence asks for 'a quorum of half of all members' with no exclusion, and a named fraction rounds up, so half of 15 is 8. The tally used to compute every quorum over roll minus excluded, which gave 7 here and carried the vote on a bar \u00a74 does not set. At 14 members the two are identical, which is why it would have survived to the first odd membership. A quorum that names all-others \u2014 the Safety Policy's remedy \u2014 still gets the reduced roll."
+      "why": "THE ODD-ROLL VECTOR. §4 No Confidence asks for 'a quorum of half of all members' with no exclusion, and a named fraction rounds up, so half of 15 is 8. The tally used to compute every quorum over roll minus excluded, which gave 7 here and carried the vote on a bar §4 does not set. At 14 members the two are identical, which is why it would have survived to the first odd membership. A quorum that names all-others — the Safety Policy's remedy — still gets the reduced roll."
     }
   ],
-  "noVoteComment": "Tier A and Tier B hold no vote: \u00a72 passes the proposal absent a stated objection, and a single stated one moves it up a tier. Their files carry objections and no table. These cases exist because a missing table used to read as a broken file, so the one place an objection is decisive was the one place nothing could record it.",
+  "noVoteComment": "Tier A and Tier B hold no vote: §2 passes the proposal absent a stated objection, and a single stated one moves it up a tier. Their files carry objections and no table. These cases exist because a missing table used to read as a broken file, so the one place an objection is decisive was the one place nothing could record it.",
   "noVoteCases": [
     {
       "name": "tier-a/one-objection",

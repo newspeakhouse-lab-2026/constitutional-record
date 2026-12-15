@@ -302,11 +302,16 @@ def main():
                            "the proposal up a tier (\u00a72), so one of the two is wrong.")
             continue
         if got.get("verdict") == "none":
-            # `note` became three sentences when the repealed procedures were
-            # given a real explanation, so the old template read "... §1 keeps
-            # that history. for this procedure, so no arithmetic can confirm
-            # it." on every one of the three historical votes in the Record.
-            warn(path, f'the result says "{stated.group(1)}", but {got["note"]} '
+            # The note is composed in tally.py and three of its four forms end
+            # without punctuation, while a fourth is three full sentences. Both
+            # ran together here: "...does not state the denominator Record who
+            # decided...", and before that "...§1 keeps that history. for this
+            # procedure, so no arithmetic can confirm it." Closing the sentence
+            # at the point of use handles every form, including ones added later.
+            note = got["note"].rstrip()
+            if not note.endswith((".", "!", "?")):
+                note += "."
+            warn(path, f'the result says "{stated.group(1)}", but {note} '
                        f"Record who decided and on what reading.")
         elif got.get("carried") is not None and said != got["carried"]:
             warn(path, f'the result says "{stated.group(1)}" but recounting the rows gives '
