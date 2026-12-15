@@ -18,7 +18,7 @@
 # deliberate again. Or by the objector withdrawing, which removes their block from
 # the file.
 #
-# A Record Keeper can still merge past it — §3 gives them the verification, and a
+# A Record Keeper can still merge past it — §4 gives them the verification, and a
 # tool must not be able to overrule the office that exists to check tools. This
 # makes the mistake loud, not impossible.
 
@@ -104,7 +104,7 @@ jobs:
               '',
               `If the objection has been withdrawn, the member removes their own block from the file.`,
               '',
-              `A Record Keeper can merge past this check. Section 3 gives them the verification, and a`,
+              `A Record Keeper can merge past this check. Section 4 gives them the verification, and a`,
               `tool must not overrule the office that exists to check tools.`,
             ].join('\n'));
             await core.summary.write();

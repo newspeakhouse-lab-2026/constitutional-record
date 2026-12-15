@@ -141,7 +141,7 @@ One stated objection moves an Ordinary proposal **up** a tier, never down. "Thos
 
 ## What every proposal must contain
 
-- Which **process** it takes, with the **reasoning** — and the `**Layer:**` digit the template still needs
+- Which **process** it takes, with the **reasoning**. You do not write it into the proposal — it is derived from the diff — but you still have to know which it is, because filing a change to a protected policy as ordinary makes the rule **void** under §1, not merely irregular
 - **`Observed by:`** if it creates any enforceable duty — how fulfilment or breach would become known in the ordinary course, authorising no new surveillance
 - If an experiment: **hypothesis, success criteria, end date**, and what operates when it expires
 - Filing at the path its process requires
@@ -160,28 +160,30 @@ Before filing, check these too, and report what is missing rather than quietly f
 
 | | |
 |---|---|
-| `.github/pull_request_template.md` | Pre-fills every pull request. It asks for the layer and its reasoning, the tier, the deliberation period, `Observed by:`, conflicts searched, source of authority for a constitutional amendment, experiment fields, and the amendment record. **Fill it rather than replacing it** — a member's proposal is judged on what it contains, and its `## Amendment record` section is copied into the Record by a workflow, so what is written there is what gets recorded. |
+| `.github/pull_request_template.md` | Pre-fills every pull request. It asks for the tier, the deliberation period, `Observed by:`, conflicts searched, source of authority for a constitutional amendment, experiment fields, and the amendment record. **Fill it rather than replacing it** — a member's proposal is judged on what it contains, and its `## Amendment record` section is copied into the Record by a workflow, so what is written there is what gets recorded. |
 | `.github/ISSUE_TEMPLATE/endorse.yml` | How an amendment is endorsed. The count is taken from these issues, never from a GitHub review or the `endorsed:` label. |
 | `.github/workflows/objection-check.yml` | The only gate that **fails** a pull request: a recorded objection blocks the merge at the tier where it was raised. |
 | `.github/ISSUE_TEMPLATE/vote.yml` | One form for all four positions, including an objection. A member submits it; `.github/workflows/record-vote.yml` writes it into `amendment-record/pr-{number}.md` on the proposal's branch, as them, or says why it could not. At Tier A and Tier B it creates that file and writes the objection into it — there is no table and no row, because §2 holds no vote there, and only an objection can be recorded. **You may fill it in only with a position the member has stated in terms** — see *Hard rules*. |
 | `.github/instrument-templates/` | Skeletons for a rule, a policy, a record of an adjudication (which no longer has a constitutional basis) and a vote, each naming the path it belongs at. The dashboard's *Start a proposal* button opens GitHub's editor prefilled with one. Read the right one before drafting rather than inventing a shape. |
 | `.github/workflows/record-amendment.yml` | Copies the `## Amendment record` section of a pull request's description into `amendment-record/pr-{number}.md` on the proposal's branch, authored as the proposal's author, and keeps it in step as the description is edited. It transcribes and composes nothing — the five fields are the author's words, and the run is triggered by the author's own edit. It refuses rather than guessing: it never writes to `main` or to a fork, never overwrites a record written by hand, and will not create a file without a `**Procedure:**` line, because such a file cannot be read by `tally.py` or checked by `check-record.py`. **Tell a member to write the record in the description, not in the file** |
-| `.github/workflows/label-proposals.yml` | Reads the pull request body and applies `layer-*`, `tier-*` and `days-*` labels, and stamps `opened:` for an ungated proposal. It does **not** write `endorsed:` — `record-endorsement.yml` does that, and stamps `opened:` for a gated one. It comments rather than failing when it cannot read a layer. |
+| `.github/workflows/label-proposals.yml` | Reads the **files a proposal changes** and labels it `constitutional`, `tier-*` / `days-*`, or `no-instrument`; stamps `opened:` for an ungated proposal, and drops that stamp if a later commit turns the proposal constitutional, because §2 starts that clock at the endorsement. It does **not** write `endorsed:` — `record-endorsement.yml` does that, and stamps `opened:` for a gated one. `layer-*` is read and swept, never written. It comments rather than failing when an ordinary proposal states no tier. |
 | `.github/workflows/check-record.yml` | Two jobs in one file. The Record check **warns** when the dashboard's figures no longer match the Record and never fails a pull request. The test suite that runs after it **does** fail one — a red check there is a real defect, not a stale figure. |
 | `docs/` | The dashboard, read live from the Record. `docs/data.json` holds the constitutional facts it cannot derive. |
 
 ## Metadata on a proposal
 
-Three fields in the pull request template are read by a workflow and turned into labels, which the Record dashboard reads to compute deliberation windows. Fill them with **bare values**, on their own lines:
+**Which process a proposal takes is not something it states.** It is derived from the files the proposal changes, because §2 keys it to them: *"Any member may open a pull request against `constitution.md`. The same process applies to amendments to a protected policy."* `label-proposals.yml` reads the diff and labels the proposal `constitutional`, `tier-*` or `no-instrument`.
+
+There is no `**Layer:**` field, and keeping one would be worse than useless: nothing ever checked a typed digit against the diff, so a proposal could declare Tier A over a change to the Constitution and be given a 48-hour lazy-consensus window. The protected paths live in `docs/data.json` under `protected`, because §2 names *"the Treasury Policy"* and *"the Safety Policy"* and no file carries either title.
+
+Two fields remain, because §2 genuinely leaves them to the proposer. Fill them with **bare values**, on their own lines:
 
 ```
-**Layer:** 2
 **Tier:** A
 **Deliberation period:** 5
 ```
 
-- **Layer** — `4` for a constitutional amendment, `2` for anything else, `0` for a correction creating no rule. **Never `3`** — that layer no longer exists.
-- **Tier** — A, B or C. Ordinary proposals only, so `**Layer:** 2`.
+- **Tier** — A, B or C. Ordinary proposals only. A constitutional amendment takes no tier: §2 prescribes its window, so a tier would assert a choice the proposer does not have.
 - **Deliberation period** — days, Tier B only. Constitution §2 requires a Tier B proposal to run for *a stated period of less than seven days*, and a period never stated cannot have elapsed.
 
 Three further labels are written by a workflow, never by you:
@@ -192,11 +194,12 @@ Three further labels are written by a workflow, never by you:
 | `endorsed:2` | How many members have endorsed it, recounted on every review |
 | `objection` | Added to the proposal when a member objects through the form. The dashboard reads it to know there is an objection file worth fetching |
 
-`endorsed:` is a **cache, not the record.** Endorsements are made through `.github/ISSUE_TEMPLATE/endorse.yml`, recorded by `record-endorsement.yml`, and counted from that issue trail — `record-amendment.yml` says so in terms: *"counted from the unforgeable endorse-ISSUE trail, never from the `endorsed:` label"*. **Do not read a proposal's GitHub reviews to decide whether it has been endorsed**; an approving review is not an endorsement and a proposal can be fully endorsed with none. **Never report an `endorsed:` count on an
+`endorsed:` is a **cache, not the record.** Endorsements are made through `.github/ISSUE_TEMPLATE/endorse.yml`, recorded by `record-endorsement.yml`, and counted from that issue trail — `record-amendment.yml` says so in terms: *"counted from the unforgeable endorse-ISSUE trail, never from the `endorsed:` label"*. **Do not read a proposal's GitHub reviews to decide whether it has been endorsed**; an approving review is not an endorsement and a proposal can be fully endorsed with none. **Never report an `endorsed:` count as evidence that a clock has started** without reading what the endorsement issues actually say. §2 wants a member endorsing the amendment, not a number in a label.
+
 
 **Never add, edit or remove any of them by hand.** The `opened:` label is the evidence that a deliberation period began, and evidence an agent can write is not evidence. (`rules/rule-deliberation-clock.md` **was** adopted and put this in the Record — and then **expired on 30 November 2026**, because its `Ends:` line was pinned to the old Constitution's expiry. PR #109 is open to adopt it again. Until that merges, treat this as a convention, not a clause.) If one is wrong, say so and let a member fix it.
 
-A missing `**Layer:**` digit means the proposal is unlabelled and will not appear on the dashboard with a window. It does **not** invalidate the proposal — the tooling creates no duty, and the workflow comments rather than failing. Tell the member what is missing and why it matters, not that they have done something wrong.
+A missing **Tier** on an ordinary proposal means it carries no window on the dashboard. It does **not** invalidate the proposal — the tooling creates no duty, and the workflow comments rather than failing. Tell the member what is missing and why it matters, not that they have done something wrong.
 
 ## Declaring an expiry
 

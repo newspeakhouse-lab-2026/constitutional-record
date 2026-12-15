@@ -25,18 +25,24 @@ const MEMBERS = ['# Members', '', '## Current members', '',
       'Rhianwen Rowlands', 'Tess Buckley', 'William Wong', 'Yiannis Ravanis']
       .map((nm, i) => `| ${nm} | gh${i} | ${1000 + i} |`), ''].join('\n');
 const DATA = JSON.stringify({
-  thresholds: { 'layer-3': { name: 'Layer 3 Policy' }, 'layer-4': { name: 'Layer 4 Constitutional' } },
-  procedures: { 'tier-a': { days: 2 }, 'layer-3': { days: 7, needsApprovals: 1 }, 'layer-4': { days: 7, needsApprovals: 2 } },
+  protected: ['constitution.md', 'policies/finance/policy.md',
+              'policies/safeguarding-and-wellbeing/policy.md'],
+  thresholds: { 'constitutional': { name: 'Constitutional amendment' } },
+  procedures: { 'tier-a': { days: 2 }, 'constitutional': { days: 7, needsApprovals: 1 } },
 });
 
 const PR = { number: 18, state: 'open', merged: false, draft: false,
-  user: { login: 'ada', id: 111 }, body: '**Layer:** 4\n', labels: [] };
+  user: { login: 'ada', id: 111 }, body: '', labels: [] };
+// What makes a proposal endorsement-gated is the files it changes, not its body.
+const CONST_FILES = [{ filename: 'constitution.md' }];
+const RULE_FILES = [{ filename: 'rules/rule-example.md' }];
 // An endorse issue by member gh{i}, and the same as it appears in listForRepo.
 const ISSUE = i => ({ number: 700 + i, user: { login: `gh${i}`, id: 1000 + i },
   title: 'Endorse: PR #18', labels: [{ name: 'endorse' }], body: '### Pull request number\n\n18\n' });
 const EXI = (i, at) => ({ ...ISSUE(i), created_at: at });
 
-async function run({ issue, pull = PR, members = MEMBERS, dataJson = DATA, existing = [], edited = [] }) {
+async function run({ issue, pull = PR, members = MEMBERS, dataJson = DATA, existing = [], edited = [],
+                     files = CONST_FILES }) {
   const added = [], dropped = [], posted = [], failed = [];
   let closed = false, closeLabel = null;
   const github = {
@@ -55,7 +61,7 @@ async function run({ issue, pull = PR, members = MEMBERS, dataJson = DATA, exist
         update: async ({ state }) => { if (state === 'closed') closed = true; },
         listForRepo: async () => existing,
       },
-      pulls: { get: async () => ({ data: pull }) },
+      pulls: { get: async () => ({ data: pull }), listFiles: async () => files },
       repos: {
         getContent: async ({ path }) => {
           if (path === 'members.md') return { data: { content: b64(members) } };
@@ -87,18 +93,30 @@ check('the endorse form provides the Pull request number field', /label:\s*Pull 
 check('and labels the issue `endorse`', /labels:\s*\[\s*"endorse"\s*\]/.test(form), true);
 
 // --- the happy path -------------------------------------------------------
+/* §2 now opens the vote on the FIRST endorsement by another member — "once a
+   second member has endorsed the proposal, a vote opens and runs for 7 days".
+   The previous Constitution asked for two endorsing reviews, so this suite used
+   to assert "1 of 2" and no opened: label on the first. One endorsement is the
+   whole gate now, and the clock is dated from it. */
 r = await run({ issue: ISSUE(0), existing: [EXI(0, '2026-05-10T00:00:00Z')] });
-check('a member endorsing a Layer 4 proposal is recorded, 1 of 2',
-  { one: re(r.posted, /1 of 2/), labels: r.added, closed: r.closed, label: r.closeLabel },
-  { one: true, labels: ['endorsed-by:gh0', 'endorsed:1'], closed: true, label: 'endorsed' });
-check('and no opened: label yet (below the threshold)', r.added.filter(x => x.startsWith('opened:')), []);
+check('one member endorsing a constitutional amendment meets the gate',
+  { one: re(r.posted, /1 of 1/), closed: r.closed, label: r.closeLabel },
+  { one: true, closed: true, label: 'endorsed' });
+check('and it stamps opened: from that endorsement, saying the clock started',
+  { started: re(r.posted, /clock has started/), opened: r.added.filter(x => x.startsWith('opened:')) },
+  { started: true, opened: ['opened:2026-05-10T00:00:00Z'] });
+check('with the count cached on the proposal',
+  r.added.filter(x => /^endorsed/.test(x)).sort(), ['endorsed-by:gh0', 'endorsed:1']);
 
 r = await run({ issue: ISSUE(1), pull: { ...PR, labels: [{ name: 'endorsed:1' }, { name: 'endorsed-by:gh0' }] },
   existing: [EXI(0, '2026-05-10T00:00:00Z'), EXI(1, '2026-05-20T00:00:00Z')] });
-check('the second endorsement meets the threshold, stamps opened: from its own moment, and says the clock started',
-  { two: re(r.posted, /2 of 2/), started: re(r.posted, /clock has started/),
-    opened: r.added.filter(x => x.startsWith('opened:')) },
-  { two: true, started: true, opened: ['opened:2026-05-20T00:00:00Z'] });
+/* The count shown is clamped to the threshold on purpose (record-endorsement.yml
+   :320 — "never a numerator past the threshold"), so a third voice reads 1 of 1
+   rather than 3 of 1. What matters is that it is recorded and the clock is not
+   re-dated to the later endorsement. */
+check('a further endorsement is still recorded, and does not re-date the clock',
+  { shown: re(r.posted, /1 of 1/), opened: r.added.filter(x => x.startsWith('opened:')) },
+  { shown: true, opened: ['opened:2026-05-10T00:00:00Z'] });
 check('endorsed:2 replaces endorsed:1', { added: r.added.includes('endorsed:2'), dropped: r.dropped },
   { added: true, dropped: ['endorsed:1'] });
 
@@ -124,11 +142,11 @@ check('endorsing twice is a no-op that says so', { already: re(r.posted, /alread
   { already: true, label: 'endorsed' });
 
 r = await run({ issue: ISSUE(1), existing: [EXI(0, '2026-05-10T00:00:00Z'), EXI(1, '2026-05-20T00:00:00Z')], edited: [700] });
-check('an edited prior endorse-issue is not counted — only the fresh one', re(r.posted, /1 of 2/), true);
+check('an edited prior endorse-issue is not counted — only the fresh one', re(r.posted, /1 of 1/), true);
 
 // --- proposal-state refusals ----------------------------------------------
-r = await run({ issue: ISSUE(0), pull: { ...PR, body: '**Layer:** 2\n**Tier:** A\n' } });
-check('a non-gated proposal cannot be endorsed', { refused: re(r.posted, /not an endorsement-gated/), label: r.closeLabel },
+r = await run({ issue: ISSUE(0), pull: { ...PR, body: '**Tier:** A\n' }, files: RULE_FILES });
+check('an ordinary proposal cannot be endorsed', { refused: re(r.posted, /takes the ordinary process/), label: r.closeLabel },
   { refused: true, label: 'endorse-refused' });
 
 r = await run({ issue: ISSUE(0), pull: { ...PR, draft: true } });

@@ -123,11 +123,11 @@ Every amendment follows the same arc. The deliberation periods and thresholds di
 
 A webhook posts repository events to Discord, so taking a proposal out of draft announces it without you doing anything further — that is the visibility Section 2 asks for. The relay posts a bare GitHub notification though, so saying what tier you are claiming and when the window closes still saves everyone reconstructing it later.
 
-Three things happen on their own as you go. When you fill in the Layer, Tier and Deliberation period, a workflow turns them into **labels**; and when you take the pull request out of draft it adds an **`opened:`** label recording the moment, which is what shows that a deliberation period began. A second, **`endorsed:`**, counts endorsements made through the Endorse form. A third, **`objection`**, is added to the proposal when someone objects through the form — the dashboard reads it to know there is an objection file to show. Nobody writes any of them by hand.
+Three things happen on their own as you go. A workflow reads the **files you changed** and labels the proposal `constitutional`, `tier-*` or `no-instrument`, turning your Tier and Deliberation period into labels too; and when you take the pull request out of draft it adds an **`opened:`** label recording the moment, which is what shows that a deliberation period began. A second, **`endorsed:`**, counts endorsements made through the Endorse form. A third, **`objection`**, is added to the proposal when someone objects through the form — the dashboard reads it to know there is an objection file to show. Nobody writes any of them by hand.
 
 And when you fill in `## Amendment record` in the description, a workflow commits it to `amendment-record/pr-{number}.md` on your branch within seconds, and keeps it in step as you edit. It copies your words and composes nothing; the commit is authored by you. It will not overwrite a record somebody wrote into that file by hand, and it says so rather than doing it.
 
-The [dashboard](https://newspeakhouse-lab-2026.github.io/constitutional-record/) reads them, so a proposal with no `**Layer:**` digit is shown as **No layer recorded** rather than appearing to have no window running. If your proposal looks wrong there, the labels are the place to look.
+The [dashboard](https://newspeakhouse-lab-2026.github.io/constitutional-record/) reads them, so an ordinary proposal with no **Tier** is shown as **No tier recorded** rather than appearing to have no window running. If your proposal looks wrong there, the labels are the place to look.
 
 ### What starts the clock
 
@@ -364,15 +364,15 @@ You do not need git, a clone, or anything installed. The **Start a proposal** bu
 
 | | | |
 |---|---|---|
-| An Ordinary rule | `**Layer:** 2` | `rules/rule-untitled.md` |
-| A Policy | `**Layer:** 2` with a tier | `policies/{area}/policy.md` — replace `{area}`. **The button and the template still say Layer 3**, and the template still describes "one endorsement, a preference mapping, seven days, and a majority of all members" — a process the Constitution repealed. Overwrite that with `2` and a tier when you fill the form, and expect a `layer-3` label you will need corrected |
+| An Ordinary rule | `**Tier:** A`, `B` or `C` | `rules/rule-untitled.md` |
+| A Policy | `**Tier:** A`, `B` or `C` | `policies/{area}/policy.md` — replace `{area}`. A policy now takes the same ordinary process as a rule, so give it a tier; the two protected policies are the exception and take the constitutional process. |
 | A record of an adjudication | — | `disputes/dispute-untitled.md`. **This template is left over**: adjudication is no longer in the Constitution, and the Safety Policy §5 sets out the conduct route instead |
 
 Amending the Constitution is the constitutional process and **edits `constitution.md` itself** rather than adding a file, so it is a link in that dialog rather than one of the choices.
 
 **What you are filing decides the path, and the path decides the procedure.** Choose by what the instrument actually does. The question is whether it changes the Constitution or a protected policy; everything else is ordinary. Rename the file in the editor if you picked wrong; nothing is committed until you press the button.
 
-**Then what happens.** You press *Commit changes*, and GitHub offers to **create a new branch and start a pull request**. Take it. GitHub makes the branch, commits your file to it, and takes you straight to the pull request form with this repository's template already loaded — which is the thing that asks for the `**Layer:**` digit and the reasoning, `Observed by:`, and the rest. Fill it in, open the pull request, and a workflow labels it. Nothing has been adopted at this point: the deliberation period starts when you post it in the governance channel.
+**Then what happens.** You press *Commit changes*, and GitHub offers to **create a new branch and start a pull request**. Take it. GitHub makes the branch, commits your file to it, and takes you straight to the pull request form with this repository's template already loaded — which is the thing that asks for the tier, the reasoning, `Observed by:`, and the rest. Fill it in, open the pull request, and a workflow labels it. Nothing has been adopted at this point: the deliberation period starts when you post it in the governance channel.
 
 **You will not be committing to `main`**, because `main` is protected and the option is not offered — unless you are a Record Keeper, in which case see the warning under *Creating a branch and drafting the text* above.
 

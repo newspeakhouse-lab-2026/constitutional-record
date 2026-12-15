@@ -45,7 +45,7 @@
       decides which procedure applies. Pick the one that matches what this actually does — not the
       quickest route. Each opens a new file in GitHub, already filled in.</p>
     <div id="pickopts"></div>
-    <p class="note" style="padding-left:0">Amending the Constitution is Layer 4 and edits
+    <p class="note" style="padding-left:0">Amending the Constitution takes the constitutional process and edits
       <a id="amendlink" href="#">constitution.md</a> itself rather than adding a file.
       <strong>When you commit, choose &ldquo;create a new branch and start a pull request&rdquo;.</strong></p>
     <form method="dialog"><button>Close</button></form>
@@ -209,7 +209,7 @@ async function collect(){
   const wins=new Map(prs.map(p=>[p.number,windowOf(p,cfg.procedures||{})]));
   await Promise.all(prs.filter(p=>{
     const w=wins.get(p.number);
-    if(w.layer==="3"||w.layer==="4"||w.tier==="c") return true;
+    if(w.constitutional||w.layer==="3"||w.layer==="4"||w.tier==="c") return true;
     /* Tier A and Tier B hold no vote, so there is usually no file and fetching
        one for every such proposal would spend calls to learn nothing — a cold
        load already costs 25-30 against a ceiling of 60 an hour shared by the
@@ -268,7 +268,7 @@ async function collect(){
      dropping them would shift every column left. */
   let roll=[], rollSha=null;
   const wantsVote=p=>{const w=wins.get(p.number);
-    return (w.layer==="3"||w.layer==="4"||w.tier==="c")&&!!w.closes;};
+    return (w.constitutional||w.layer==="3"||w.layer==="4"||w.tier==="c")&&!!w.closes;};
   if(at["members.md"] && prs.some(p=>wantsVote(p)&&!votes[p.number])){
     try{
       rollSha=at["members.md"];
@@ -378,7 +378,9 @@ function render(d){
                    none there), so the tag would be false on the one row where the
                    distinction decides what a member can do. */
                 vote&&vote.holdsVote?`<span class="tag open" title="A vote is recorded in amendment-record/pr-${pr.number}.md on this proposal's branch">vote open</span>`:"",
-                win.layer?`<span class="tag" title="${esc(LAYER[win.layer]||"")}">L${win.layer}</span>`:"",
+                win.constitutional?`<span class="tag" title="${esc(ROUTE["constitutional"]||"")}">constitutional</span>`
+                  :win.state==="no-instrument"?`<span class="tag" title="${esc(ROUTE["no-instrument"]||"")}">no instrument</span>`
+                  :win.layer?`<span class="tag" title="${esc(LAYER[win.layer]||"")}">L${win.layer}</span>`:"",
                 win.tier?`<span class="tag" title="${esc(tp?tp.source+": “"+tp.quote+"”":"")}">${win.tier.toUpperCase()}</span>`:"",
                 st?`<span class="tag st" title="${esc(st.d)}">${esc(st.t)}</span>`:"",
                 /* An objection is not furniture. At Tier A or Tier B a single
@@ -425,9 +427,9 @@ function render(d){
     /* What the page says about a vote: the counts the file holds, the gap to the
        threshold the file states, and who has not answered. Never a verdict.
        The sentence about preference is the one thing here that changes outcomes:
-       at Layer 3, Layer 4 and re-ratification, toleration and abstention and
-       silence are the same number, and a member who picks toleration believing
-       it helps has done nothing. */
+       since the re-ratification every threshold counts over those who VOTE with a
+       quorum of half, so toleration and abstention reach the quorum and silence
+       does not — a member who picks toleration has done something. */
     /* A submission whose issue is still open never reached the file. Every handled
        failure closes its issue and comments, so one still open means nobody was
        told anything — which is why it belongs on the row and not only on the
@@ -529,14 +531,14 @@ function render(d){
       /* ---- 1. where the vote stands. The gap to the threshold, not the clock:
          a countdown affords nothing, and this answers the only question a member
          is actually weighing — does my position change this. Never a verdict:
-         what carries is §3's word and a Record Keeper's to write. */
+         what carries is §4's word and a Record Keeper's to write. */
       const other=c.toleration+c.abstention, silent=vote.roll-vote.responded;
       const plan=[["y",c.preference],["o",c.objection],["t",other],["s",silent]];
 
       /* The figure a member is actually weighing, set in serif numerals
          because it is a quantity a person decides about — not an instant a
          machine enforces, which is what everything in mono on this page is.
-         Never a verdict: §3 gives the outcome to a Record Keeper. */
+         Never a verdict: §4 gives the outcome to a Record Keeper. */
       /* An objection is evidence a member acted and the Record holds it, and
          on a purely affirmative threshold it is the one count the headline
          sentence would otherwise drop entirely. It stays at rest; the rest of
@@ -570,7 +572,7 @@ function render(d){
         L.push(`<p class="vask"><b>${vote.affirmative}</b> <i>of</i> <b>${vote.required}</b>
           preferences recorded, out of all ${vote.roll} members${short>0
             ?` — <strong>${short} more needed</strong> for the ${vote.required} this procedure asks for`
-            :` — the ${vote.required} this procedure asks for is reached, and whether it carries is a Record Keeper's to verify (§3)`}${objn}.</p>`);
+            :` — the ${vote.required} this procedure asks for is reached, and whether it carries is a Record Keeper's to verify (§4)`}${objn}.</p>`);
         L.push(`<div class="lanes" aria-hidden="true">`
           +lane(pr.number,"of all "+vote.roll+" members — only a filled mark counts",
                 plan,vote.roll,vote.required)
@@ -611,7 +613,7 @@ function render(d){
          dropped: the drawing is aria-hidden, so this is also the whole of what
          a screen reader is told about the shape of the procedure. */
       /* This sentence used to travel. "Toleration and abstention are the same
-         number" is true of Layer 3, Layer 4 and re-ratification, and false of
+         number" was true of the repealed Layer 3 and Layer 4 and false of
          Tier C, where §2 says in terms that toleration and abstention DO count
          toward the quorum. Written as a general claim about marks it was read
          as "toleration never counts", which is wrong for the one procedure that
@@ -643,10 +645,14 @@ function render(d){
       LINKS.push(noteBtn("What the marks mean", "What the marks mean, and when they count",
         KEY.join("")));
       /* Grouped by arithmetic effect, but only where the arithmetic has a clean
-         binary. At Layer 3, Layer 4 and re-ratification the threshold is purely
+         binary. NOTHING REACHES THIS BRANCH TODAY — every threshold in the
+     re-ratified Constitution counts over those who vote, with a quorum. It is
+     kept because the Safety Policy\'s remedy and removal are fractions of all
+     other members, and would render here if ever carried in data.json. It
+     handles a threshold that is purely
          affirmative — reaching the stated number carries it however many object —
          so the split is preference against everything else. The figure differs by
-         procedure (8 of 14 at Layer 3, 10 at Layer 4 and re-ratification), so it
+         procedure, so it
          is read from the file rather than written out here: this branch serves all
          three, and a sentence naming one of them was wrong on the other two.
          The grouping is visual only, and the sentence below carries the meaning.
@@ -702,7 +708,7 @@ function render(d){
            is what actually happens next, rather than nothing. */
         L.push(`<p class="vnote">The window closed ${fmt(enforced)}, so a position submitted now is refused.
           Next: a Record Keeper writes the result into the file with the arithmetic shown, and verifies it
-          before merging (§3).</p>`);
+          before merging (§4).</p>`);
         A.push(`<div class="acts"><a class="actalt" href="https://github.com/${REPO}/blob/${encodeURIComponent(pr.head.ref)}/amendment-record/pr-${pr.number}.md">Read amendment-record/pr-${pr.number}.md</a></div>`);
       }else{
         /* The form first, the file second. Opening an issue needs only read
@@ -816,7 +822,7 @@ function render(d){
       const r=rem(win.closes);
       /* The bare date under the countdown said "9 Oct, 12:17" and nothing else,
          so it could as easily have been when the proposal opened. It is when the
-         window shuts, and now it says so. §2 gives Tier C and the Layer 3 and 4
+         window shuts, and now it says so. §2 gives Tier C and the constitutional
          procedures a MINIMUM period, not a fixed one, so those say "no earlier
          than" rather than claiming a closing instant the Constitution does not
          fix. */
@@ -850,8 +856,8 @@ function render(d){
   o.push(`<details class="glossary"><summary>What the tags mean</summary>
     <p><strong>L0</strong> Operational · <strong>L1</strong> Coordination ·
     <strong>L2</strong> Ordinary · <strong>L3</strong> Policy · <strong>L4</strong> Constitutional —
-    and within Layer 2, <strong>A</strong> 48 hours · <strong>B</strong> a stated period under 7 days ·
-    <strong>C</strong> 7 days or more, with a vote.</p></details>`);
+    and within the ordinary process, <strong>A</strong> 48 hours · <strong>B</strong> a stated period under 7 days ·
+    <strong>C</strong> a 48-hour vote.</p></details>`);
   for(const b of d.branches||[]){
     const age=b.at?Math.floor((Date.now()-+new Date(b.at))/DAY):null;
     noclock.push(row("Not proposed",
@@ -914,7 +920,7 @@ function render(d){
     return row("",`<span class="tag">Role</span>${esc(c[0]||"")}`,esc(c[1]||""),"",esc(c[2]||""),"idle");
   }));
   if(!rrows.length) o.push(`<p class="note">No <code>roles.md</code> in the Record, so no office holder
-    appears below. §3 requires one, maintained by the Record Keepers.</p>`);
+    appears below. §4 requires one, maintained by the Record Keepers.</p>`);
   o.push(inforce.length?inforce.join(""):`<p class="note">Nothing adopted yet.</p>`);
   }
 
@@ -1071,12 +1077,17 @@ function layerOf(e){
   const mv=(histData.mergedVotes||{})[m.number];
   if(mv&&mv.procedure){
     const pr=mv.procedure.toLowerCase();
-    if(pr.includes("layer 4")) return 4;
+    if(pr.includes("constitutional amendment")||pr.includes("re-ratification")) return 4;
+  if(pr.includes("layer 4")) return 4;
     if(pr.includes("layer 3")||pr.includes("policy")) return 3;
     if(pr.indexOf("tier")===0) return 2;
   }
-  // 2) the labels label-proposals applied. layer-0/1 are explicitly operational.
+  // 2) the labels label-proposals applied. A constitutional amendment buckets
+  //    with the old Layer 4 on purpose: this classifies HISTORY, and a reader
+  //    looking back for the big ones wants both eras in one column rather than a
+  //    split that only means the rules were renamed partway through.
   const labs=(m.labels||[]).map(l=>String((l&&l.name)||l).toLowerCase());
+  if(labs.includes("constitutional")) return 4;
   if(labs.includes("layer-4")) return 4;
   if(labs.includes("layer-3")) return 3;
   if(labs.includes("layer-2")) return 2;

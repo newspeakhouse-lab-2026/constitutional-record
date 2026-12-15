@@ -21,8 +21,6 @@ A rule in a protected area is valid **only** if adopted through the constitution
 
 A time-limited experiment takes the `exp-` prefix, states a hypothesis, success criteria and an end date, and expires automatically unless adopted or extended by whichever process it would otherwise take.
 
-> **The tooling still says "Layer".** The pull request template, the labels and the dashboard have not been reworked yet. Write `**Layer:** 4` for a constitutional amendment, `**Layer:** 2` plus a tier for anything else, and `**Layer:** 0` for a correction that creates no rule. Layer 3 no longer exists. See the `classify` skill or CONTRIBUTING.md.
-
 ## What is here
 
 | | |
